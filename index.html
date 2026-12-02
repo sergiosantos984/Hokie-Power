@@ -3414,6 +3414,9 @@ html:root body .iron-hero .grow{min-width:0}
 #sc-speed .sc-speed th{white-space:normal;line-height:1.15;text-align:center;vertical-align:bottom}
 .gs-bar{align-items:center;gap:12px;margin:4px 2px 0}.gs-bar .h2{margin:0;font-size:clamp(20px,5vw,26px)}
 .gs-switch{margin:0 2px}
+.gs-names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gs-name{display:grid;gap:2px}.gs-name small{font-size:11.5px}
+@media (max-width:420px){.gs-names{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#sc-goals .chips{flex-wrap:wrap}
 /* privacy & your data */
 .pv-state{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(var(--b1rgb),.06)}
 .pv-state>svg{width:26px;height:26px;flex:none}.pv-state b{display:block;font-size:17px}.pv-state small{color:var(--muted);font-size:13px}
@@ -6595,7 +6598,7 @@ const Awards = {
     return { G, cur, vals, total, known, level, next, passed: this.passedTest(), meets };
   },
   html() {
-    const e = this.evaluate(), u = 'lb', heads = ['Squat', 'Bench', 'Clean', 'Jerk', 'Total'];
+    const e = this.evaluate(), u = 'lb', heads = Goals.heads();
     const nextT = e.next && e.next !== 'Super Iron Hokie' ? e.G.levels[e.next][4] : e.G.levels['Iron Hokie'][4];
     const pct = clamp(e.total / nextT, 0, 1);
     return `<section class="panel awards" data-stg aria-label="Hokie strength awards">
@@ -16715,14 +16718,25 @@ Object.assign(FoodEdit, {
 const GOAL_LEVELS = ['Maroon', 'Orange', 'Hokie', 'Iron Hokie'];
 const GOAL_LIFTS = ['Squat', 'Bench', 'Clean', 'Jerk', 'Total'];
 const GOAL_PILLARS = [['strength', 'Strength'], ['conditioning', 'Conditioning'], ['speed', 'Speed & agility']];
+const LIFT_KEYS = ['squat', 'bench', 'clean', 'jerk'];
+const LINE_DEFAULT = ['OL', 'DT', 'DE'];   // in 2-group mode, who counts as a lineman until the coach says otherwise
 const Goals = {
   set() { return (Brand.o().settings || {}); },
+  /* position groups: the college's 4, or 2 (Linemen / Skills) */
+  two(S) { S = S || this.set(); return !!(S.groups && +S.groups.n === 2); },
+  linemen(S) { S = S || this.set(); const L = S.groups && S.groups.line; return Array.isArray(L) && L.length ? L : LINE_DEFAULT; },
+  gkeys(S) { return this.two(S) ? ['line', 'skill'] : Object.keys(VT_GOALS); },
+  glabel(g, S) { return this.two(S) ? (g === 'line' ? 'Linemen' : 'Skills') : (VT_GOALS[g] || VT_GOALS.line).label; },
+  gof(pos, S) { pos = POSITIONS[pos] ? pos : 'OL'; return this.two(S) ? (this.linemen(S).includes(pos) ? 'line' : 'skill') : POSITIONS[pos].goals; },
+  /* what the lifts are called on the standards */
+  lname(i, S) { S = S || this.set(); return i >= 4 ? 'Total' : ((S.lift_names || {})[LIFT_KEYS[i]] || GOAL_LIFTS[i]); },
+  heads(S) { return [0, 1, 2, 3, 4].map(i => this.lname(i, S)); },
   own(g) { const L = this.set().lifts; return L && L[g] || {}; },
   /* one position group: its label and the four levels with the school's numbers over the college ones */
   group(g) {
     const base = VT_GOALS[g] || VT_GOALS.line, own = this.own(VT_GOALS[g] ? g : 'line'), levels = {};
     GOAL_LEVELS.forEach(l => { const o = own[l] || []; levels[l] = base.levels[l].map((v, i) => o[i] != null && isFinite(+o[i]) && +o[i] > 0 ? +o[i] : v); });
-    return { label: base.label, levels };
+    return { label: this.glabel(VT_GOALS[g] ? g : 'line'), levels };
   },
   custom() { const L = this.set().lifts; return !!(L && Object.keys(L).length); },
   need(k) { const P = this.set().pillars; return !P || P[k] !== false; },
@@ -16730,7 +16744,7 @@ const Goals = {
   /* ---------- the "Iron standards" page: admin (any school), coaches & assistant coaches (their own school) ---------- */
   st: null, gg: null,
   can() { return Cloud.isAdmin() || !!(Brand.me && Brand.me.goals_edit); },
-  draft(o) { return { id: o.id, name: o.name, bench_name: o.bench_name, levels: o.levels || {}, settings: { lifts: JSON.parse(JSON.stringify(o.lifts || {})), pillars: Object.assign({}, o.pillars || {}), speed: JSON.parse(JSON.stringify(o.speed || {})), speed_req: Array.isArray(o.speed_req) && o.speed_req.length ? o.speed_req.slice() : SPEED_REQ.slice(), cond: JSON.parse(JSON.stringify(o.cond || {})) } }; },
+  draft(o) { return { id: o.id, name: o.name, bench_name: o.bench_name, levels: o.levels || {}, settings: { lifts: JSON.parse(JSON.stringify(o.lifts || {})), pillars: Object.assign({}, o.pillars || {}), speed: JSON.parse(JSON.stringify(o.speed || {})), speed_req: Array.isArray(o.speed_req) && o.speed_req.length ? o.speed_req.slice() : SPEED_REQ.slice(), cond: JSON.parse(JSON.stringify(o.cond || {})), groups: Object.assign({}, o.groups || {}), lift_names: Object.assign({}, o.lift_names || {}) } }; },
   /* the page's content: a school picker (admin), or the three editors. hq = shown inside Coach HQ */
   body(param, hq) {
     const adm = Cloud.isAdmin(), link = id => hq ? `data-act="hq-go" data-p="standards:${id}"` : `data-act="go" data-r="standards" data-p="${id}"`;
@@ -16759,16 +16773,19 @@ const Goals = {
   /* where "Iron standards" opens: Coach HQ for coaches, its own page for assistant coaches */
   open(id) { return Brand.isCoach() ? `data-act="hq-go" data-p="standards${id ? ':' + id : ''}"` : `data-act="go" data-r="standards"${id ? ` data-p="${id}"` : ''}`; },
   editor(d) {
-    const g = this.gg || 'line', own = (d.settings.lifts || {})[g] || {}, P = d.settings.pillars || {};
+    const S0 = d.settings, keys = this.gkeys(S0), g = keys.includes(this.gg) ? this.gg : keys[0], own = (d.settings.lifts || {})[g] || {}, P = d.settings.pillars || {}, H = this.heads(S0), two = this.two(S0);
     const nm = l => esc(l === 'Iron Hokie' ? (d.bench_name || 'Iron Hokie') : (d.levels[l] || (l === 'Hokie' ? ((d.bench_name || '').replace(/^iron\s+/i, '') || 'Hokie') : l)));
-    const S = d.settings, changed = (S.lifts && Object.keys(S.lifts).length) || Object.values(P).some(v => v === false) || (S.cond && Object.keys(S.cond).length) || (S.speed && Object.keys(S.speed).length) || (S.speed_req && S.speed_req.slice().sort().join() !== SPEED_REQ.slice().sort().join());
+    const S = d.settings, changed = (S.lifts && Object.keys(S.lifts).length) || Object.values(P).some(v => v === false) || (S.cond && Object.keys(S.cond).length) || (S.speed && Object.keys(S.speed).length) || (S.speed_req && S.speed_req.slice().sort().join() !== SPEED_REQ.slice().sort().join()) || two || (S.lift_names && Object.keys(S.lift_names).length);
     return `<section class="panel stack" data-stg id="sc-goals"><h2 class="h3">${icon('dumbbell')} What it takes to be ${esc(d.bench_name || 'Iron Hokie')}</h2>
       <p class="muted" style="font-size:13px">These start at the college standards. Change any number to fit your team; leave a box empty to keep the college number.</p>
       <div class="field"><span class="label">Needed for the title</span><div class="chips" role="group" aria-label="Pillars needed for the title">${GOAL_PILLARS.map(([k, l]) => `<button type="button" class="chip" data-act="sc-pil" data-k="${k}" aria-pressed="${P[k] !== false}">${l}</button>`).join('')}</div>
         <small class="muted">At least one. A pillar that is off is no longer part of the title; athletes still see their own results for it.</small></div>
-      <div class="field"><span class="label">Lifting levels (lb) for</span><div class="seg sc-gseg" role="group" aria-label="Position group">${Object.keys(VT_GOALS).map(k => `<button type="button" data-act="sc-gg" data-g="${k}" aria-pressed="${k === g}">${esc(VT_GOALS[k].label)}</button>`).join('')}</div></div>
-      <div class="tbl-wrap"><table class="tbl sc-std sc-lifts"><thead><tr><th>Level</th>${GOAL_LIFTS.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>
-        ${[...GOAL_LEVELS].reverse().map(l => `<tr><td>${nm(l)}</td>${GOAL_LIFTS.map((h, i) => `<td><input class="input num" data-gl="${g}|${l}|${i}" inputmode="numeric" value="${own[l] && own[l][i] != null ? own[l][i] : ''}" placeholder="${VT_GOALS[g].levels[l][i]}" aria-label="${nm(l)} ${h} for ${esc(VT_GOALS[g].label)}"></td>`).join('')}</tr>`).join('')}
+      <div class="field"><span class="label" id="gsGrp">Position groups</span><div class="seg" role="group" aria-labelledby="gsGrp"><button type="button" data-act="sc-gmode" data-n="4" aria-pressed="${!two}">4 groups (college)</button><button type="button" data-act="sc-gmode" data-n="2" aria-pressed="${two}">2 groups</button></div>
+        ${two ? `<span class="label" id="gsLine" style="margin-top:8px">Linemen are</span><div class="chips" role="group" aria-labelledby="gsLine">${Object.keys(POSITIONS).map(k => `<button type="button" class="chip" data-act="sc-gpos" data-k="${k}" aria-pressed="${this.linemen(S0).includes(k)}">${esc(POSITIONS[k].name)}</button>`).join('')}</div><small class="muted">Everyone else is a Skills player. Linemen start from the college linemen numbers, Skills from the QB/WR/DB numbers.</small>` : ''}</div>
+      <div class="field"><span class="label" id="gsNames">Lift names on the standards</span><div class="gs-names" role="group" aria-labelledby="gsNames">${LIFT_KEYS.map((k, i) => `<label class="gs-name"><small class="muted">${GOAL_LIFTS[i]}</small><input class="input" data-ln="${k}" maxlength="20" value="${esc((S0.lift_names || {})[k] || '')}" placeholder="${GOAL_LIFTS[i]}" aria-label="Name for ${GOAL_LIFTS[i]}"></label>`).join('')}</div><small class="muted">Leave empty to keep the name. Only the label changes — the numbers stay with the same lift.</small></div>
+      <div class="field"><span class="label">Lifting levels (lb) for</span><div class="seg sc-gseg" role="group" aria-label="Position group">${keys.map(k => `<button type="button" data-act="sc-gg" data-g="${k}" aria-pressed="${k === g}">${esc(this.glabel(k, S0))}</button>`).join('')}</div></div>
+      <div class="tbl-wrap"><table class="tbl sc-std sc-lifts"><thead><tr><th>Level</th>${H.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
+        ${[...GOAL_LEVELS].reverse().map(l => `<tr><td>${nm(l)}</td>${H.map((h, i) => `<td><input class="input num" data-gl="${g}|${l}|${i}" inputmode="numeric" value="${own[l] && own[l][i] != null ? own[l][i] : ''}" placeholder="${VT_GOALS[g].levels[l][i]}" aria-label="${nm(l)} ${esc(h)} for ${esc(this.glabel(g, S0))}"></td>`).join('')}</tr>`).join('')}
       </tbody></table></div>
       <small class="muted">Rules stay the same: every level needs its total; the first level needs all four lifts, then 3, 2 and 1; "Super" needs every top-level lift.</small>
       ${changed ? `<button class="btn sm ghost" type="button" data-act="sc-greset">${icon('rotate-ccw')} Back to the college standards</button>` : ''}</section>`;
@@ -16780,7 +16797,7 @@ const Goals = {
       <p class="muted" style="font-size:13px">The 16 × 110-yard test with 45 seconds rest. Set how many runs must be made on time, and the time per run. Empty boxes keep the book standard.</p>
       <div class="field"><label for="gcReps">Runs that must be on time</label><div class="input-unit"><input class="input num" id="gcReps" inputmode="numeric" value="${C.reps != null ? C.reps : ''}" placeholder="16"><span>of the runs</span></div></div>
       <div class="tbl-wrap"><table class="tbl sc-std sc-cond"><thead><tr><th>Group</th><th>Time per 110 yd (s)</th></tr></thead><tbody>
-        ${Object.keys(VT_GOALS).map(g => `<tr><td>${esc(VT_GOALS[g].label)}</td><td><input class="input num" data-gc="${g}" inputmode="decimal" value="${sec[g] != null ? sec[g] : ''}" placeholder="${this.bookSec(g)}" aria-label="Seconds per 110 yards for ${esc(VT_GOALS[g].label)}"></td></tr>`).join('')}
+        ${this.gkeys(d.settings).map(g => `<tr><td>${esc(this.glabel(g, d.settings))}</td><td><input class="input num" data-gc="${g}" inputmode="decimal" value="${sec[g] != null ? sec[g] : ''}" placeholder="${this.bookSec(g, d.settings)}" aria-label="Seconds per 110 yards for ${esc(this.glabel(g, d.settings))}"></td></tr>`).join('')}
       </tbody></table></div><small class="muted">Book standard shown in grey (it varies by position inside some groups).</small></section>`;
   },
   /* ---------- speed & agility: which tests count, and the targets ---------- */
@@ -16790,11 +16807,11 @@ const Goals = {
       <p class="muted" style="font-size:13px">Seconds (lower is better) and inches. Empty = the app's default. Tick the tests the title needs.</p>
       <div class="chips" role="group" aria-label="Tests needed for the title">${SPEED_METRICS.map(m => `<button type="button" class="chip" data-act="sc-sreq" data-m="${m}" aria-pressed="${req.includes(m)}">${esc(METRICS[m].name.replace(/ \(.*\)/, ''))}</button>`).join('')}</div>
       <div class="tbl-wrap"><table class="tbl sc-std sc-speed"><thead><tr><th>Group</th>${SPEED_METRICS.map(m => `<th>${({ sprint40: '40 yd (s)', shuttle20: 'Shuttle (s)', cone3: '3-cone (s)', vj: 'Vertical (in)', broad: 'Broad (in)' })[m] || esc(METRICS[m].name)}</th>`).join('')}</tr></thead><tbody>
-        ${Object.keys(SPEED_STD).map(g => `<tr><td>${esc(VT_GOALS[g].label)}</td>${SPEED_METRICS.map(m => `<td><input class="input num" data-gs="${g}:${m}" inputmode="decimal" value="${sp[g] && sp[g][m] != null ? sp[g][m] : ''}" placeholder="${SPEED_STD[g][m]}" aria-label="${esc(VT_GOALS[g].label)} ${esc(METRICS[m].name)}"></td>`).join('')}</tr>`).join('')}
+        ${this.gkeys(d.settings).map(g => `<tr><td>${esc(this.glabel(g, d.settings))}</td>${SPEED_METRICS.map(m => `<td><input class="input num" data-gs="${g}:${m}" inputmode="decimal" value="${sp[g] && sp[g][m] != null ? sp[g][m] : ''}" placeholder="${SPEED_STD[g][m]}" aria-label="${esc(this.glabel(g, d.settings))} ${esc(METRICS[m].name)}"></td>`).join('')}</tr>`).join('')}
       </tbody></table></div></section>`;
   },
   BOOK110: { OL: 19, DT: 19, DE: 17, LB: 17, TE: 17, QB: 18, Spec: 18, FB: 18, WR: 16, DB: 16, TB: 16 },
-  bookSec(g) { const v = [...new Set(Object.values(POSITIONS).filter(p => p.goals === g).map(p => this.BOOK110[p.tok]).filter(Boolean))].sort((a, b) => a - b); return v.length > 1 ? `${v[0]}–${v[v.length - 1]}` : v[0] || ''; },
+  bookSec(g, S) { const v = [...new Set(Object.keys(POSITIONS).filter(k => this.gof(k, S) === g).map(k => this.BOOK110[POSITIONS[k].tok]).filter(Boolean))].sort((a, b) => a - b); return v.length > 1 ? `${v[0]}–${v[v.length - 1]}` : v[0] || ''; },
   /* the school's conditioning rule, used wherever the test is judged */
   cond() { return this.set().cond || {}; },
   condSec(g) { const c = this.cond().sec || {}; return c[g] != null && +c[g] > 0 ? +c[g] : null; },
@@ -16817,6 +16834,7 @@ const Goals = {
     const d = this.st && this.st.d; if (!d) return;
     const num = i => { const v = i.value.trim().replace(',', '.'); return v !== '' && isFinite(+v) && +v > 0 ? +v : null; };
     const cr = $('#gcReps'); if (cr) { const C = {}, r = num(cr); if (r != null) C.reps = Math.round(r); const sec = {}; $$('[data-gc]').forEach(i => { const v = num(i); if (v != null) sec[i.dataset.gc] = v; }); if (Object.keys(sec).length) C.sec = sec; d.settings.cond = C; }
+    const ln = $$('[data-ln]'); if (ln.length) { const N = {}; ln.forEach(i => { const v = i.value.trim(); if (v) N[i.dataset.ln] = v.slice(0, 20); }); d.settings.lift_names = N; }
     const sb = $$('[data-gs]'); if (sb.length) { const sp = {}; sb.forEach(i => { const [g, m] = i.dataset.gs.split(':'), v = num(i); if (v != null) (sp[g] = sp[g] || {})[m] = v; }); d.settings.speed = sp; }
     const box = $$('[data-gl]'); if (!box.length) return;
     const L = d.settings.lifts = JSON.parse(JSON.stringify(d.settings.lifts || {})), g = box[0].dataset.gl.split('|')[0];
@@ -16829,7 +16847,9 @@ const Goals = {
 /* the conditioning test is judged by the school's rule */
 Awards.passedTest = function () { const g = Speed.group(); return State.sessions.some(s => s.status === 'completed' && (s.ex || []).some(x => x.testRun && Goals.passed(x, g))); };
 /* everything that judges a strength level reads the school's numbers */
-Awards.group = function () { const p = State.profile; return Goals.group((POSITIONS[(p && p.position) || 'OL'] || POSITIONS.OL).goals); };
+Awards.group = function () { const p = State.profile; return Goals.group(Goals.gof((p && p.position) || 'OL')); };
+TeamCalc.group = function (a) { return Goals.gof(a.position || 'OL'); };
+Speed.group = function () { const p = State.profile; return Goals.gof((p && p.position) || 'OL'); };
 
 (() => {
   /* the title only asks for the pillars the school keeps */
@@ -16908,6 +16928,12 @@ Awards.group = function () { const p = State.profile; return Goals.group((POSITI
     if (P[k] !== false && Object.values(P).filter(v => v !== false).length === 1) { UI.toast('Keep at least one pillar.', 'bad'); return; }
     P[k] = P[k] === false; d.settings.pillars = P; redraw();
   };
+  Actions['sc-gmode'] = el => { Goals.read(); const d = Goals.st.d, n = +el.dataset.n; d.settings.groups = n === 2 ? { n: 2, line: Goals.linemen(d.settings).slice() } : { n: 4 }; Goals.gg = null; redraw(); };
+  Actions['sc-gpos'] = el => {
+    Goals.read(); const d = Goals.st.d, L = Goals.linemen(d.settings).slice(), k = el.dataset.k, i = L.indexOf(k);
+    if (i >= 0) { if (L.length === 1) { UI.toast('Keep at least one lineman position.', 'bad'); return; } L.splice(i, 1); } else L.push(k);
+    d.settings.groups = { n: 2, line: L }; redraw();
+  };
   Actions['sc-sreq'] = el => {
     Goals.read(); const d = Goals.st.d, cur = (d.settings.speed_req && d.settings.speed_req.length ? d.settings.speed_req : SPEED_REQ).slice(), m = el.dataset.m, i = cur.indexOf(m);
     if (i >= 0) { if (cur.length === 1) { UI.toast('Keep at least one test.', 'bad'); return; } cur.splice(i, 1); } else cur.push(m);
@@ -16916,11 +16942,11 @@ Awards.group = function () { const p = State.profile; return Goals.group((POSITI
   Actions['sc-greset'] = async () => {
     Goals.read();
     const ok = await Sheet.confirm({ title: 'Back to the college standards?', body: '<p>Every lifting number, the conditioning test and the speed & agility targets go back to the college standards, and all three pillars count again. Nothing changes until you tap Save.</p>', ok: 'Reset' });
-    if (!ok) return; const d = Goals.st.d; d.settings.lifts = {}; d.settings.pillars = { strength: true, conditioning: true, speed: true }; d.settings.cond = {}; d.settings.speed = {}; d.settings.speed_req = SPEED_REQ.slice(); redraw();
+    if (!ok) return; const d = Goals.st.d; d.settings.lifts = {}; d.settings.pillars = { strength: true, conditioning: true, speed: true }; d.settings.cond = {}; d.settings.speed = {}; d.settings.speed_req = SPEED_REQ.slice(); d.settings.groups = { n: 4 }; d.settings.lift_names = {}; redraw();
   };
   Actions['sc-gsave'] = async el => {
     Goals.read(); const d = Goals.st && Goals.st.d; if (!d) return;
-    const o = await Social.act(el, () => Social.rpc('org_goals_save', { p_org: d.id, p_lifts: d.settings.lifts || {}, p_pillars: Object.assign({ strength: true, conditioning: true, speed: true }, d.settings.pillars || {}), p_speed: d.settings.speed || {}, p_speed_req: d.settings.speed_req && d.settings.speed_req.length ? d.settings.speed_req : SPEED_REQ, p_cond: d.settings.cond || {} }), 'Saved. Athletes see the new standards next time they open the app.');
+    const o = await Social.act(el, () => Social.rpc('org_goals_save', { p_org: d.id, p_lifts: d.settings.lifts || {}, p_pillars: Object.assign({ strength: true, conditioning: true, speed: true }, d.settings.pillars || {}), p_speed: d.settings.speed || {}, p_speed_req: d.settings.speed_req && d.settings.speed_req.length ? d.settings.speed_req : SPEED_REQ, p_cond: d.settings.cond || {}, p_groups: Object.assign({ n: 4 }, d.settings.groups || {}), p_lift_names: d.settings.lift_names || {} }), 'Saved. Athletes see the new standards next time they open the app.');
     if (!o) return;
     Goals.st = { id: o.id, d: Goals.draft(o) }; Social.drop('goals:', 'orgs', 'org:mine');
     if (Brand.me && Brand.me.id === o.id) await Brand.mine(Cloud.sb);
