@@ -3294,6 +3294,8 @@ body.kiosk-on{overflow:hidden}
 .k-who{line-height:1.15}
 #gate.kiosk .k-head .k-useg{display:inline-flex;width:auto;flex:0 0 auto;gap:2px}
 #gate.kiosk .k-head .k-useg button{flex:0 0 auto;min-width:52px;min-height:40px;padding:0 12px;text-transform:lowercase!important}
+.k-up{margin:8px 8px 2px;font-size:15px;color:var(--k-soft);display:flex;align-items:center;gap:6px}.k-up svg{width:16px;height:16px}.k-up b{color:var(--k-ink)}
+.k-cols span:first-child{text-align:left}
 /* ---- food log: edit entry — VarsityIron look: linen grouped cards, navy ink, quiet hairlines ---- */
 .food-open{all:unset;box-sizing:border-box;flex:1;min-width:0;cursor:pointer;padding:4px 2px;border-radius:10px}
 .food-open:focus-visible{outline:2px solid #46687A;outline-offset:2px}
@@ -3410,6 +3412,8 @@ html:root body .iron-hero .grow{min-width:0}
 #sc-speed .sc-speed .input{width:100%;min-width:0;height:40px;padding:0 2px;text-align:center;font-size:14px;border-radius:10px}
 #sc-speed .chips{flex-wrap:wrap;overflow:visible}
 #sc-speed .sc-speed th{white-space:normal;line-height:1.15;text-align:center;vertical-align:bottom}
+.gs-bar{align-items:center;gap:12px;margin:4px 2px 0}.gs-bar .h2{margin:0;font-size:clamp(20px,5vw,26px)}
+.gs-switch{margin:0 2px}
 /* privacy & your data */
 .pv-state{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(var(--b1rgb),.06)}
 .pv-state>svg{width:26px;height:26px;flex:none}.pv-state b{display:block;font-size:17px}.pv-state small{color:var(--muted);font-size:13px}
@@ -3433,6 +3437,29 @@ html.no-share [data-act="share-app"],html.no-share [data-act="share-pr"],html.no
 html.no-share [data-act="share-goal"],html.no-share [data-act="share-progress"],html.no-share [data-act="share-programme"],html.no-share [data-act="share-session"],
 html.no-share [data-act="beta-copy"],html.no-share .share-btn,html.no-share .share-prog{display:none!important}
 html.no-share .beta-card{display:none!important}   /* the beta / invite-friends card on Home */
+/* mass onboarding */
+.ob-cta{margin:0 2px 4px}
+.ob-text{min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.5;resize:vertical}
+.ob-prev p{margin:0;font-size:14px}.ob-prev .warn{display:flex;gap:6px;align-items:flex-start;color:#8A5A12;margin-top:4px}.ob-prev svg{width:16px;height:16px;flex:none;margin-top:2px}
+.ob-send{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px;border-radius:14px;background:rgba(var(--b1rgb),.05)}.ob-send small{display:block;font-size:12.5px;word-break:break-all}
+.ob-list{display:grid;gap:8px}.ob-row{padding:8px 10px;border-radius:14px;border:1px solid var(--line)}
+.ob-who{display:flex;align-items:center;gap:10px}.ob-who b{font-size:14px;word-break:break-all}.ob-who small{display:block;font-size:12px}
+.ob-dot{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(var(--b1rgb),.08);flex:none}.ob-dot svg{width:14px;height:14px}
+.ob-dot.on{background:#2F7D5B;color:#fff}
+.ob-par{display:flex;align-items:center;gap:6px;margin:6px 0 0 14px}.ob-par>svg{width:14px;height:14px;color:var(--muted);flex:none}.ob-par .ob-who{flex:1}
+/* badges & the title board */
+.bd-medal{display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;background:#E7E9EC;color:#9AA2AB;flex:none;box-shadow:inset 0 0 0 2px rgba(0,0,0,.04)}
+.bd-medal svg{width:calc(var(--s)*.5);height:calc(var(--s)*.5);stroke-width:2.2}
+.bd-medal.on.t1{background:#F3E3D3;color:#8A4B23}.bd-medal.on.t2{background:#FBE3CC;color:#B5651D}.bd-medal.on.t3{background:#FCEFC7;color:#9A7410}
+.bd-medal.on.t4{background:#2F4156;color:#E0A458}.bd-medal.on.t5{background:linear-gradient(135deg,#2F4156,#567C8D);color:#FFD27A}.bd-medal.on.t6{background:linear-gradient(135deg,#E0A458,#B7791F);color:#fff;box-shadow:0 4px 14px rgba(183,121,31,.35)}
+.bd-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.bd-b{display:grid;justify-items:center;text-align:center;gap:4px;padding:10px 4px;border-radius:14px}.bd-b.on{background:rgba(var(--b1rgb),.04)}
+.bd-b b{font-size:12.5px;line-height:1.15}.bd-b small{font-size:11px;color:var(--muted)}.bd-b:not(.on) b{color:var(--muted);font-weight:600}
+.bd-hero{display:flex;align-items:center;gap:16px}.bd-hero .h2{margin:0;font-size:40px;line-height:1}.bd-hero p{margin:2px 0 0;color:var(--muted)}
+.bd-line{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:12px}.bd-line.me{background:rgba(var(--b2rgb),.18)}
+.bd-line b{display:block;font-size:15px}.bd-line small{font-size:12.5px}
+.bd-pos{width:24px;text-align:center;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.bd-mini{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end;max-width:45%}
 </style>
 </head>
 <body>
@@ -15200,7 +15227,7 @@ const CxB = {
     const c = CxHQ.circuit(id); if (!c) return false;
     this.base = c.updated_at; const dr = LSX.get(this.key(id), null);
     if (dr && dr.base === c.updated_at && dr.d) { this.d = dr.d; this.dirty = true; }
-    else this.d = { id: c.id, name: c.name, description: c.description, rounds: c.rounds, round_rest: c.round_rest, stations: c.stations.map(s => Object.assign(cxSt(s.key, s.name, s.w, s.r, s.note), s.scheme ? { scheme: s.scheme } : {})), quad: c.quad || 0, quads: (c.quads || []).map(q => Object.assign({}, q)) };
+    else this.d = { id: c.id, name: c.name, description: c.description, rounds: c.rounds, round_rest: c.round_rest, stations: c.stations.map(s => Object.assign(cxSt(s.key, s.name, s.w, s.r, s.note), s.scheme ? { scheme: s.scheme } : {})), flow: c.flow || 'pods', quad: c.quad || 0, quads: (c.quads || []).map(q => Object.assign({}, q)) };
     return true;
   },
   keep() { this.dirty = true; LSX.set(this.key(this.d.id || 'new'), { base: this.base, d: this.d }); },
@@ -15257,6 +15284,10 @@ const CxB = {
           <div class="cxb-field"><span class="label">Rest between rounds</span>${this.timeBtn('__rr', 'r', d.round_rest, 'Rest between rounds')}</div>
           <div class="cxb-field"><span class="label" id="cxQL">${icon('tablet')} How many tablets? <span class="muted">(one per station, for phone-free weight rooms)</span></span><div class="chips" role="group" aria-labelledby="cxQL">
             ${CxCodes.splits(Math.max(n, 1)).map(([k, t]) => `<button class="chip" type="button" data-act="cx-quad" data-v="${k}" aria-pressed="${k === qn}">${!k ? `${n > 1 ? n + ' tablets · ' : ''}1 exercise each` : `${t} tablets · ${k} exercises each`}</button>`).join('')}</div></div>
+          ${qn ? `<div class="cxb-field"><span class="label" id="cxFL">${icon('users')} At each tablet</span><div class="chips" role="group" aria-labelledby="cxFL">
+            <button class="chip" type="button" data-act="cx-flow" data-v="pods" aria-pressed="${(d.flow || 'pods') === 'pods'}">Small groups, all at once</button>
+            <button class="chip" type="button" data-act="cx-flow" data-v="wave" aria-pressed="${d.flow === 'wave'}">One athlete per exercise</button></div>
+            <small class="muted">${d.flow === 'wave' ? `${qn} athletes work at a time — one on each exercise. Each athlete goes through the ${qn} exercises once, then the next one steps in, until the whole group is done. Give the tablet enough time: about (athletes + ${qn - 1}) turns.` : 'The group splits into one small group per exercise and everyone works at the same time; "Next exercise" rotates them.'}</small></div>` : ''}
         </div>
         ${this.edit && this.edit.u === '__rr' ? this.pop('__rr', 'r', d.round_rest, 'rest between rounds') : ''}
         <p class="cxb-sum" aria-live="polite">${icon('timer')} ${sum}</p>
@@ -15325,7 +15356,7 @@ const CxB = {
   async save(btn) {
     if (!this.valid()) return null; const d = this.d, tid = HQ.tid();
     const r = await Social.act(btn, () => Social.rpc('circuit_save', { p_id: d.id, p_team: tid, p_name: d.name.trim(), p_description: d.description.trim(), p_rounds: d.rounds, p_round_rest: d.round_rest, p_stations: d.stations.map(s => Object.assign({ key: s.key, name: s.name, w: s.w, r: s.r }, s.note ? { note: s.note } : {}, s.scheme ? { scheme: s.scheme } : {})),
-      p_quad: CxTime.qn(d), p_quads: CxTime.qn(d) ? CxTime.units(d).stations.map(u => ({ w: u.w, r: u.r })) : [] }));
+      p_quad: CxTime.qn(d), p_quads: CxTime.qn(d) ? CxTime.units(d).stations.map(u => ({ w: u.w, r: u.r })) : [], p_flow: CxTime.qn(d) ? (d.flow || 'pods') : 'pods' }));
     if (!r) return null;
     LSX.del(this.key(d.id || 'new')); d.id = r.id; this.base = r.updated_at; this.dirty = false;
     const E = Social.c['cxl:' + tid]; if (E && E.v) { const L = E.v.circuits, i = L.findIndex(c => c.id === r.id), row = Object.assign({ mine: true }, r); if (i >= 0) L[i] = row; else L.unshift(row); }
@@ -15373,6 +15404,7 @@ Object.assign(Actions, {
   'cx-edit': el => { const u = el.dataset.u, f = el.dataset.f; CxB.edit = CxB.edit && CxB.edit.u === u && CxB.edit.f === f ? null : { u, f }; CxB.redraw(); if (CxB.edit) setTimeout(() => { const i = $('#cxTimeIn'); i && i.focus({ preventScroll: true }); i && i.select(); }, 30); },
   'cx-edit-done': () => { const i = $('#cxTimeIn'); if (i) { const v = CxTime.parse(i.value); if (v != null) CxB.set(i.dataset.u, i.dataset.f, v); } CxB.edit = null; CxB.redraw(); },
   'cx-set': el => { CxB.set(el.dataset.u, el.dataset.f, +el.dataset.v); CxB.edit = null; CxB.redraw(); },
+  'cx-flow': el => { const v = el.dataset.v; if (v === (CxB.d.flow || 'pods')) return; CxB.snap(); CxB.d.flow = v; CxB.keep(); CxB.redraw(); },
   'cx-quad': el => { const v = +el.dataset.v; if (v === CxTime.qn(CxB.d)) return; CxB.snap(); CxB.d.quad = v; CxB.d.quads = []; CxB.keep(); CxB.redraw();
     if (v) UI.toast(`${Math.ceil(CxB.d.stations.length / v)} tablets, ${v} exercises each. Set each tablet's time on its header.`); },
   'cx-bump': el => { const u = el.dataset.u, f = el.dataset.f, cur = u === '__rr' ? CxB.d.round_rest : u.startsWith('__q') ? CxTime.units(CxB.d).stations[+u.slice(3)][f] : (CxB.st(u) || {})[f]; CxB.set(u, f, (+cur || 0) + +el.dataset.v); CxB.redraw(); },
@@ -15401,7 +15433,7 @@ Object.assign(Actions, {
     const c = CxHQ.circuit(el.dataset.id); if (!c) return;
     const k = await Sheet.choose({ title: c.name, body: '', options: [{ id: 'edit', label: 'Edit' }, { id: 'dup', label: 'Duplicate' }, { id: 'del', label: 'Delete', cls: 'danger' }] });
     if (k === 'edit') { CxB.id = null; HQ.go('circuit:' + c.id, true); }
-    else if (k === 'dup') { const r = await Social.act(null, () => Social.rpc('circuit_save', { p_id: null, p_team: HQ.tid(), p_name: (c.name.slice(0, 52) + ' (copy)'), p_description: c.description, p_rounds: c.rounds, p_round_rest: c.round_rest, p_stations: c.stations, p_quad: c.quad || 0, p_quads: c.quads || [] }), 'Duplicated.'); if (r) { Social.drop('cxl:' + HQ.tid()); Social.repaint(); } }
+    else if (k === 'dup') { const r = await Social.act(null, () => Social.rpc('circuit_save', { p_id: null, p_team: HQ.tid(), p_name: (c.name.slice(0, 52) + ' (copy)'), p_description: c.description, p_rounds: c.rounds, p_round_rest: c.round_rest, p_stations: c.stations, p_quad: c.quad || 0, p_quads: c.quads || [], p_flow: c.flow || 'pods' }), 'Duplicated.'); if (r) { Social.drop('cxl:' + HQ.tid()); Social.repaint(); } }
     else if (k === 'del') { if (!(await Sheet.confirm({ title: `Delete “${c.name}”?`, body: '<p>Sessions you already ran stay in your history.</p>', ok: 'Delete', danger: true }))) return; if (await Social.act(null, () => Social.rpc('circuit_delete', { p_id: c.id }), 'Deleted.') !== undefined) { Social.drop('cxl:' + HQ.tid()); Social.repaint(); } }
   }
 });
@@ -16289,7 +16321,7 @@ const Kiosk = {
       const paused = K.status === 'paused', hereM = W.here.flatMap(([t]) => t.members);
       coming = !hereM.length; grp = hereM.length ? hereM : W.next.flatMap(([t]) => t.members); gname = (hereM.length ? W.here : W.next).map(([t]) => t.name).join(', ');
       const t = paused ? 'Paused' : W.wait ? 'Waiting for the coach' : { ready: 'Get ready', work: 'Work', rest: 'Time’s up!', recovery: 'Round recovery' }[W.ph] || 'Rest';
-      const sub = paused ? 'The coach paused the clock.' : W.wait ? 'The coach moves everyone on.' : W.ph === 'work' ? (this.exs().length > 1 ? 'Work through your exercise, then tap Next exercise to rotate.' : 'Work hard — log your sets when the time is up.') : W.ph === 'ready' ? 'Find your exercise below.' : coming ? `Next here: ${esc(gname) || 'nobody'}. Check your weights below.` : `Log weights and reps for each athlete, then move to the next tablet.${W.next.length ? ` Next here: <b>${W.next.map(([t]) => esc(t.name)).join(', ')}</b>.` : ''}`;
+      const sub = paused ? 'The coach paused the clock.' : W.wait ? 'The coach moves everyone on.' : W.ph === 'work' ? (this.exs().length > 1 ? ((K.plan || {}).flow === 'wave' ? 'One athlete on each exercise. Log your sets, then tap Next athlete.' : 'Work through your exercise, then tap Next exercise to rotate.') : 'Work hard — log your sets when the time is up.') : W.ph === 'ready' ? 'Find your exercise below.' : coming ? `Next here: ${esc(gname) || 'nobody'}. Check your weights below.` : `Log weights and reps for each athlete, then move to the next tablet.${W.next.length ? ` Next here: <b>${W.next.map(([t]) => esc(t.name)).join(', ')}</b>.` : ''}`;
       ban = { cls: paused ? 'paused' : W.wait ? 'wait' : W.ph, ic: paused ? 'pause' : W.ph === 'work' ? 'flame' : W.ph === 'ready' ? 'timer' : 'check', t, s: sub, lab: W.ph === 'work' ? 'Time left' : W.ph === 'ready' ? 'Starts in' : 'Transition time', end: W.wait ? null : W.end, dur: W.dur, e: W.e };
     } else ban = { cls: 'wait', ic: 'timer', t: 'Waiting', s: '', lab: '', end: null };
     return head + this.banner(ban) + this.board(grp, gname, coming, W) + (all.length && K.status !== 'lobby' ? `<details class="k-all k-all-b"${this.showAll ? ' open' : ''}><summary data-k="all">Someone else? Show everyone</summary><div class="k-names">${this.names(all.filter(m => !grp.some(h => h.id === m.id)), false)}</div></details>` : '');
@@ -16317,7 +16349,30 @@ const Kiosk = {
     const plan = R.kind === 'target' && R.sets.length > 1 && R.sets.some(t => t.v !== t0.v || t.reps !== t0.reps) ? R.sets.map(t => [t.v, t.reps]) : null;
     return { v: R.kind && t0.v != null ? t0.v : '', reps: t0.reps != null ? t0.reps : S[0] && S[0].reps != null ? S[0].reps : g ? g.reps : '', n: R.sets.length || S.length || (g ? g.sets : 1), done: false, kind: R.kind, plan };
   },
+  /* one row on a card: the athlete's weight × reps, a tick to save (shared by both layouts) */
+  rowHtml(m, x) {
+    const wt = CxLoad.weighted(x), v = this.pre(m, x);
+    return `<div class="k-row${v.done ? ' done' : ''}" data-row="${m.id}:${x.i}" data-n="${v.n}"${v.plan ? ` data-plan="${esc(JSON.stringify(v.plan))}"` : ''}><button type="button" class="k-who" data-k="who" data-id="${m.id}" aria-label="Log every set for ${esc(m.name)}">${esc(m.name)}${v.plan ? `<small>${v.plan.map(t => fmtNum(t[0], 1)).join(' · ')}</small>` : v.kind === 'last' ? '<small>last time</small>' : ''}</button>
+          <label class="sr-only" for="kb-${m.id}-${x.i}-v">${esc(m.name)} weight (${this.unit})</label><input class="input k-in${v.done ? '' : ' pre'}" id="kb-${m.id}-${x.i}-v" data-b="v" inputmode="decimal" autocomplete="off" ${wt ? `value="${esc(String(v.v))}" placeholder="${this.unit}"` : 'value="" placeholder="—" disabled'}>
+          <label class="sr-only" for="kb-${m.id}-${x.i}-r">${esc(m.name)} reps</label><input class="input k-in${v.done ? '' : ' pre'}" id="kb-${m.id}-${x.i}-r" data-b="r" inputmode="numeric" autocomplete="off" value="${esc(String(v.reps))}" placeholder="reps">
+          <button type="button" class="k-tick" data-k="tick" data-id="${m.id}" data-i="${x.i}" aria-pressed="${v.done}" aria-label="${v.done ? 'Saved — tap to update' : 'Save'} ${esc(m.name)}, ${esc(x.name)}">${icon('check')}</button></div>`;
+  },
+  /* "one athlete per exercise": a wave through the tablet — at turn t, exercise q has athlete t − q; everyone goes through once */
+  wave(grp, gname, coming, W) {
+    const ex = this.exs(), k = ex.length, n = grp.length, key = this.rotKey(W, grp), T = n + k - 1, t = Math.min(this.rot(key), T), fin = t >= T;
+    const card = (x, q) => {
+      const j = t - q, m = j >= 0 && j < n ? grp[j] : null, nx = t + 1 - q, up = nx >= 0 && nx < n ? grp[nx] : null, wt = CxLoad.weighted(x), pr = CxLoad.presc(x);
+      return `<section class="k-card q${q % 4 + 1}"><header><span class="k-q">Q${q + 1}</span><h3>${esc(x.name)}</h3>${pr ? `<span class="k-target">Target: ${esc(pr)}</span>` : ''}</header>
+        ${m ? `<div class="k-cols" aria-hidden="true"><span>Now</span><span>${wt ? this.unit : ''}</span><span>reps</span><span></span></div>${this.rowHtml(m, x)}` : `<p class="k-free">${fin ? 'Everyone has been through.' : j < 0 ? 'Starts in a moment.' : 'Done for this group.'}</p>`}
+        ${up && !fin ? `<p class="k-up">${icon('arrow-right')} Up next: <b>${esc(up.name)}</b></p>` : ''}</section>`;
+    };
+    const live = W && this.K.status === 'running' && !coming && n;
+    return `<div class="k-board">${ex.map(card).join('')}</div>
+      <footer class="k-foot"><span class="k-grp">${icon('users')} ${gname ? `${coming ? 'Next: ' : ''}<b>${esc(gname)}</b>` : 'No group here'}${n ? ` · ${fin ? 'all through' : `turn ${t + 1} of ${T}`} · ${k} at a time` : ''}</span>
+        ${n && !fin ? `<button type="button" class="btn big k-next${live ? ' primary' : ''}" data-k="next" data-key="${esc(key)}" data-max="${T}">Next athlete ${icon('arrow-right')}</button>` : ''}</footer>`;
+  },
   board(grp, gname, coming, W) {
+    if ((this.K.plan || {}).flow === 'wave' && this.exs().length > 1) return this.wave(grp, gname, coming, W);
     const ex = this.exs(), k = ex.length, key = this.rotKey(W, grp), r = this.rot(key) % Math.max(1, k), P = this.pods(grp, k);
     const at = Array.from({ length: k }, () => []); P.forEach((pod, p) => at[(p + r) % k].push(...pod));
     const card = (x, q) => {
@@ -16385,7 +16440,7 @@ const Kiosk = {
     const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; this.touch();
     if (k === 'who') { this.who = b.dataset.id; this.draft = null; this.paint(); this.touch(); }
     else if (k === 'cancel') { this.who = null; this.draft = null; this.paint(); }
-    else if (k === 'next') { const key = b.dataset.key, n = this.exs().length; this.setRot(key, (this.rot(key) + 1) % Math.max(1, n)); this.paint(); try { Haptics.beep([660, 880], .08); } catch (x) { } }
+    else if (k === 'next') { const key = b.dataset.key, n = this.exs().length; this.setRot(key, b.dataset.max ? Math.min(+b.dataset.max, this.rot(key) + 1) : (this.rot(key) + 1) % Math.max(1, n)); this.paint(); try { Haptics.beep([660, 880], .08); } catch (x) { } }
     else if (k === 'tick') {
       const row = b.closest('.k-row'), who = b.dataset.id, i = +b.dataset.i, vi = $('[data-b="v"]', row), ri = $('[data-b="r"]', row);
       const v = vi.disabled ? null : vi.value.trim().replace(',', '.'), rp = ri.value.trim(), u = this.unit, n = Math.max(1, Math.min(10, +row.dataset.n || 1));
@@ -16680,7 +16735,8 @@ const Goals = {
   body(param, hq) {
     const adm = Cloud.isAdmin(), link = id => hq ? `data-act="hq-go" data-p="standards:${id}"` : `data-act="go" data-r="standards" data-p="${id}"`;
     if (!this.can()) return { html: Social.empty('lock', 'Coaches only', 'Your school\'s coaches and assistant coaches set what it takes to earn the title.') };
-    if (adm && !param) {
+    if (adm && !param && Brand.me && Brand.me.id && !Brand.me.default) param = Brand.me.id;   // an admin starts on their own school
+    if (adm && (!param || param === 'all')) { param = null;
       const e = Social.get('orgs', () => Social.rpc('org_list'), 15000);
       return { html: `<section class="panel flat" data-stg><p style="font-size:14px">Pick a school to see and change what it takes to earn its title. Every school starts at the college standards.</p></section>
         ${e.v ? e.v.map(o => `<button class="panel list-item" type="button" ${link(o.id)} data-stg><span class="sch-dot" style="background:${esc(o.color1)};border-color:${esc(o.color2)}">${o.logo ? `<img src="${esc(o.logo)}" alt="">` : ''}</span><div class="grow" style="text-align:left"><b>${esc(o.name)}</b><div class="muted" style="font-size:12.5px">${esc(o.bench_name || 'Iron Hokie')}${o.settings && ['lifts', 'cond', 'speed'].some(k => o.settings[k] && Object.keys(o.settings[k]).length) ? ' · own standards' : ' · college standards'}</div></div>${icon('chevron-right')}</button>`).join('') : e.err ? Social.errBox(e.err, 'orgs') : Social.skel(3)}` };
@@ -16693,10 +16749,12 @@ const Goals = {
   },
   saveBtn() { return `<button class="btn primary" type="button" data-act="sc-gsave">${icon('save')} Save</button>`; },
   screen(param) { const B = this.body(param, false); return `<div class="screen soc">${backBar('Iron standards', B.save ? this.saveBtn() : '')}${B.html}</div>`; },
+  /* inside Coach HQ → Training, as a tab next to Plans and Circuits */
   hq(param) {
-    const B = this.body(param, true);
-    return HQ.frame(B.name ? `What it takes to be ${esc(B.name)}` : 'Iron standards', (param && Cloud.isAdmin() ? `<button type="button" class="btn sm ghost hq-back" data-act="hq-go" data-p="standards">${icon('chevron-left')} Schools</button>` : '') + B.html,
-      { sub: 'Lifting levels, the conditioning test and speed & agility targets for the title', actions: B.save ? this.saveBtn() : '' });
+    const B = this.body(param, true), adm = Cloud.isAdmin();
+    const sw = `<div class="row wrap gs-switch" data-stg>${adm && param !== 'all' ? `<button type="button" class="btn sm ghost" data-act="hq-go" data-p="standards:all">${icon('school')} All schools</button>` : ''}</div>`;
+    return HQ.frame('Training', HQ.trainTabs() + sw + (B.save ? `<div class="spread gs-bar" data-stg><h2 class="h2">What it takes to be ${esc(B.name || 'Iron Hokie')}</h2>${this.saveBtn()}</div>` : '') + B.html,
+      { sub: adm ? 'Every school\'s standards (admin)' : 'Your school\'s standards for the title' });
   },
   /* where "Iron standards" opens: Coach HQ for coaches, its own page for assistant coaches */
   open(id) { return Brand.isCoach() ? `data-act="hq-go" data-p="standards${id ? ':' + id : ''}"` : `data-act="go" data-r="standards"${id ? ` data-p="${id}"` : ''}`; },
@@ -16802,9 +16860,37 @@ Awards.group = function () { const p = State.profile; return Goals.group((POSITI
   ['home', 'progress'].forEach(r => { const a = After[r]; After[r] = function (view, o) { const x = a ? a.call(After, view, o) : undefined; try { Goals.syncPassed(); } catch (e) { } return x; }; });
   Screens.standards = p => Goals.screen(p);
   /* Coach HQ: an "Iron standards" section */
-  if (!HQ.SECTIONS.some(x => x[0] === 'standards')) { const i = HQ.SECTIONS.findIndex(x => x[0] === 'reports'); HQ.SECTIONS.splice(i < 0 ? HQ.SECTIONS.length : i, 0, ['standards', 'Standards', 'dumbbell']); }
+  /* Coach HQ → Training gets a "Standards" tab (Plans · Circuits · Exercises · Standards) */
+  HQ.trainTabs = function () { return this.subtabs('ttab', [['plans', 'Plans'], ['circuits', 'Circuits'], ['exercises', 'Exercises'], ['standards', 'Standards']]); };
+  const htr = HQ.training.bind(HQ);
+  HQ.training = function () {
+    if (this.st.ttab === 'standards') return Goals.hq(this.st.gsp || null);
+    return htr().replace(/(<button class="btn primary" type="button" data-act="hq-tplan">[\s\S]*?<\/button>)/, `$1<button class="btn" type="button" data-act="hq-swap">${icon('repeat')} Swap an exercise</button>`).replace('>Exercises</button>', '>Exercises</button><button type="button" role="tab" data-act="hq-st" data-k="ttab" data-v="standards" aria-selected="false">Standards</button>');
+  };
+  /* swap an exercise in the program the team trains on: the team's plan, or a new one made from the standard program */
+  Actions['hq-swap'] = async el => {
+    const tid = HQ.tid(), R = HQ.roster(tid).v, T = R && R.team; if (!T) return;
+    if (T.plan) { PlanEdit.st = null; Nav.go('cplan', T.plan.id); return; }
+    const ok = await Sheet.confirm({ title: 'Swap exercises for ' + T.name + '?', body: `<p>The team trains on the standard program. We'll make <b>${esc(T.name)} plan</b> from it, put the team on it, and open the list of exercises so you can swap any of them — everywhere, or just on one day.</p>`, ok: 'Make the plan' });
+    if (!ok) return;
+    const p = await Social.act(el, () => Social.rpc('plan_save', { p_id: null, p_name: `${T.name} plan`.slice(0, 60), p_track: (State.profile && State.profile.track) || null, p_changes: {} }));
+    if (!p || !p.id) return;
+    if (await Social.act(null, () => Social.rpc('plan_assign', { p_plan: p.id, p_team: tid, p_user: null }), 'The team now trains on ' + T.name + ' plan. Pick what to swap.') === undefined) return;
+    Social.drop('plans', 'myteams', 'roster:'); PlanEdit.st = null; Nav.go('cplan', p.id);
+  };
   const hqs = HQ.screen.bind(HQ);
-  HQ.screen = function (param) { const [sec, id] = String(param || '').split(':'); if (sec === 'standards') { const g = Cloud.isAdmin() && Social.on() ? null : this.gate(); if (g) return `<div class="screen hq">${g}</div>`; return Goals.hq(id); } return hqs(param); };
+  HQ.screen = function (param) {
+    const [sec, id] = String(param || '').split(':');
+    if (sec === 'standards') {
+      const g = Cloud.isAdmin() && Social.on() ? null : this.gate(); if (g) return `<div class="screen hq">${g}</div>`;
+      if (this.st.gsRoute !== param) { this.st.gsRoute = param; this.st.ttab = 'standards'; } this.st.gsp = id || null;   // arriving: open the tab; afterwards the tabs decide
+      return this.st.ttab === 'standards' ? Goals.hq(id || null) : this.training();
+    }
+    this.st.gsRoute = null;
+    if (sec === 'training' || sec === '') this.st.gsp = this.st.ttab === 'standards' ? this.st.gsp : null;
+    return hqs(param);
+  };
+  const hsec = HQ.section.bind(HQ); HQ.section = function () { return String(UI.route.param || '').split(':')[0] === 'standards' ? 'training' : hsec(); };
   After.standards = view => Social.hydrate(view);
   Social.live.add('standards'); TAB_OF.standards = 'more';
   if (typeof NavFive !== 'undefined') NavFive.COACH.push('standards');
@@ -17070,6 +17156,157 @@ if (typeof PRole !== 'undefined') ['privacy', 'legal'].forEach(r => PRole.ROUTES
     const r = await Social.act(el, () => Social.rpc('consent_parent', { p_athlete: el.dataset.id, p_allow: allow }), allow ? 'Sharing allowed.' : 'Not shared.');
     if (r) { Social.drop('mykids', 'pchild:'); UI.render(); }
   };
+})();
+
+</script>
+<script>
+/* ============ MASS ONBOARDING (Coach HQ → Athletes → Add players & parents) ============
+   The coach pastes one athlete per line — the athlete's email, then their parents' emails — straight from a
+   spreadsheet if they like. The app keeps the list: whoever signs up or signs in with a listed email joins the team,
+   and listed parents are linked to their athlete automatically. Invitations go out from the coach's own email app. */
+Object.entries({ 'corner-down-right': 'm15 10 5 5-5 5M4 4v7a4 4 0 0 0 4 4h12', clipboard: 'M8 2h8a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2' }).forEach(([k, v]) => { if (!ICONS[k]) ICONS[k] = v; });
+const Onboard = {
+  st: { text: '', last: null },
+  EMAIL: /[^\s,;<>"'()[\]]+@[^\s,;<>"'()[\]]+\.[^\s,;<>"'()[\]]+/g,
+  parse(t) {
+    const rows = [], bad = [], seen = new Set();
+    String(t || '').split(/\r?\n/).forEach((line, n) => {
+      const L = line.trim(); if (!L) return;
+      const E = (L.match(this.EMAIL) || []).map(e => e.toLowerCase().replace(/[.,;]+$/, ''));
+      if (!E.length) { bad.push({ n: n + 1, line: L }); return; }
+      if (seen.has(E[0])) return; seen.add(E[0]);
+      rows.push({ athlete: E[0], parents: [...new Set(E.slice(1).filter(e => e !== E[0]))].slice(0, 4) });
+    });
+    return { rows, bad, parents: rows.reduce((n, r) => n + r.parents.length, 0) };
+  },
+  url(k, code) { return `${location.origin}${location.pathname}?${k}=${encodeURIComponent(code)}`; },
+  msg(kind, team, code) {
+    const app = Brand.name();
+    return kind === 'athlete'
+      ? `Hi!\n\nYou're invited to join ${team} on ${app}, where we log workouts, track progress and run our circuits.\n\n1. Open this link on your phone: ${this.url('team', code)}\n2. Create your account with THIS email address — that's how the app puts you on the team.\n3. Add it to your Home Screen.\n\nSee you in the weight room!`
+      : `Hi!\n\nYour athlete's coach invites you to follow their training on ${app} (${team}).\n\n1. Open this link on your phone: ${this.url('parent', code)}\n2. Create your parent account with THIS email address — you'll be linked to your athlete automatically once they join.\n\nYou'll see their progress, and you decide whether their coaches can see their training data while they're under 18.\n\nThank you!`;
+  },
+  mailto(list, subject, body) { return `mailto:?bcc=${encodeURIComponent(list.join(','))}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; },
+  list(tid) { return Social.get('tinv:' + tid, () => Social.rpc('team_invites_list', { p_team: tid }), 15000); },
+  screen() {
+    const t = HQ.team(); if (!t) return HQ.frame('Athletes', Social.skel(2));
+    const tid = t.id, P = this.parse(this.st.text), E = this.list(tid), V = E.v, rows = V ? V.rows : [];
+    const A = rows.filter(r => r.kind === 'athlete'), Pp = rows.filter(r => r.kind === 'parent');
+    const waitA = A.filter(r => !r.joined).map(r => r.email), waitP = Pp.filter(r => !r.joined).map(r => r.email);
+    const sendCard = (kind, who, code) => {
+      if (!code) return kind === 'parent' && Pp.length ? `<p class="muted hq-note">${icon('info')} Parent invitations need the team to belong to a school.</p>` : '';
+      const subject = kind === 'athlete' ? `Join ${t.name} on ${Brand.name()}` : `Follow your athlete on ${Brand.name()}`, body = this.msg(kind, t.name, code), m = this.mailto(who, subject, body);
+      return `<div class="ob-send"><div class="grow"><b>${kind === 'athlete' ? 'Athletes' : 'Parents'}</b><small class="muted">${who.length} not joined yet · link ${esc(this.url(kind === 'athlete' ? 'team' : 'parent', code).replace(/^https?:\/\//, ''))}</small></div>
+        <div class="row wrap">${who.length ? `<a class="btn sm primary" href="${esc(m)}" ${m.length > 1900 ? 'data-long="1"' : ''}>${icon('mail')} Email them</a>` : ''}<button class="btn sm" type="button" data-act="ob-copy" data-k="${kind}" data-what="emails" ${who.length ? '' : 'disabled'}>${icon('copy')} Copy emails</button><button class="btn sm ghost" type="button" data-act="ob-copy" data-k="${kind}" data-what="msg">${icon('clipboard')} Copy message</button></div></div>`;
+    };
+    const body = `<button type="button" class="btn sm ghost" data-act="hq-go" data-p="athletes" data-stg>${icon('chevron-left')} Athletes</button>
+      <section class="panel hq-card stack" data-stg><h2 class="h3">${icon('user-plus')} Add players & parents in one go</h2>
+        <p class="muted hq-note">One athlete per line: the athlete's email first, then their parents' emails. Paste straight from a spreadsheet — commas, tabs or spaces all work.</p>
+        <label class="sr-only" for="obList">Emails, one athlete per line</label>
+        <textarea class="input ob-text" id="obList" rows="7" placeholder="ann.smith@school.org, mom.smith@gmail.com, dad.smith@gmail.com&#10;ben.jones@school.org, mary.jones@yahoo.com&#10;cal.lee@school.org">${esc(this.st.text)}</textarea>
+        <div id="obPrev" class="ob-prev" aria-live="polite">${this.preview(P)}</div>
+        <button class="btn primary" type="button" data-act="ob-add" ${P.rows.length ? '' : 'disabled'}>${icon('user-plus')} Add ${P.rows.length || ''} athlete${P.rows.length === 1 ? '' : 's'}${P.parents ? ` and ${P.parents} parent${P.parents === 1 ? '' : 's'}` : ''}</button><p class="err-msg" id="obErr" role="alert"></p></section>
+      ${V && rows.length ? `<section class="panel hq-card stack" data-stg><h2 class="h3">${icon('send')} Send the invitations</h2>
+        <p class="muted hq-note">Opens your own email with everyone in BCC and a ready message. They must sign up with the email you listed — then they're placed automatically.</p>
+        ${sendCard('athlete', waitA, V.team_code)}${sendCard('parent', waitP, V.parent_code)}</section>
+      <section class="panel hq-card stack" data-stg><div class="spread"><h2 class="h3">${icon('list-checks')} Invited</h2><span class="badge">${rows.filter(r => r.joined).length} of ${rows.length} joined</span></div>
+        <div class="ob-list">${A.map(a => { const ps = Pp.filter(p => p.athlete_email === a.email); return `<div class="ob-row">${this.who(a)}${ps.map(p => `<div class="ob-par">${icon('corner-down-right')}${this.who(p)}</div>`).join('')}</div>`; }).join('')}</div></section>` : V ? '' : E.err ? Social.errBox(E.err, 'tinv:' + tid) : ''}`;
+    return HQ.frame('Athletes', body, { sub: `Onboarding · ${esc(t.name)}` });
+  },
+  who(r) {
+    return `<div class="ob-who"><span class="ob-dot ${r.joined ? 'on' : ''}" aria-hidden="true">${icon(r.joined ? 'check' : 'clock')}</span><div class="grow"><b>${esc(r.email)}</b><small class="muted">${r.kind === 'parent' ? 'Parent · ' : ''}${r.joined ? `Joined${r.who ? ' as ' + esc(r.who.name) : ''}` : 'Waiting to sign up'}</small></div>
+      ${r.joined ? '' : `<button class="btn sm ghost" type="button" data-act="ob-rm" data-id="${r.id}" aria-label="Remove ${esc(r.email)}">${icon('x')}</button>`}</div>`;
+  },
+  preview(P) {
+    if (!P.rows.length && !P.bad.length) return '';
+    return `<p><b>${P.rows.length}</b> athlete${P.rows.length === 1 ? '' : 's'} · <b>${P.parents}</b> parent${P.parents === 1 ? '' : 's'}</p>${P.bad.length ? `<p class="warn">${icon('triangle-alert')} No email found on line${P.bad.length === 1 ? '' : 's'} ${P.bad.slice(0, 8).map(b => b.n).join(', ')}${P.bad.length > 8 ? '…' : ''} — ${P.bad.length === 1 ? 'it' : 'they'} will be skipped.</p>` : ''}`;
+  },
+  /* after signing in: join the team / link to the athlete the coach listed */
+  _done: false,
+  async claim() {
+    if (this._done || !(Cloud.on && Cloud.profile && Cloud.sb) || !Social.on()) return; this._done = true;
+    try {
+      const r = await Social.rpc('invites_claim'); if (!r) return;
+      if (r.became_parent) { UI.toast('Welcome! Your parent account is ready.'); setTimeout(() => location.reload(), 900); return; }
+      if ((r.teams || []).length || (r.kids || []).length) { UI.toast(r.teams.length ? `You joined ${r.teams.join(', ')} ✓` : `Linked to ${r.kids.join(', ')} ✓`); Social.drop(); try { await Brand.mine(Cloud.sb); } catch (e) { } UI.render(); }
+    } catch (e) { this._done = false; }
+  }
+};
+(() => {
+  const hs = HQ.screen.bind(HQ);
+  HQ.screen = function (param) { if (String(param || '') === 'onboard') { const g = this.gate(); if (g) return `<div class="screen hq">${g}</div>`; return Onboard.screen(); } return hs(param); };
+  const sec = HQ.section.bind(HQ); HQ.section = function () { return String(UI.route.param || '') === 'onboard' ? 'athletes' : sec(); };
+  const ath = HQ.athletes.bind(HQ);
+  HQ.athletes = function () { const h = ath(), i = h.indexOf('</header>'); return i < 0 ? h : h.slice(0, i + 9) + `<div class="row wrap ob-cta" data-stg><button class="btn primary" type="button" data-act="hq-go" data-p="onboard">${icon('user-plus')} Add players & parents</button></div>` + h.slice(i + 9); };
+  document.addEventListener('input', e => { if (e.target && e.target.id === 'obList') { Onboard.st.text = e.target.value; const P = Onboard.parse(e.target.value), pv = $('#obPrev'), b = $('[data-act=ob-add]'); if (pv) pv.innerHTML = Onboard.preview(P); if (b) { b.disabled = !P.rows.length; b.innerHTML = `${icon('user-plus')} Add ${P.rows.length || ''} athlete${P.rows.length === 1 ? '' : 's'}${P.parents ? ` and ${P.parents} parent${P.parents === 1 ? '' : 's'}` : ''}`; } } });
+  Actions['ob-add'] = async el => {
+    const t = HQ.team(), P = Onboard.parse(Onboard.st.text); if (!t || !P.rows.length) return;
+    const r = await Social.act(el, () => Social.rpc('team_invites_add', { p_team: t.id, p_rows: P.rows }));
+    if (!r) return; Onboard.st.text = ''; Social.drop('tinv:', 'roster:');
+    UI.toast(`Added ${r.athletes} athlete${r.athletes === 1 ? '' : 's'}${r.parents ? ` and ${r.parents} parent${r.parents === 1 ? '' : 's'}` : ''}. Now send the invitations.`); UI.render();
+  };
+  Actions['ob-rm'] = async el => { const ok = await Social.act(el, () => Social.rpc('team_invite_remove', { p_id: el.dataset.id }).then(() => true)); if (ok) { Social.drop('tinv:'); UI.render(); } };
+  Actions['ob-copy'] = async el => {
+    const t = HQ.team(), V = (Onboard.list(t.id).v || {}), rows = V.rows || [], k = el.dataset.k;
+    const txt = el.dataset.what === 'emails' ? rows.filter(r => r.kind === k && !r.joined).map(r => r.email).join(', ') : Onboard.msg(k, t.name, k === 'athlete' ? V.team_code : V.parent_code);
+    try { await navigator.clipboard.writeText(txt); UI.toast('Copied.'); } catch (e) { UI.toast('Could not copy — select and copy by hand.', 'bad'); }
+  };
+  /* people arriving from an invitation */
+  ['home', 'p-home', 'hq'].forEach(r => { const a = After[r]; After[r] = function (view, o) { const x = a ? a.call(After, view, o) : undefined; setTimeout(() => Onboard.claim(), 900); return x; }; });
+})();
+
+</script>
+<script>
+/* ============ BADGES & THE TITLE BOARD ============
+   • A badge for every strength level reached (Maroon → Orange → Hokie → Iron → Super, in the school's own words)
+     plus the title badge itself — earned once, kept while the evidence stands (like every achievement).
+   • The board: everyone in the school who earned the title (first come first), then who is climbing. */
+if (!ICONS.medal) ICONS.medal = 'M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15M11 12 5.12 2.2M13 12l5.88-9.8M8 7h8M12 17m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 18v-2h-.5';
+const BADGE_LV = [['lvl_maroon', 'Maroon', 1], ['lvl_orange', 'Orange', 2], ['lvl_hokie', 'Hokie', 3], ['lvl_iron', 'Iron Hokie', 4], ['lvl_super', 'Super Iron Hokie', 5]];
+const Board = {
+  rank() { try { const l = Awards.evaluate().level; return l === 'Super Iron Hokie' ? 5 : l ? AWARD_ORDER.indexOf(l) + 1 : 0; } catch (e) { return 0; } },
+  name(id) { const b = BADGE_LV.find(x => x[0] === id); return id === 'iron_hokie' ? Brand.bench() : b ? Brand.lvl(b[1]) : id; },
+  tier(id) { const b = BADGE_LV.find(x => x[0] === id); return id === 'iron_hokie' ? 6 : b ? b[2] : 0; },
+  medal(id, on, size) { return `<span class="bd-medal t${this.tier(id)}${on ? ' on' : ''}" style="--s:${size || 44}px" aria-hidden="true">${icon(id === 'iron_hokie' ? 'crown' : this.tier(id) >= 4 ? 'shield' : 'medal')}</span>`; },
+  mine() {
+    const have = new Map(State.achievements.map(a => [a.id, a]));
+    return [...BADGE_LV.map(b => b[0]), 'iron_hokie'].map(id => ({ id, on: have.has(id), date: have.get(id) && have.get(id).date }));
+  },
+  strip() {
+    const M = this.mine();
+    return `<section class="panel stack bd-strip" data-stg><div class="spread"><h2 class="h3">${icon('medal')} Your badges</h2><span class="badge">${M.filter(b => b.on).length} of ${M.length}</span></div>
+      <div class="bd-row">${M.map(b => `<div class="bd-b${b.on ? ' on' : ''}">${this.medal(b.id, b.on)}<b>${esc(this.name(b.id))}</b><small>${b.id === 'iron_hokie' ? 'Title' : 'Lifting level'}<br>${b.on ? esc(fmtDate(b.date)) : 'Locked'}</small></div>`).join('')}</div>
+      ${Social.on() && Cloud.on && Cloud.profile && UI.route.name !== 'ironboard' ? `<button class="btn" type="button" data-act="go" data-r="ironboard">${icon('trophy')} ${esc(Brand.bench())} board</button>` : ''}</section>`;
+  },
+  get() { return Social.get('tboard', () => Social.rpc('title_board'), 30000); },
+  screen() {
+    const t = `${Brand.bench()} board`;
+    if (!(Cloud.on && Cloud.profile)) return `<div class="screen">${backBar(t)}${Social.empty('trophy', 'Needs an account', 'The board shows your school — sign in to see it.')}</div>`;
+    const e = this.get(); if (!e.v) return `<div class="screen">${backBar(t)}${e.err ? Social.errBox(e.err, 'tboard') : Social.skel(3)}</div>`;
+    const R = e.v.rows, won = R.filter(r => r.title_on), climb = R.filter(r => !r.title_on);
+    const lvl = n => n ? this.name(BADGE_LV[n - 1][0]) : '';
+    const row = (r, i, title) => `<div class="bd-line${r.me ? ' me' : ''}">${title ? `<span class="bd-pos">${i + 1}</span>` : ''}${Social.avatar(r, 38)}<div class="grow"><b>${esc(r.name)}${r.me ? ' <span class="badge">You</span>' : ''}</b>
+        <small class="muted">${title ? `Earned ${esc(fmtDate(r.title_on))}` : `Reached ${esc(lvl(r.level))}`}</small></div>
+      <div class="bd-mini">${(r.badges || []).sort((a, b) => this.tier(a.id) - this.tier(b.id)).map(b => `<span title="${esc(this.name(b.id))}">${this.medal(b.id, true, 26)}</span>`).join('')}</div></div>`;
+    return `<div class="screen">${backBar(t)}
+      <section class="panel bd-hero" data-stg>${this.medal('iron_hokie', true, 64)}<div><h2 class="h2">${won.length}</h2><p>${won.length === 1 ? 'athlete has' : 'athletes have'} earned ${esc(Brand.bench())}${e.v.school ? ` at ${esc(e.v.school.name)}` : ''}</p></div></section>
+      ${this.strip()}
+      <section class="panel stack" data-stg><h2 class="h3">${icon('crown')} Earned the title</h2>${won.length ? won.map((r, i) => row(r, i, true)).join('') : `<p class="muted">Nobody yet — be the first.</p>`}</section>
+      <section class="panel stack" data-stg><h2 class="h3">${icon('trending-up')} Climbing</h2>${climb.length ? climb.map((r, i) => row(r, i, false)).join('') : `<p class="muted">No levels reached yet.</p>`}
+        <small class="muted">Athletes appear once they reach their first strength level.</small></section></div>`;
+  }
+};
+/* the badges themselves */
+BADGE_LV.forEach(([id, l, n]) => ACH.push({ id, get name() { return `${Brand.lvl(l)} level`; }, get desc() { return `Reached the ${Brand.lvl(l)} strength level.`; }, test: () => Board.rank() >= n }));
+Screens.ironboard = () => Board.screen();
+TAB_OF.ironboard = 'more'; Social.live.add('ironboard'); if (typeof NavFive !== 'undefined') NavFive.MORE.push('ironboard');
+(() => {
+  /* the goal screen: badges and the board */
+  const scr = IronGoal.screen.bind(IronGoal);
+  IronGoal.screen = function () { const h = scr(), i = h.indexOf('<section'); return i < 0 ? h : h.slice(0, i) + Board.strip() + h.slice(i); };
+  /* Coach HQ → Training → Standards: who has earned it */
+  const gh = Goals.hq.bind(Goals);
+  Goals.hq = function (param) { const h = gh(param); return h.replace('<div class="row wrap gs-switch" data-stg>', `<div class="row wrap gs-switch" data-stg><button type="button" class="btn sm" data-act="go" data-r="ironboard">${icon('trophy')} Who has earned it</button>`); };
 })();
 
 </script>
