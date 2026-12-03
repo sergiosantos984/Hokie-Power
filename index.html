@@ -3584,6 +3584,8 @@ html:root body .spd-t.met .qbar i,html:root body .spd-t.met [class*=bar] i{backg
   html:root body.hq-mode .hq-head .h1{font-size:40px}
 }
 @media (min-width:1600px){ html:root body:not(.hq-mode):not(.wall-mode) #view{max-width:1320px} }
+.ar-in{padding:12px 14px;border-radius:16px;background:rgba(var(--b1rgb),.05);border:1px solid rgba(var(--b1rgb),.14);margin:4px 0 12px}
+.ar-in .label{display:inline-flex;align-items:center;gap:6px}.ar-in .label svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -17855,9 +17857,12 @@ const View = {
   if (typeof AR === 'undefined') return;
   const rule0 = AR.rule.bind(AR);
   AR.rule = function () { const r = rule0(); r.mode = State.settings.arMode === 'pick' ? 'pick' : 'off'; return r; };
+  /* a conditioning workout carries the day's active rest inside it */
+  AR.isCond = w => !!w && !w.extra && (w.category === 'conditioning' || /conditioning/i.test(w.title || '') || /conditioning/i.test(w.focus || ''));
+  AR.condDays = function (week) { const P = State.program || {}; return new Set((P.workouts || []).filter(w => w.week === week && this.isCond(w)).map(w => +w.day)); };
   AR.offDays = function (week) {
-    const P = State.program || {}, busy = new Set((P.workouts || []).filter(w => w.week === week).map(w => +w.day));
-    return [1, 2, 3, 4, 5, 6].filter(d => !busy.has(d));
+    const P = State.program || {}, busy = new Set((P.workouts || []).filter(w => w.week === week).map(w => +w.day)), cd = this.condDays(week);
+    return [1, 2, 3, 4, 5].filter(d => !busy.has(d) || cd.has(d));
   };
   const days0 = AR.daysOf.bind(AR);
   AR.daysOf = function (week) { return this.rule().mode === 'off' ? this.offDays(week) : days0(week); };
@@ -17869,20 +17874,44 @@ const View = {
     for (let w = 1; w <= P.weeks; w++) {
       const ds = this.daysOf(w);
       P._restBase.filter(r => r.week === w && !(off && ds.includes(r.day))).forEach(r => out.push(r));   // a "Day off" becomes an active rest day
-      ds.forEach(d => { if (!out.some(r => r.week === w && r.day === d)) out.push({ id: `ar${w}d${d}`, week: w, day: d, title: 'Active rest', note: AR_NOTE, ar: true }); });
+      const cd = off ? this.condDays(w) : new Set();
+      ds.forEach(d => { if (!out.some(r => r.week === w && r.day === d)) out.push({ id: `ar${w}d${d}`, week: w, day: d, title: 'Active rest', note: AR_NOTE, ar: true, inW: cd.has(d) }); });
     }
     P._restBase.filter(r => r.week > P.weeks || r.week < 1).forEach(r => out.push(r));
     P.restDays = out;
   };
   AR.sig = '';
+  /* the week's pills: active rest that rides along with a conditioning workout gets no pill of its own */
+  const sh = Season.html.bind(Season); Season.html = function (st, opts) {
+    let h = sh(st, opts); try {
+      const wk = st.programWeek; if (st.preSeason || !wk) return h; AR.sync();
+      const inW = (State.program.restDays || []).filter(r => r.ar && r.inW && r.week === wk); if (!inW.length) return h;
+      inW.forEach(r => { h = h.replace(new RegExp(`<button class="wp ar[^"]*" type="button" data-act="ar-log" data-date="[^"]*" data-week="${r.week}" data-day="${r.day}"[\\s\\S]*?<\\/button>`), ''); });
+      const n = (h.match(/<div class="weekpills"[^>]*>([\s\S]*?)<\/div><\/div>/) || [])[1]; if (n != null) { const c = (n.match(/<button class="wp/g) || []).length; h = h.replace(/(<div class="weekpills" style="grid-template-columns:repeat\()\d+/, `$1${c}`); }
+    } catch (e) { } return h;
+  };
+  /* …and shows up inside the conditioning workout */
+  AR.inside = function (w) {
+    if (!w || !this.isCond(w)) return ''; this.sync();
+    const r = (State.program.restDays || []).find(x => x.ar && x.inW && x.week === w.week && x.day === w.day); if (!r) return '';
+    const d = this.dateOf(r), L = d ? this.logFor(d) : [];
+    return `<section class="ar-in"><div class="spread"><span class="label">${icon('heart')} Active rest</span>${L.length ? '<span class="st completed">Logged</span>' : ''}</div>
+      <p class="muted" style="font-size:13px;margin:4px 0 8px">${L.length ? esc(L.map(s => this.what(s)).join(' · ')) : 'After conditioning, keep moving lightly: basketball, racquetball, tennis, swimming laps, a walk, or an easy 1-mile run plus the agility program.'}</p>
+      <button class="btn block" type="button" data-act="ar-log" data-date="${d || ''}" data-week="${r.week}" data-day="${r.day}">${icon(L.length ? 'plus' : 'timer')} ${L.length ? 'Log more active rest' : 'Log active rest'}</button></section>`;
+  };
+  const pv = Sheets.preview.bind(Sheets); Sheets.preview = function (tid) {
+    const w = Program.byId(tid), add = AR.inside(w); if (!add) return pv(tid);
+    const so = Sheet.open; Sheet.open = function (o) { Sheet.open = so; if (o && o.html) { const k = o.html.indexOf('<div class="stack">'); o.html = k < 0 ? o.html + add : o.html.slice(0, k) + add + o.html.slice(k); } return so.apply(Sheet, arguments); };
+    try { return pv(tid); } finally { Sheet.open = so; }
+  };
   Actions['ar-mode'] = el => { State.settings.arMode = el.dataset.v; Store.saveSettings(); AR.sig = ''; AR.sync(); const y = scrollY; UI.render(); scrollTo(0, y); UI.toast('Active rest days saved.'); };
   const sg = Screens.settings; Screens.settings = function () {
     const h = sg.call(Screens), a = h.indexOf('<section class="panel stack" data-stg><h2 class="h3">Active rest days</h2>'); if (a < 0) return h;
     const b = h.indexOf('</section>', a) + 10, r = AR.rule(), off = r.mode === 'off';
     const row = (g, sel, label) => `<div class="field"><span class="label">${label}</span><div class="chips" role="group" aria-label="${label}">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((n, i) => `<button type="button" class="chip" data-act="ar-day" data-g="${g}" data-v="${i + 1}" aria-pressed="${sel.includes(i + 1)}">${n}</button>`).join('')}</div></div>`;
     const sec = `<section class="panel stack" data-stg><h2 class="h3">Active rest days</h2>
-      <div class="seg" role="group" aria-label="When active rest is"><button type="button" data-act="ar-mode" data-v="off" aria-pressed="${off}">On my days off</button><button type="button" data-act="ar-mode" data-v="pick" aria-pressed="${!off}">Days I pick</button></div>
-      ${off ? `<p class="muted" style="font-size:12.5px">Active rest fills the days with no workout in your plan, and Saturday. Sunday stays a full day off.</p>` : `${row('early', r.early, 'Weeks 1–2')}${row('later', r.later, 'Week 3 on')}<p class="muted" style="font-size:12.5px">On these days the plan shows an Active rest slot where you log what you did and for how long.</p>`}</section>`;
+      <div class="seg" role="group" aria-label="When active rest is"><button type="button" data-act="ar-mode" data-v="off" aria-pressed="${off}">With conditioning</button><button type="button" data-act="ar-mode" data-v="pick" aria-pressed="${!off}">Days I pick</button></div>
+      ${off ? `<p class="muted" style="font-size:12.5px">Active rest comes with your conditioning workouts (you'll find it inside them) and fills any weekday with no workout. Weekends stay free.</p>` : `${row('early', r.early, 'Weeks 1–2')}${row('later', r.later, 'Week 3 on')}<p class="muted" style="font-size:12.5px">On these days the plan shows an Active rest slot where you log what you did and for how long.</p>`}</section>`;
     return h.slice(0, a) + sec + h.slice(b);
   };
 })();
