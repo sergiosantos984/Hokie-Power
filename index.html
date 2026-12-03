@@ -16906,8 +16906,8 @@ const Goals = {
         ${two ? `<span class="label" id="gsLine" style="margin-top:8px">Linemen are</span><div class="chips" role="group" aria-labelledby="gsLine">${Object.keys(POSITIONS).map(k => `<button type="button" class="chip" data-act="sc-gpos" data-k="${k}" aria-pressed="${this.linemen(S0).includes(k)}">${esc(POSITIONS[k].name)}</button>`).join('')}</div><small class="muted">Everyone else is a Skills player. Linemen start from the college linemen numbers, Skills from the QB/WR/DB numbers.</small>` : ''}</div>
       <div class="field"><span class="label" id="gsNames">Lift names on the standards</span><div class="gs-names" role="group" aria-labelledby="gsNames">${LIFT_KEYS.map((k, i) => `<label class="gs-name"><small class="muted">${GOAL_LIFTS[i]}</small><input class="input" data-ln="${k}" maxlength="20" value="${esc((S0.lift_names || {})[k] || '')}" placeholder="${GOAL_LIFTS[i]}" aria-label="Name for ${GOAL_LIFTS[i]}"></label>`).join('')}</div><small class="muted">Leave empty to keep the name. Only the label changes — the numbers stay with the same lift.</small></div>
       <div class="field"><span class="label">Lifting levels (lb) for</span><div class="seg sc-gseg" role="group" aria-label="Position group">${keys.map(k => `<button type="button" data-act="sc-gg" data-g="${k}" aria-pressed="${k === g}">${esc(this.glabel(k, S0))}</button>`).join('')}</div></div>
-      <div class="tbl-wrap"><table class="tbl sc-std sc-lifts"><thead><tr><th>Level</th>${H.map(h => `<th>${esc(h)}</th>`).join('')}${XH.heads(d)}</tr></thead><tbody>
-        ${[...GOAL_LEVELS].reverse().map(l => `<tr><td>${nm(l)}</td>${H.map((h, i) => `<td><input class="input num" data-gl="${g}|${l}|${i}" inputmode="numeric" value="${own[l] && own[l][i] != null ? own[l][i] : ''}" placeholder="${VT_GOALS[g].levels[l][i]}" aria-label="${nm(l)} ${esc(h)} for ${esc(this.glabel(g, S0))}"></td>`).join('')}${XH.cells(d, g, l, nm(l))}</tr>`).join('')}
+      <div class="tbl-wrap"><table class="tbl sc-std sc-lifts"><thead><tr><th>Level</th>${H.map(h => `<th>${esc(h)}</th>`).join('').replace(/<th>[^<]*<\/th>$/, m => XH.heads(d) + m)}</tr></thead><tbody>
+        ${[...GOAL_LEVELS].reverse().map(l => `<tr><td>${nm(l)}</td>${H.map((h, i) => `<td><input class="input num" data-gl="${g}|${l}|${i}" inputmode="numeric" value="${own[l] && own[l][i] != null ? own[l][i] : ''}" placeholder="${VT_GOALS[g].levels[l][i]}" aria-label="${nm(l)} ${esc(h)} for ${esc(this.glabel(g, S0))}"></td>`).join('').replace(/<td><input[^>]*data-gl="[^"]*\|4"[^>]*><\/td>$/, m => XH.cells(d, g, l, nm(l)) + m)}</tr>`).join('')}
       </tbody></table></div>
       <small class="muted">Rules stay the same: every level needs its total; the first level needs all four lifts, then 3, 2 and 1; "Super" needs every top-level lift.</small>
       ${XH.items(d, 'strength')}
@@ -17655,11 +17655,13 @@ const XP = {
     const M = XP.myMarks(), g = Speed.group(), lv = [...AWARD_ORDER].reverse();
     const ti = h.indexOf('<table class="tbl">'); if (ti < 0) return h;
     let t = h.slice(ti, h.indexOf('</table>', ti));
-    t = t.replace('</tr></thead>', X.map(p => `<th class="xp-col">${esc(p.name)}</th>`).join('') + '</tr></thead>');
-    let n = -1; const body = t.slice(t.indexOf('<tbody>')).replace(/<\/tr>/g, () => { n++;
-      return X.map(p => { const k = XP.mark(p, M, g);
+    /* the added lifts go just before Total */
+    const hd = t.lastIndexOf('<th', t.indexOf('</tr></thead>')); t = t.slice(0, hd) + X.map(p => `<th class="xp-col">${esc(p.name)}</th>`).join('') + t.slice(hd);
+    let n = -1; const body = t.slice(t.indexOf('<tbody>')).replace(/<tr[\s\S]*?<\/tr>/g, row => { n++;
+      const cells = X.map(p => { const k = XP.mark(p, M, g);
         if (n === 0) return `<td class="xp-col"><b>${k.v != null ? fmtNum(k.v, 0) : '—'}</b></td>`;
-        const l = lv[n - 1], v = l ? XP.lv(p, g, l) : null; return `<td class="xp-col ${v != null && k.v != null && k.v >= v ? 'met' : ''}">${v != null ? v : '—'}</td>`; }).join('') + '</tr>'; });
+        const l = lv[n - 1], v = l ? XP.lv(p, g, l) : null; return `<td class="xp-col ${v != null && k.v != null && k.v >= v ? 'met' : ''}">${v != null ? v : '—'}</td>`; }).join('');
+      const at = row.lastIndexOf('<td'); return row.slice(0, at) + cells + row.slice(at); });
     t = t.slice(0, t.indexOf('<tbody>')) + body;
     const note = `<p class="muted" style="font-size:12.5px;margin-top:6px">${X.map(p => esc(p.name)).join(', ')}: added by your school. Your coach records your max; ${X.length > 1 ? 'they don\'t' : 'it doesn\'t'} count in the total.</p>`;
     const end = h.indexOf('</table>', ti);
