@@ -806,7 +806,7 @@ body.theme-light :is(#gate,#intro,#locker,#celebrate,#finale,#qflash){--fg:#FFFF
   --g-orange:linear-gradient(135deg,var(--b2) 0%,var(--b2l) 100%);
   --g-dark:linear-gradient(135deg,#1A1D20 0%,var(--b1d) 100%);
   --g-neutral:linear-gradient(180deg,#FFFFFF 0%,#F8F5EF 100%);
-  --ok:#2E7D32; --warn:#F9A825; --bad:#E53935; --info:#1976D2;
+  --ok:var(--b1); --warn:#F9A825; --bad:#E53935; --info:#1976D2;
   --chart-1:var(--vt-maroon); --chart-2:var(--vt-orange); --chart-3:var(--vt-cool);
   --focus:var(--vt-orange);
 }
@@ -818,9 +818,9 @@ body.theme-light :is(#gate,#intro,#locker,#celebrate,#finale,#qflash){--fg:#FFFF
 .btn.red:active{background:var(--vt-orange-press)}
 .btn[disabled]{background:var(--vt-cool);border-color:var(--vt-cool);color:var(--vt-stone);opacity:1;box-shadow:none}
 .badge.red{background:var(--vt-orange);border-color:var(--vt-orange);color:var(--vt-charcoal)}
-.badge.ok{color:var(--ok);border-color:rgba(46,125,50,.45);background:rgba(46,125,50,.08)}
+.badge.ok{color:var(--ok);border-color:rgba(var(--b1rgb),.45);background:rgba(var(--b1rgb),.08)}
 .badge.warn{color:#8A5B00;border-color:rgba(249,168,37,.6);background:rgba(249,168,37,.12)}
-.st.completed{background:rgba(46,125,50,.14);color:#7BC67F}
+.st.completed{background:rgba(var(--b1rgb),.14);color:var(--ok)}
 .st.in_progress{background:var(--vt-orange);color:var(--vt-charcoal)}
 .st.missed{background:rgba(229,57,53,.14);color:#FF8A80}
 .resume-banner{background:var(--vt-orange);border-color:var(--vt-orange);color:var(--vt-charcoal)}
@@ -868,9 +868,9 @@ body.theme-light :where(#app,#sheet-root) .btn.primary{background:var(--g-maroon
 body.theme-light :where(#app,#sheet-root,#rest) .btn.red{background:var(--vt-orange);color:var(--vt-charcoal);border-color:var(--vt-orange)}
 body.theme-light :where(#app,#sheet-root) .btn[disabled]{background:var(--vt-cool);color:var(--vt-stone)}
 body.theme-light :where(#app,#sheet-root,#rest,#nav) .badge.red{background:var(--vt-orange);color:var(--vt-charcoal);border-color:var(--vt-orange)}
-body.theme-light :where(#app,#sheet-root) .badge.ok{color:var(--ok);border-color:rgba(46,125,50,.45)}
+body.theme-light :where(#app,#sheet-root) .badge.ok{color:var(--ok);border-color:rgba(var(--b1rgb),.45)}
 body.theme-light :where(#app,#sheet-root) .badge.blue{background:rgba(var(--b1rgb),.08);color:var(--vt-maroon);border-color:rgba(var(--b1rgb),.25)}
-body.theme-light :where(#app,#sheet-root) .st.completed{background:rgba(46,125,50,.12);color:var(--ok)}
+body.theme-light :where(#app,#sheet-root) .st.completed{background:rgba(var(--b1rgb),.12);color:var(--ok)}
 body.theme-light :where(#app,#sheet-root) .st.missed{background:rgba(229,57,53,.1);color:var(--bad)}
 body.theme-light :where(#app,#sheet-root) .st.in_progress{background:var(--vt-orange);color:var(--vt-charcoal)}
 body.theme-light :where(#app,#sheet-root) .chip{color:var(--vt-charcoal);border-color:rgba(183,190,195,.9)}
@@ -887,7 +887,7 @@ body.theme-light :where(#app) .wk-day{background:rgba(var(--b1rgb),.08);border-c
 body.theme-light :where(#app) .set.next{border-color:var(--vt-orange);box-shadow:0 0 0 1px var(--vt-orange),0 12px 26px -18px rgba(var(--b2rgb),.9)}
 body.theme-light :where(#app) .set.done .chk{background:var(--vt-maroon);border-color:var(--vt-maroon)}
 body.theme-light :where(#app) .ex-tab.cur{background:var(--vt-maroon);border-color:var(--vt-maroon);color:var(--vt-white)}
-body.theme-light :where(#app) .ex-tab.done{background:rgba(46,125,50,.12);color:var(--ok)}
+body.theme-light :where(#app) .ex-tab.done{background:rgba(var(--b1rgb),.12);color:var(--ok)}
 body.theme-light :where(#app) .metric{background:var(--vt-white)}
 body.theme-light :where(#app) .mico{background:rgba(var(--b2rgb),.12);color:var(--vt-orange)}
 body.theme-light :where(#app) .yardbar{background:rgba(183,190,195,.4)}
@@ -1639,7 +1639,7 @@ body.m-minimal .scan-frame i{animation:none}
 .ov-st b{font-family:var(--f-display);font-size:24px;font-weight:900}
 .ov-st svg{width:16px;height:16px}
 .ov-st.over{color:var(--fg)}.ov-st.over b{color:var(--b2)}
-.ov-st.done{color:var(--fg);font-weight:700}.ov-st.done svg{color:#1F9D6B}
+.ov-st.done{color:var(--fg);font-weight:700}.ov-st.done svg{color:var(--ok)}
 .ov-bar{--c:var(--b1);position:relative;height:12px;border-radius:999px;background:rgba(127,127,127,.18);overflow:visible;display:flex}
 .ov-bar>i{display:block;height:100%;background:var(--c);border-radius:999px;transition:width var(--d-std) var(--ease-out)}
 .ov-bar.is-over>i{border-radius:999px 0 0 999px}
@@ -1749,7 +1749,7 @@ body:not(.theme-light) .tbl tr.over td,body:not(.theme-light) .tbl tr.over td *{
 .sn-stats small{color:var(--muted);font-size:12px}
 .sn-lift{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .sn-lift b{display:block}.sn-lift small{display:block;font-size:12.5px}
-.sn-lift .up,.sn-tbl .up{color:#1F9D6B}
+.sn-lift .up,.sn-tbl .up{color:var(--ok)}
 .sn-in{width:120px;flex:none}
 .sn-warn{display:flex;gap:10px;flex-direction:row;border-color:rgba(var(--b2rgb),.45)}
 .sn-warn svg{width:20px;height:20px;color:var(--b2);flex:none;margin-top:2px}
@@ -1764,8 +1764,8 @@ body:not(.theme-light) .tbl tr.over td,body:not(.theme-light) .tbl tr.over td *{
 .be-fields{gap:8px;align-items:flex-end}
 .be-f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
 .be-f .input{min-height:44px}
-.sug-card{display:flex;gap:10px;align-items:flex-start;margin:10px 0 4px;padding:12px;border-radius:14px;background:rgba(31,157,107,.1);border:1px solid rgba(31,157,107,.35);color:inherit}
-.sug-card>svg{width:20px;height:20px;color:#1F9D6B;flex:none;margin-top:2px}
+.sug-card{display:flex;gap:10px;align-items:flex-start;margin:10px 0 4px;padding:12px;border-radius:14px;background:rgba(var(--b1rgb),.1);border:1px solid rgba(var(--b1rgb),.35);color:inherit}
+.sug-card>svg{width:20px;height:20px;color:var(--ok);flex:none;margin-top:2px}
 .sug-card b{display:block}.sug-card small{display:block;font-size:12.5px;opacity:.9}
 .sug-card .btn.ghost{color:inherit!important;background:transparent!important;border:1px solid currentColor!important;opacity:.9}
 .hero .h1.pre-h1{font-size:clamp(34px,11vw,52px);line-height:.95}
@@ -1874,7 +1874,7 @@ html{background:#141518}
   --g-orange:linear-gradient(180deg,var(--b2) 0%,var(--b2) 100%);
   --g-dark:linear-gradient(160deg,var(--p3C5269) 0%,var(--p2F4156) 100%);
   --g-neutral:linear-gradient(180deg,#FFFFFF 0%,var(--pF5EFEB) 100%);
-  --ok:#2F7D5B; --warn:#B7791F; --bad:#C2413A; --info:#3B6EA8;
+  --ok:var(--b1); --warn:#B7791F; --bad:#C2413A; --info:#3B6EA8;
   --chart-1:var(--b1); --chart-2:var(--b2); --chart-3:var(--pC8D9E6);
   --focus:var(--p2F4156);
   --f-display:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -2114,7 +2114,7 @@ html:root body:not(.theme-light) #sheet-root .sheet{background:rgba(var(--p2F415
 /* text in the "slate" role uses var(--p4F6272): the same slate family, dark enough for AA on porcelain and mist */
 html:root body.theme-light{--vt-stone:var(--p4F6272)}
 html:root body:not(.theme-light) .badge.warn{color:#F2C46D;border-color:rgba(242,196,109,.5);background:rgba(242,196,109,.1)}
-html:root body:not(.theme-light) .badge.ok{color:#8FD3B0;border-color:rgba(143,211,176,.45);background:rgba(143,211,176,.08)}
+html:root body:not(.theme-light) .badge.ok{color:var(--b1l);border-color:rgba(143,211,176,.45);background:rgba(143,211,176,.08)}
 html:root body.theme-light .spick-i small{color:var(--p475A6A)}
 html:root body.theme-light .spick-i[aria-checked="true"]{border-color:var(--b1);background:var(--pEEF3F7);box-shadow:inset 0 0 0 1px var(--b1)}
 html:root body:not(.theme-light) .spick-i[aria-checked="true"]{border-color:var(--pC8D9E6);background:rgba(var(--pC8D9E6-rgb),.12);box-shadow:inset 0 0 0 1px var(--pC8D9E6)}
@@ -2350,7 +2350,7 @@ html:root body.theme-light #qflash .qtext em{color:var(--p2F4156);background:lin
 /* ---------- the football field is grass green everywhere (every school, light and dark) ---------- */
 html:root body .journey{background:repeating-linear-gradient(180deg,rgba(255,255,255,.045) 0 56px,transparent 56px 112px),linear-gradient(180deg,#2F6E3D 0%,#2A6337 50%,#2F6E3D 100%);border-color:rgba(22,58,32,.35)}
 html:root body .sfield{background:linear-gradient(90deg,var(--b2) 0 7%,transparent 7% 93%,var(--b1) 93%),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 8.6%,transparent 8.6% 17.2%),linear-gradient(180deg,#2F6E3D,#295F36)}
-html:root body .sfield .bubble{color:#1F4D2A}
+html:root body .sfield .bubble{color:var(--b1)}
 /* the home quote card: highlighted words stay white on an accent band */
 html:root body .quote-hero .qtext em{color:#FFFFFF;background:linear-gradient(transparent 62%,rgba(var(--p567C8D-rgb),.9) 62%,rgba(var(--p567C8D-rgb),.9) 92%,transparent 92%)}
 
@@ -2398,7 +2398,7 @@ body:not(.theme-light) .hq-team{background:rgba(255,255,255,.06);border-color:rg
 .hq-kpi small.muted{font-size:11.5px;line-height:1.3}
 .hq-kpi-ic{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(var(--p567C8D-rgb),.12);color:var(--p3F5F6E)}
 .hq-kpi-ic svg{width:16px;height:16px}
-.hq-kpi.good .hq-kpi-ic{background:rgba(47,125,91,.13);color:#24644A}
+.hq-kpi.good .hq-kpi-ic{background:rgba(var(--b1rgb),.13);color:var(--ok)}
 .hq-kpi.bad .hq-kpi-ic{background:rgba(194,65,58,.12);color:#A12F29}
 body:not(.theme-light) .hq-kpi{background:rgba(var(--p2F4156-rgb),.62);border-color:rgba(var(--pC8D9E6-rgb),.1);box-shadow:none}
 body:not(.theme-light) .hq-kpi-v{color:var(--pF5EFEB)}
@@ -2448,11 +2448,11 @@ body:not(.theme-light) .hql-hi,body:not(.theme-light) .hql-lo,body:not(.theme-li
 .t-bad.att-chip,.att-row.t-bad small{color:#A12F29}.t-bad.att-chip{background:rgba(194,65,58,.1)}
 .t-warn.att-chip,.att-row.t-warn small{color:#7A4F0E}.t-warn.att-chip{background:rgba(183,121,31,.14)}
 .t-info.att-chip,.att-row.t-info small{color:var(--p3F5F6E)}.t-info.att-chip{background:rgba(var(--p567C8D-rgb),.12)}
-.t-ok.att-chip{color:#24644A;background:rgba(47,125,91,.12)}
+.t-ok.att-chip{color:var(--ok);background:rgba(var(--b1rgb),.12)}
 body:not(.theme-light) .t-bad.att-chip,body:not(.theme-light) .att-row.t-bad small{color:#F4ABA5}
 body:not(.theme-light) .t-warn.att-chip,body:not(.theme-light) .att-row.t-warn small{color:#F2C46D}
 body:not(.theme-light) .t-info.att-chip,body:not(.theme-light) .att-row.t-info small{color:var(--pC8D9E6)}
-body:not(.theme-light) .t-ok.att-chip{color:#8FD3B0}
+body:not(.theme-light) .t-ok.att-chip{color:var(--b1l)}
 .att-list{display:flex;flex-direction:column}
 .att-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--pE6D9CF)}
 .att-row:last-child{border-bottom:0}
@@ -2461,7 +2461,7 @@ body:not(.theme-light) .t-ok.att-chip{color:#8FD3B0}
 .att-main small{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:500}
 .att-main small svg{width:13px;height:13px;flex:none}
 .hq-allgood{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 10px;text-align:center}
-.hq-allgood svg{width:30px;height:30px;color:#2F7D5B}
+.hq-allgood svg{width:30px;height:30px;color:var(--ok)}
 .hq-lead{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .hq-lead li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--pE6D9CF)}
 .hq-lead li:last-child{border-bottom:0}
@@ -2493,7 +2493,7 @@ body:not(.theme-light) .att-row,body:not(.theme-light) .hq-lead li{border-color:
 .hq-row .c-num,.hq-row .c-lvl{display:none}
 .cbar{flex:1;height:8px;border-radius:999px;background:rgba(var(--p2F4156-rgb),.08);overflow:hidden;min-width:60px}
 .cbar i{display:block;height:100%;border-radius:999px;background:var(--p567C8D)}
-.cbar i.good{background:#2F7D5B}.cbar i.bad{background:#C2413A}
+.cbar i.good{background:var(--ok)}.cbar i.bad{background:#C2413A}
 .c-comp b{font-variant-numeric:tabular-nums;font-size:13px;min-width:38px;text-align:right}
 .hq-row-h{display:none}
 b.bad{color:#A12F29}
@@ -2534,7 +2534,7 @@ body:not(.theme-light) .hq-log-row{border-color:rgba(var(--pC8D9E6-rgb),.1)}
 /* feedback */
 .fb-kind{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;vertical-align:1px}
 .fb-kind svg{width:12px;height:12px}
-.k-praise.fb-kind,.fb-kinds .k-praise[aria-checked="true"]{color:#1F5A41;background:rgba(47,125,91,.14)}
+.k-praise.fb-kind,.fb-kinds .k-praise[aria-checked="true"]{color:var(--ok);background:rgba(var(--b1rgb),.14)}
 .k-technique.fb-kind,.fb-kinds .k-technique[aria-checked="true"]{color:var(--p2F4156);background:rgba(var(--p567C8D-rgb),.16)}
 .k-focus.fb-kind,.fb-kinds .k-focus[aria-checked="true"]{color:#6E450B;background:rgba(183,121,31,.16)}
 .k-recovery.fb-kind,.fb-kinds .k-recovery[aria-checked="true"]{color:#47399A;background:rgba(91,77,177,.13)}
@@ -2550,14 +2550,14 @@ body:not(.theme-light) .fb-kind,html:root body:not(.theme-light) .fb-kinds .chip
 .fb-ref svg{width:13px;height:13px}
 .fb-seen{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--p4F6272);flex:none}
 .fb-seen svg{width:14px;height:14px}
-.fb-seen.on{color:#24644A}
+.fb-seen.on{color:var(--ok)}
 .fb-acts{display:flex;gap:6px;margin-top:8px}
 .fb-to,.fb-tpl{flex-wrap:wrap}
 .fb-tpl{display:flex;gap:6px}
 .fb-tpl .chip{font-size:12.5px;text-align:left;white-space:normal;line-height:1.3;padding:6px 10px;min-height:36px}
 .fb-tpl .chip svg{width:13px;height:13px;flex:none}
 body:not(.theme-light) .fb-item{border-color:rgba(var(--pC8D9E6-rgb),.1)}
-body:not(.theme-light) .fb-seen.on{color:#8FD3B0}
+body:not(.theme-light) .fb-seen.on{color:var(--b1l)}
 body:not(.theme-light) .fb-ref,body:not(.theme-light) .fb-seen{color:var(--pB9C9D6)}
 
 /* training & reports */
@@ -2576,7 +2576,7 @@ body:not(.theme-light) .fb-ref,body:not(.theme-light) .fb-seen{color:var(--pB9C9
 .hq-rep .h2{margin:0}
 .hq-inc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
 .hq-inc li{display:flex;gap:8px;align-items:flex-start}
-.hq-inc svg{width:15px;height:15px;color:#2F7D5B;flex:none;margin-top:2px}
+.hq-inc svg{width:15px;height:15px;color:var(--ok);flex:none;margin-top:2px}
 .hq-welcome{align-items:center;text-align:center;padding:32px 22px}
 .hq-welcome-ic{width:56px;height:56px;border-radius:18px}
 .hq-welcome .row{justify-content:center}
@@ -2597,7 +2597,7 @@ body:not(.theme-light) :is(.hq-create-ic,.hq-rep-ic,.hq-promo-ic,.hq-welcome-ic)
 .fb-home .grow{display:flex;flex-direction:column;gap:3px;min-width:0}
 .fb-home-q{font-size:14.5px;font-weight:500;line-height:1.4}
 .fb-home-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(var(--p567C8D-rgb),.14);color:var(--p2F4156)}
-.fb-home-ic.k-praise{background:rgba(47,125,91,.14);color:#1F5A41}
+.fb-home-ic.k-praise{background:rgba(var(--b1rgb),.14);color:var(--ok)}
 .fb-home-ic.k-focus{background:rgba(183,121,31,.16);color:#6E450B}
 .fb-home-ic.k-recovery{background:rgba(91,77,177,.13);color:#47399A}
 .fb-mine{padding:16px}
@@ -2633,12 +2633,12 @@ body:not(.theme-light) .path-ic{background:var(--pF5EFEB);color:var(--p2F4156)}
 .goal-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--p567C8D-rgb),.14);color:var(--p3F5F6E);flex:none}
 .goal-t{display:block;font-size:16px;line-height:1.3}
 .goal-pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;background:rgba(var(--p2F4156-rgb),.08);color:var(--p3F5262)}
-.goal-pill.g-good,.goal-pill.g-done{background:rgba(47,125,91,.13);color:#1F5A41}
+.goal-pill.g-good,.goal-pill.g-done{background:rgba(var(--b1rgb),.13);color:var(--ok)}
 .goal-pill.g-warn{background:rgba(183,121,31,.15);color:#6E450B}
 .goal-pill.g-bad{background:rgba(194,65,58,.11);color:#A12F29}
 .goal-bar{height:10px;border-radius:999px;background:rgba(var(--p2F4156-rgb),.08);margin:14px 0 10px;overflow:hidden}
 .goal-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--p2F4156),var(--p567C8D));transition:width var(--t-std)}
-.g-done .goal-bar i,.g-good .goal-bar i{background:linear-gradient(90deg,#2F7D5B,#4FA37B)}
+.g-done .goal-bar i,.g-good .goal-bar i{background:linear-gradient(90deg,var(--ok),rgba(var(--b1rgb),.7))}
 .g-warn .goal-bar i{background:linear-gradient(90deg,#B7791F,#D9A443)}
 .g-bad .goal-bar i{background:#C2413A}
 .goal-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -2651,7 +2651,7 @@ body:not(.theme-light) .path-ic{background:var(--pF5EFEB);color:var(--p2F4156)}
 body:not(.theme-light) .goal-card{background:rgba(var(--p2F4156-rgb),.62);border-color:rgba(var(--pC8D9E6-rgb),.1);box-shadow:none}
 body:not(.theme-light) .goal-nums small,body:not(.theme-light) .goal-note{color:var(--pB9C9D6)}
 body:not(.theme-light) .goal-pill{background:rgba(var(--pC8D9E6-rgb),.14);color:var(--pF5EFEB)}
-body:not(.theme-light) .goal-pill.g-good,body:not(.theme-light) .goal-pill.g-done{color:#8FD3B0}
+body:not(.theme-light) .goal-pill.g-good,body:not(.theme-light) .goal-pill.g-done{color:var(--b1l)}
 body:not(.theme-light) .goal-pill.g-warn{color:#F2C46D}
 body:not(.theme-light) .goal-pill.g-bad{color:#F4ABA5}
 body:not(.theme-light) .goal-ic{background:rgba(var(--pC8D9E6-rgb),.12);color:var(--pC8D9E6)}
@@ -3152,7 +3152,7 @@ img.vi-mark{width:auto!important;object-fit:contain;flex:none;filter:drop-shadow
 .cxlg-ex{border:0;background:#F7F3F0;border-radius:18px;padding:12px 14px}
 .cxlg-ex header b{color:var(--b1,#2F4156)}
 .cxlg-ex .cx-tag{background:#fff;color:var(--b1,#2F4156);border:0;box-shadow:inset 0 0 0 1px rgba(47,65,86,.1);font-weight:700}
-.cxlg-ok{color:#2F7D5B}
+.cxlg-ok{color:var(--ok)}
 .cxlg-set .input{background:#fff;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(47,65,86,.12);color:var(--b1,#2F4156)}
 .cxlg-set .input:focus{outline:none;box-shadow:0 0 0 2px rgba(86,124,141,.45)}
 .cxlg-set .input::placeholder{color:rgba(47,65,86,.38)}
@@ -3215,7 +3215,7 @@ body.kiosk-on{overflow:hidden}
   box-shadow:inset 0 0 0 1px rgba(47,65,86,.06);transition:transform .12s,box-shadow .12s}
 .k-name.big{min-height:80px;font-size:23px}
 .k-name:active{transform:scale(.98)}.k-name:focus-visible{outline:3px solid var(--k-steel);outline-offset:2px}
-.k-name.done{background:#EAF4EF;box-shadow:inset 0 0 0 1.5px #8CC3A6}.k-name.done svg{color:#2F7D5B;width:22px;height:22px}
+.k-name.done{background:rgba(var(--b1rgb),.07);box-shadow:inset 0 0 0 1.5px rgba(var(--b1rgb),.45)}.k-name.done svg{color:var(--ok);width:22px;height:22px}
 .k-name.part{box-shadow:inset 0 0 0 1.5px rgba(86,124,141,.6)}.k-name small{font-size:13px;color:var(--k-steel);font-weight:800}
 .k-all{margin-top:14px}.k-all summary{cursor:pointer;color:var(--k-steel);font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center}
 
@@ -3264,7 +3264,7 @@ body.kiosk-on{overflow:hidden}
 .k-board.one{grid-template-columns:minmax(0,1fr)}
 @media (max-width:820px){.k-board{grid-template-columns:minmax(0,1fr)}}
 .k-card{--q:#2F4156;padding:14px 16px 10px;border-radius:22px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--q) 55%,transparent),0 8px 28px rgba(47,65,86,.07)}
-.k-card.q1{--q:#B4473A}.k-card.q2{--q:#3760A3}.k-card.q3{--q:#2F7D5B}.k-card.q4{--q:#B7791F}
+.k-card.q1{--q:#B4473A}.k-card.q2{--q:#3760A3}.k-card.q3{--q:var(--ok)}.k-card.q4{--q:#B7791F}
 .k-card header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .k-q{display:grid;place-items:center;min-width:46px;height:34px;padding:0 8px;border-radius:10px;background:var(--q);color:#fff;font-weight:900;font-size:18px}
 .k-card h3{margin:0;flex:1;min-width:0;font-size:clamp(19px,2.3vw,24px);font-weight:900;letter-spacing:-.01em;color:var(--k-ink);text-transform:uppercase}
@@ -3282,7 +3282,7 @@ body.kiosk-on{overflow:hidden}
 .k-tick{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid rgba(47,65,86,.35);background:#fff;color:transparent;cursor:pointer;touch-action:manipulation;justify-self:center}
 .k-tick svg{width:24px;height:24px;stroke-width:3}
 .k-tick:hover{color:rgba(47,65,86,.35)}
-.k-tick[aria-pressed="true"]{background:#2F7D5B;border-color:#2F7D5B;color:#fff}
+.k-tick[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
 .k-tick:focus-visible{outline:3px solid var(--k-steel);outline-offset:2px}
 .k-free{margin:8px 0 6px;color:var(--k-soft)}
 .k-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 14px 12px 20px;border-radius:22px;background:#fff;box-shadow:0 1px 2px rgba(47,65,86,.05),0 8px 28px rgba(47,65,86,.07)}
@@ -3426,10 +3426,17 @@ html:root body .iron-hero .grow{min-width:0}
 .xp-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.xp-row b{display:block;font-size:14px}.xp-row small{font-size:12px}
 .xp-v{width:84px;text-align:center}.xp-chk svg{width:14px;height:14px}
 .xp-tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.xp-tg label{display:grid;gap:2px}
+/* the school's added items inside each section */
+.xp-sec{gap:8px}.xp-sec:empty{display:none}
+.xp-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(var(--b1rgb),.08);color:var(--b1);flex:none}.xp-ic svg{width:16px;height:16px}
+.xp-add{align-self:flex-start}
+.xp-col{background:rgba(var(--b1rgb),.035)}
+th.xp-col{white-space:nowrap}
+.spd-t .xp-by{display:block;font-size:11.5px;margin-top:4px}
 /* privacy & your data */
 .pv-state{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(var(--b1rgb),.06)}
 .pv-state>svg{width:26px;height:26px;flex:none}.pv-state b{display:block;font-size:17px}.pv-state small{color:var(--muted);font-size:13px}
-.pv-state.pv-on{background:rgba(47,125,91,.10)}.pv-state.pv-on>svg{color:#2F7D5B}
+.pv-state.pv-on{background:rgba(var(--b1rgb),.10)}.pv-state.pv-on>svg{color:var(--ok)}
 .pv-state.pv-wait{background:rgba(183,121,31,.12)}.pv-state.pv-wait>svg{color:#8A5A12}
 .pv-list{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}.pv-list li{display:flex;align-items:center;gap:8px}.pv-list svg{width:16px;height:16px;color:var(--b2d,#567C8D);flex:none}
 .pv-p{font-size:14px;margin:0}.pv-p.warn{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(183,121,31,.12)}.pv-p.warn svg{width:18px;height:18px;flex:none;margin-top:2px}
@@ -3457,7 +3464,7 @@ html.no-share .beta-card{display:none!important}   /* the beta / invite-friends 
 .ob-list{display:grid;gap:8px}.ob-row{padding:8px 10px;border-radius:14px;border:1px solid var(--line)}
 .ob-who{display:flex;align-items:center;gap:10px}.ob-who b{font-size:14px;word-break:break-all}.ob-who small{display:block;font-size:12px}
 .ob-dot{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(var(--b1rgb),.08);flex:none}.ob-dot svg{width:14px;height:14px}
-.ob-dot.on{background:#2F7D5B;color:#fff}
+.ob-dot.on{background:var(--ok);color:#fff}
 .ob-par{display:flex;align-items:center;gap:6px;margin:6px 0 0 14px}.ob-par>svg{width:14px;height:14px;color:var(--muted);flex:none}.ob-par .ob-who{flex:1}
 /* badges & the title board */
 .bd-medal{display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;background:#E7E9EC;color:#9AA2AB;flex:none;box-shadow:inset 0 0 0 2px rgba(0,0,0,.04)}
@@ -3554,6 +3561,29 @@ html:root body .ai-card{margin:0}
 /* Home columns: a real stack with the same rhythm (the old "gap" did nothing on a block box) */
 html:root body .dash .col{display:flex;flex-direction:column;gap:16px}
 html:root body .dash .col>*{margin-top:0!important;margin-bottom:0!important}
+/* a met speed/agility target reads as an achievement in the school's color (not a grey, switched-off tile) */
+html:root body .spd-t.met{border-color:rgba(var(--b1rgb),.55);background:rgba(var(--b1rgb),.06)}
+html:root body .spd-t.met .spd-tg{color:var(--b1);font-weight:700}
+html:root body .spd-t.met .qbar i,html:root body .spd-t.met [class*=bar] i{background:var(--b1)}
+
+/* ---------- big screens (weight-room boards, wide monitors): grounded, not floating ----------
+   The sidebar is attached to the edge, Coach HQ uses the whole width, and the "Viewing a school" bar is a docked strip. */
+.hq-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hq-actions .view-slot{order:-1}
+@media (min-width:1024px){
+  html:root body #viewBar{left:0;right:0;top:0;transform:none;max-width:none;border-radius:0;justify-content:center;padding:6px 16px;box-shadow:0 1px 0 rgba(0,0,0,.25);background:#1A1D23}
+  html:root body.viewing #nav{top:42px!important;height:calc(100% - 42px)!important}
+  html:root body.viewing #app{padding-top:42px}
+}
+@media (min-width:1360px){
+  html:root body.hq-mode #view{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:44px!important;padding-right:44px!important}
+  html:root body #nav{padding:0!important}
+  html:root body #nav .bar{border-radius:0!important;border-width:0 1px 0 0!important;border-style:solid!important;border-color:rgba(17,24,39,.08)!important;box-shadow:none!important;padding:18px 12px!important}
+  /* panels sit on the page with a crisp edge and a quieter shadow: easier to read from across the room */
+  html:root body.hq-mode .panel,html:root body.hq-mode .hq-card,html:root body.hq-mode .hq-kpi{box-shadow:0 1px 2px rgba(17,24,39,.06),0 6px 18px -10px rgba(17,24,39,.22)!important;border:1px solid rgba(17,24,39,.09)!important}
+  html:root body.hq-mode .hq-head .h1{font-size:40px}
+}
+@media (min-width:1600px){ html:root body:not(.hq-mode):not(.wall-mode) #view{max-width:1320px} }
 </style>
 </head>
 <body>
@@ -16810,7 +16840,8 @@ const GOAL_LEVELS = ['Maroon', 'Orange', 'Hokie', 'Iron Hokie'];
 const GOAL_LIFTS = ['Squat', 'Bench', 'Clean', 'Jerk', 'Total'];
 const GOAL_PILLARS = [['strength', 'Strength'], ['conditioning', 'Conditioning'], ['speed', 'Speed & agility']];
 const LIFT_KEYS = ['squat', 'bench', 'clean', 'jerk'];
-const LINE_DEFAULT = ['OL', 'DT', 'DE'];   // in 2-group mode, who counts as a lineman until the coach says otherwise
+const LINE_DEFAULT = ['OL', 'DT', 'DE'];
+const XH = { heads: () => '', cells: () => '', items: () => '' };   // the school's added items in each section (pillars.js)   // in 2-group mode, who counts as a lineman until the coach says otherwise
 const Goals = {
   set() { return (Brand.o().settings || {}); },
   /* position groups: the college's 4, or 2 (Linemen / Skills) */
@@ -16875,10 +16906,11 @@ const Goals = {
         ${two ? `<span class="label" id="gsLine" style="margin-top:8px">Linemen are</span><div class="chips" role="group" aria-labelledby="gsLine">${Object.keys(POSITIONS).map(k => `<button type="button" class="chip" data-act="sc-gpos" data-k="${k}" aria-pressed="${this.linemen(S0).includes(k)}">${esc(POSITIONS[k].name)}</button>`).join('')}</div><small class="muted">Everyone else is a Skills player. Linemen start from the college linemen numbers, Skills from the QB/WR/DB numbers.</small>` : ''}</div>
       <div class="field"><span class="label" id="gsNames">Lift names on the standards</span><div class="gs-names" role="group" aria-labelledby="gsNames">${LIFT_KEYS.map((k, i) => `<label class="gs-name"><small class="muted">${GOAL_LIFTS[i]}</small><input class="input" data-ln="${k}" maxlength="20" value="${esc((S0.lift_names || {})[k] || '')}" placeholder="${GOAL_LIFTS[i]}" aria-label="Name for ${GOAL_LIFTS[i]}"></label>`).join('')}</div><small class="muted">Leave empty to keep the name. Only the label changes — the numbers stay with the same lift.</small></div>
       <div class="field"><span class="label">Lifting levels (lb) for</span><div class="seg sc-gseg" role="group" aria-label="Position group">${keys.map(k => `<button type="button" data-act="sc-gg" data-g="${k}" aria-pressed="${k === g}">${esc(this.glabel(k, S0))}</button>`).join('')}</div></div>
-      <div class="tbl-wrap"><table class="tbl sc-std sc-lifts"><thead><tr><th>Level</th>${H.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
-        ${[...GOAL_LEVELS].reverse().map(l => `<tr><td>${nm(l)}</td>${H.map((h, i) => `<td><input class="input num" data-gl="${g}|${l}|${i}" inputmode="numeric" value="${own[l] && own[l][i] != null ? own[l][i] : ''}" placeholder="${VT_GOALS[g].levels[l][i]}" aria-label="${nm(l)} ${esc(h)} for ${esc(this.glabel(g, S0))}"></td>`).join('')}</tr>`).join('')}
+      <div class="tbl-wrap"><table class="tbl sc-std sc-lifts"><thead><tr><th>Level</th>${H.map(h => `<th>${esc(h)}</th>`).join('')}${XH.heads(d)}</tr></thead><tbody>
+        ${[...GOAL_LEVELS].reverse().map(l => `<tr><td>${nm(l)}</td>${H.map((h, i) => `<td><input class="input num" data-gl="${g}|${l}|${i}" inputmode="numeric" value="${own[l] && own[l][i] != null ? own[l][i] : ''}" placeholder="${VT_GOALS[g].levels[l][i]}" aria-label="${nm(l)} ${esc(h)} for ${esc(this.glabel(g, S0))}"></td>`).join('')}${XH.cells(d, g, l, nm(l))}</tr>`).join('')}
       </tbody></table></div>
       <small class="muted">Rules stay the same: every level needs its total; the first level needs all four lifts, then 3, 2 and 1; "Super" needs every top-level lift.</small>
+      ${XH.items(d, 'strength')}
       ${changed ? `<button class="btn sm ghost" type="button" data-act="sc-greset">${icon('rotate-ccw')} Back to the college standards</button>` : ''}</section>`;
   },
   /* ---------- conditioning: the 16 × 110 test, runs needed and seconds per run by group ---------- */
@@ -16889,7 +16921,7 @@ const Goals = {
       <div class="field"><label for="gcReps">Runs that must be on time</label><div class="input-unit"><input class="input num" id="gcReps" inputmode="numeric" value="${C.reps != null ? C.reps : ''}" placeholder="16"><span>of the runs</span></div></div>
       <div class="tbl-wrap"><table class="tbl sc-std sc-cond"><thead><tr><th>Group</th><th>Time per 110 yd (s)</th></tr></thead><tbody>
         ${this.gkeys(d.settings).map(g => `<tr><td>${esc(this.glabel(g, d.settings))}</td><td><input class="input num" data-gc="${g}" inputmode="decimal" value="${sec[g] != null ? sec[g] : ''}" placeholder="${this.bookSec(g, d.settings)}" aria-label="Seconds per 110 yards for ${esc(this.glabel(g, d.settings))}"></td></tr>`).join('')}
-      </tbody></table></div><small class="muted">Book standard shown in grey (it varies by position inside some groups).</small></section>`;
+      </tbody></table></div><small class="muted">Book standard shown in grey (it varies by position inside some groups).</small>${XH.items(d, 'conditioning')}</section>`;
   },
   /* ---------- speed & agility: which tests count, and the targets ---------- */
   speedEditor(d) {
@@ -16899,7 +16931,7 @@ const Goals = {
       <div class="chips" role="group" aria-label="Tests needed for the title">${SPEED_METRICS.map(m => `<button type="button" class="chip" data-act="sc-sreq" data-m="${m}" aria-pressed="${req.includes(m)}">${esc(METRICS[m].name.replace(/ \(.*\)/, ''))}</button>`).join('')}</div>
       <div class="tbl-wrap"><table class="tbl sc-std sc-speed"><thead><tr><th>Group</th>${SPEED_METRICS.map(m => `<th>${({ sprint40: '40 yd (s)', shuttle20: 'Shuttle (s)', cone3: '3-cone (s)', vj: 'Vertical (in)', broad: 'Broad (in)' })[m] || esc(METRICS[m].name)}</th>`).join('')}</tr></thead><tbody>
         ${this.gkeys(d.settings).map(g => `<tr><td>${esc(this.glabel(g, d.settings))}</td>${SPEED_METRICS.map(m => `<td><input class="input num" data-gs="${g}:${m}" inputmode="decimal" value="${sp[g] && sp[g][m] != null ? sp[g][m] : ''}" placeholder="${SPEED_STD[g][m]}" aria-label="${esc(this.glabel(g, d.settings))} ${esc(METRICS[m].name)}"></td>`).join('')}</tr>`).join('')}
-      </tbody></table></div></section>`;
+      </tbody></table></div>${XH.items(d, 'speed')}</section>`;
   },
   BOOK110: { OL: 19, DT: 19, DE: 17, LB: 17, TE: 17, QB: 18, Spec: 18, FB: 18, WR: 16, DB: 16, TB: 16 },
   bookSec(g, S) { const v = [...new Set(Object.keys(POSITIONS).filter(k => this.gof(k, S) === g).map(k => this.BOOK110[POSITIONS[k].tok]).filter(Boolean))].sort((a, b) => a - b); return v.length > 1 ? `${v[0]}–${v[v.length - 1]}` : v[0] || ''; },
@@ -16954,7 +16986,7 @@ Speed.group = function () { const p = State.profile; return Goals.gof((p && p.po
     return h;
   };
   const ah = Awards.html.bind(Awards);
-  Awards.html = function () { const h = ah(); return Goals.custom() ? h.replace(' · goals in lb<', ' · goals in lb, set by your school<') : h; };
+  Awards.html = function () { const h = ah().replace(/(<div class="panel-head">[\s\S]*?<span class="label")/, '$1 data-raw'); return Goals.custom() ? h.replace(' · goals in lb<', ' · goals in lb, set by your school<') : h; };
   const ach = ACH.find(a => a.id === 'iron_hokie');
   if (ach) Object.defineProperty(ach, 'desc', { get() { const k = Goals.keys().map(x => GOAL_PILLARS.find(p => p[0] === x)[1].toLowerCase()); return (k.length > 1 ? k.slice(0, -1).join(', ') + ' and ' + k[k.length - 1] : k[0]).replace(/^./, c => c.toUpperCase()) + (k.length > 1 ? ' — every pillar met.' : ' met.'); }, configurable: true });
 
@@ -17459,106 +17491,199 @@ TAB_OF.ironboard = 'more'; Social.live.add('ironboard'); if (typeof NavFive !== 
 
 </script>
 <script>
-/* ============ THE SCHOOL'S OWN PILLARS (a 5th, 6th…) ============
-   Coaches add pillars to the title on Iron standards: a name, what it takes, and how it is met —
-   "Coach signs it off" (attendance, leadership, a skill…) or "A test with a target" per position group
-   (any unit, lower or higher is better — a different conditioning test, a mobility test, another speed test).
-   Coaches sign athletes off (or type their result) right there; the athlete's goal screen counts it. */
+/* ============ THE SCHOOL'S OWN ITEMS ON THE IRON STANDARDS ============
+   Coaches add their own items right in the section they belong to:
+   • Lifts — an added lift (e.g. Front Squat) with a number for every level, per position group, like the four main lifts.
+   • Conditioning, Speed & agility — an added test with a target per group (any unit, lower or higher is better),
+     or something the coach signs off.
+   • Other — anything else the program needs (attendance, mobility, leadership…), signed off or tested.
+   Up to 6 in all. Coaches record results / sign athletes off under each item; on the athlete's goal screen an added
+   item shows inside its own section (the lift in the strength table, the test with the speed targets) and counts
+   toward that pillar. */
 Object.entries({ 'clipboard-check': 'M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4' }).forEach(([k, v]) => { if (!ICONS[k]) ICONS[k] = v; });
+const XP_CATS = { strength: ['Lifts', 'Add a lift', 'dumbbell'], conditioning: ['Conditioning', 'Add a conditioning test', 'wind'], speed: ['Speed & agility', 'Add a speed or agility test', 'gauge'], other: ['Other', 'Add a pillar', 'clipboard-check'] };
+const XP_MAX = 6;
 const XP = {
   list(S) { return ((S || Goals.set()).xpillars) || []; },
+  /* the section an item lives in (older items had none: a lift in lb goes with the lifts) */
+  cat(p) { return XP_CATS[p.cat] ? p.cat : (p.kind === 'test' && /^(lb|lbs|kg)$/i.test(p.unit || '') ? 'strength' : 'other'); },
+  of(cat, S) { return this.list(S).filter(p => this.cat(p) === cat); },
   marks() { return Social.get('pmarks', () => Social.rpc('pillar_marks_mine'), 60000); },
-  target(p, g) { const t = p.target || {}; return t[g] != null ? +t[g] : null; },
-  met(p, v, g) { const t = this.target(p, g); if (t == null || v == null || v === '') return null; return p.better === 'lower' ? +v <= t : +v >= t; },
-  rule(p, S) { if (p.kind !== 'test') return 'Your coach signs it off'; const ks = Goals.gkeys(S); return `${p.better === 'lower' ? 'At most' : 'At least'} ${ks.filter(g => this.target(p, g) != null).map(g => `${fmtNum(this.target(p, g), 2)}${p.unit ? ' ' + esc(p.unit) : ''} (${esc(Goals.glabel(g, S))})`).join(' · ')}`; },
-  /* ---------- the editor section on Iron standards ---------- */
-  section(d, hq) {
-    const L = d.settings.xpillars || [], saved = new Set(((Goals.st && Goals.st.saved) || []).map(p => p.id));
-    return `<section class="panel stack" data-stg id="sc-xp"><h2 class="h3">${icon('clipboard-check')} Your own pillars</h2>
-      <p class="muted" style="font-size:13px">Add a 5th pillar — or a few — for anything your program needs: attendance, mobility, a different conditioning or speed test… Up to 6. Turn each on or off under "Needed for the title".</p>
-      ${L.length ? L.map((p, i) => `<div class="xp-item"><span class="xp-n">${i + 4}</span><div class="grow"><b>${esc(p.name)}</b>${p.desc ? `<small class="muted">${esc(p.desc)}</small>` : ''}<small class="xp-rule">${icon(p.kind === 'test' ? 'gauge' : 'clipboard-check')} ${this.rule(p, d.settings)}</small></div>
-        <div class="row"><button class="btn sm ghost" type="button" data-act="xp-edit" data-i="${i}" aria-label="Edit ${esc(p.name)}">${icon('pencil')}</button><button class="btn sm ghost" type="button" data-act="xp-rm" data-i="${i}" aria-label="Remove ${esc(p.name)}">${icon('trash-2')}</button></div></div>
-        ${saved.has(p.id) ? this.signoffs(p, d.settings) : `<p class="muted xp-note">Save to start signing athletes off.</p>`}`).join('') : ''}
-      ${L.length < 6 ? `<button class="btn" type="button" data-act="xp-edit" data-i="-1">${icon('plus')} Add a pillar</button>` : ''}</section>`;
+  /* an added lift's number for one group and level */
+  lv(p, g, l) { const x = p.lv && p.lv[g]; return x && x[l] != null && isFinite(+x[l]) ? +x[l] : null; },
+  target(p, g) {
+    if (this.cat(p) === 'strength' && p.lv) { for (const l of ['Iron Hokie', 'Hokie', 'Orange', 'Maroon']) { const v = this.lv(p, g, l); if (v != null) return v; } }
+    const t = p.target || {}; return t[g] != null ? +t[g] : null;
   },
-  /* ---------- sign-offs: the team's athletes, one row each ---------- */
+  met(p, v, g) { const t = this.target(p, g); if (t == null || v == null || v === '') return null; return p.better === 'lower' ? +v <= t : +v >= t; },
+  unit(p) { return this.cat(p) === 'strength' ? 'lb' : (p.unit || ''); },
+  rule(p, S) {
+    if (p.kind !== 'test') return 'Your coach signs it off';
+    if (this.cat(p) === 'strength') return 'A number for every level, in the table above · the title needs the top level';
+    const ks = Goals.gkeys(S); return `${p.better === 'lower' ? 'At most' : 'At least'} ${ks.filter(g => this.target(p, g) != null).map(g => `${fmtNum(this.target(p, g), 2)}${p.unit ? ' ' + esc(p.unit) : ''} (${esc(Goals.glabel(g, S))})`).join(' · ')}`;
+  },
+  newId() { return 'x' + Math.random().toString(36).slice(2, 10).replace(/[^a-z0-9]/g, '0'); },
+  /* ---------- editor: the added lifts as columns of the levels table ---------- */
+  heads(d) { return this.of('strength', d.settings).map(p => `<th class="xp-col">${esc(p.name)}</th>`).join(''); },
+  cells(d, g, l, lname) {
+    return this.of('strength', d.settings).map(p => { const v = this.lv(p, g, l);
+      return `<td class="xp-col"><input class="input num" data-xl="${p.id}|${g}|${l}" inputmode="numeric" value="${v != null ? v : ''}" placeholder="—" aria-label="${lname} ${esc(p.name)} for ${esc(Goals.glabel(g, d.settings))}"></td>`; }).join('');
+  },
+  /* ---------- editor: one section's added items, their sign-offs, and its add button ---------- */
+  items(d, cat) {
+    const L = this.list(d.settings), mine = L.map((p, i) => ({ p, i })).filter(x => this.cat(x.p) === cat), saved = new Set(((Goals.st && Goals.st.saved) || []).map(p => p.id));
+    const C = XP_CATS[cat], room = L.length < XP_MAX;
+    return `<div class="xp-sec stack" data-xpsec="${cat}">
+      ${mine.map(({ p, i }) => `<div class="xp-item"><span class="xp-ic">${icon(p.kind === 'test' ? C[2] : 'clipboard-check')}</span><div class="grow"><b>${esc(p.name)}</b>${p.desc ? `<small class="muted">${esc(p.desc)}</small>` : ''}<small class="xp-rule">${this.rule(p, d.settings)}</small></div>
+        <div class="row"><button class="btn sm ghost" type="button" data-act="xp-edit" data-i="${i}" aria-label="Edit ${esc(p.name)}">${icon('pencil')}</button><button class="btn sm ghost" type="button" data-act="xp-rm" data-i="${i}" aria-label="Remove ${esc(p.name)}">${icon('trash-2')}</button></div></div>
+        ${saved.has(p.id) ? this.signoffs(p, d.settings) : `<p class="muted xp-note">Save to start ${p.kind === 'test' ? 'recording results' : 'signing athletes off'}.</p>`}`).join('')}
+      ${room ? `<button class="btn sm xp-add" type="button" data-act="xp-edit" data-i="-1" data-cat="${cat}">${icon('plus')} ${C[1]}</button>` : (mine.length ? '' : `<small class="muted">You have ${XP_MAX} added items, the most there can be.</small>`)}</div>`;
+  },
+  /* the "Other" section (attendance, mobility…) sits just before the conditioning test */
+  section(d) {
+    return `<section class="panel stack" data-stg id="sc-xp"><h2 class="h3">${icon('clipboard-check')} Other pillars</h2>
+      <p class="muted" style="font-size:13px">Anything else your program needs for the title: attendance, mobility, leadership… Lifts, conditioning and speed tests are added in their own sections. Up to ${XP_MAX} added items in all; turn each on or off under "Needed for the title".</p>
+      ${this.items(d, 'other')}</section>`;
+  },
+  /* ---------- sign-offs / results: the team's athletes, one row each ---------- */
   team() {
     if (UI.route.name === 'hq') return HQ.tid();
     const v = Coach.teams().v; const T = v && (v.coaching || []); if (!T || !T.length) return null;
     return (T.find(t => t.id === this.tsel) || T[0]).id;
   },
   signoffs(p, S) {
-    const tid = this.team(); if (!tid) return `<p class="muted xp-note">Sign-offs are done per team — open one of your teams.</p>`;
+    const tid = this.team(); if (!tid) return `<p class="muted xp-note">Results are recorded per team — open one of your teams.</p>`;
     const R = HQ.roster(tid).v, M = Social.get('pmt:' + tid, () => Social.rpc('pillar_marks_team', { p_team: tid }), 20000).v;
     if (!R || !M) return `<div class="xp-sign">${Social.skel(1)}</div>`;
-    const A = (R.athletes || []), by = new Map(M.filter(m => m.pillar === p.id).map(m => [m.user, m])), n = A.filter(a => (by.get(a.id) || {}).passed).length;
-    return `<details class="xp-sign"${this.open === p.id ? ' open' : ''} data-xp="${p.id}"><summary><b>Sign-offs</b> <span class="badge">${n} of ${A.length} met</span>${R.team ? ` <small class="muted">· ${esc(R.team.name)}</small>` : ''}</summary>
+    const A = (R.athletes || []), by = new Map(M.filter(m => m.pillar === p.id).map(m => [m.user, m])), n = A.filter(a => (by.get(a.id) || {}).passed).length, u = this.unit(p);
+    return `<details class="xp-sign"${this.open === p.id ? ' open' : ''} data-xp="${p.id}"><summary><b>${p.kind === 'test' ? 'Results' : 'Sign-offs'}</b> <span class="badge">${n} of ${A.length} met</span>${R.team ? ` <small class="muted">· ${esc(R.team.name)}</small>` : ''}</summary>
       ${A.length ? A.map(a => { const m = by.get(a.id) || {}, g = Goals.gof(a.position || 'OL', S);
         const hid = a.consent && !a.consent.shared && !a.position;
-        return `<div class="xp-row"><div class="grow"><b>${esc(a.name)}</b><small class="muted">${hid ? `Position not shared · ${esc(Goals.glabel(g, S))} target used` : esc(Goals.glabel(g, S))}${p.kind === 'test' && this.target(p, g) != null ? ` · target ${fmtNum(this.target(p, g), 2)} ${esc(p.unit || '')}` : ''}</small></div>
-          ${p.kind === 'test' ? `<label class="sr-only" for="xpv-${p.id}-${a.id}">${esc(a.name)} result</label><input class="input num xp-v" id="xpv-${p.id}-${a.id}" inputmode="decimal" value="${m.value != null ? m.value : ''}" placeholder="${esc(p.unit || 'result')}"><button class="btn sm" type="button" data-act="xp-val" data-p="${p.id}" data-u="${a.id}" data-g="${g}">Save</button>${m.value != null ? `<span class="badge ${m.passed ? 'ok' : ''}">${m.passed ? 'Met' : 'Not yet'}</span>` : ''}`
+        return `<div class="xp-row"><div class="grow"><b>${esc(a.name)}</b><small class="muted">${hid ? `Position not shared · ${esc(Goals.glabel(g, S))} target used` : esc(Goals.glabel(g, S))}${p.kind === 'test' && this.target(p, g) != null ? ` · target ${fmtNum(this.target(p, g), 2)} ${esc(u)}` : ''}</small></div>
+          ${p.kind === 'test' ? `<label class="sr-only" for="xpv-${p.id}-${a.id}">${esc(a.name)} result</label><input class="input num xp-v" id="xpv-${p.id}-${a.id}" inputmode="decimal" value="${m.value != null ? m.value : ''}" placeholder="${esc(u || 'result')}"><button class="btn sm" type="button" data-act="xp-val" data-p="${p.id}" data-u="${a.id}" data-g="${g}">Save</button>${m.value != null ? `<span class="badge ${m.passed ? 'ok' : ''}">${m.passed ? 'Met' : 'Not yet'}</span>` : ''}`
           : `<button class="chip xp-chk" type="button" data-act="xp-chk" data-p="${p.id}" data-u="${a.id}" aria-pressed="${!!m.passed}">${icon(m.passed ? 'check' : 'circle')} ${m.passed ? 'Met' : 'Not yet'}</button>`}</div>`; }).join('') : '<p class="muted">No athletes on this team yet.</p>'}</details>`;
   },
+  /* the numbers typed in the lifts table go into the draft (the group on screen only) */
+  read(d) {
+    const box = $$('[data-xl]'); if (!box.length) return;
+    box.forEach(i => { const [id, g, l] = i.dataset.xl.split('|'), p = this.list(d.settings).find(x => x.id === id); if (!p) return;
+      const v = i.value.trim().replace(',', '.'), n = v !== '' && isFinite(+v) && +v > 0 ? Math.round(+v) : null;
+      p.lv = p.lv || {}; const G = p.lv[g] = Object.assign({}, p.lv[g] || {}); if (n == null) delete G[l]; else G[l] = n; if (!Object.keys(G).length) delete p.lv[g]; });
+  },
   /* ---------- add / edit ---------- */
-  edit(i) {
-    Goals.read(); const d = Goals.st.d, L = d.settings.xpillars = d.settings.xpillars || [], p = i >= 0 ? Object.assign({}, L[i]) : { name: '', desc: '', kind: 'check', unit: '', better: 'higher', target: {} };
-    const keys = Goals.gkeys(d.settings);
-    const body = () => `<div class="field"><label for="xpName">Pillar name</label><input class="input" id="xpName" maxlength="30" value="${esc(p.name)}" placeholder="e.g. Mobility, Attendance, 300-yd Shuttle"></div>
-      <div class="field"><label for="xpDesc">What it takes <span class="muted">(optional)</span></label><input class="input" id="xpDesc" maxlength="160" value="${esc(p.desc)}" placeholder="e.g. Make 90% of lifts this season"></div>
-      <div class="field"><span class="label" id="xpKL">How it's met</span><div class="seg" role="group" aria-labelledby="xpKL"><button type="button" data-xpk="check" aria-pressed="${p.kind !== 'test'}">Coach signs it off</button><button type="button" data-xpk="test" aria-pressed="${p.kind === 'test'}">A test with a target</button></div></div>
+  edit(i, cat) {
+    Goals.read(); const d = Goals.st.d, L = d.settings.xpillars = d.settings.xpillars || [];
+    const p = i >= 0 ? JSON.parse(JSON.stringify(L[i])) : { id: this.newId(), name: '', desc: '', kind: cat === 'other' ? 'check' : 'test', unit: cat === 'speed' ? 's' : '', better: cat === 'speed' ? 'lower' : 'higher', target: {}, cat };
+    p.cat = this.cat(p); if (!p.target) p.target = {};
+    const keys = Goals.gkeys(d.settings), lift = p.cat === 'strength', C = XP_CATS[p.cat];
+    const ph = { strength: 'e.g. Front Squat, Incline Bench', conditioning: 'e.g. 300-yd Shuttle, Mile run', speed: 'e.g. 10-yd Split, Pro Agility', other: 'e.g. Attendance, Mobility, Leadership' }[p.cat];
+    const body = () => `<div class="field"><label for="xpName">${lift ? 'Lift name' : 'Name'}</label><input class="input" id="xpName" maxlength="30" value="${esc(p.name)}" placeholder="${ph}"></div>
+      <div class="field"><label for="xpDesc">What it takes <span class="muted">(optional)</span></label><input class="input" id="xpDesc" maxlength="160" value="${esc(p.desc)}" placeholder="${lift ? 'e.g. Tested max, coach present' : 'e.g. Make 90% of lifts this season'}"></div>
+      ${lift ? `<p class="muted" style="font-size:13px">After you add it, the lift gets its own column in the levels table: type a number for each level (${GOAL_LEVELS.map(l => esc(Brand.lvl ? Brand.lvl(l) : l)).join(', ')}) for every position group. Your coaches record each athlete's max under the table.</p>` : `
+      <div class="field"><span class="label" id="xpKL">How it's met</span><div class="seg" role="group" aria-labelledby="xpKL"><button type="button" data-xpk="test" aria-pressed="${p.kind === 'test'}">A test with a target</button><button type="button" data-xpk="check" aria-pressed="${p.kind !== 'test'}">Coach signs it off</button></div></div>
       ${p.kind === 'test' ? `<div class="grid2"><div class="field"><label for="xpUnit">Unit</label><input class="input" id="xpUnit" maxlength="12" value="${esc(p.unit)}" placeholder="s, in, reps, lb…"></div>
         <div class="field"><span class="label" id="xpBL">Better is</span><div class="seg" role="group" aria-labelledby="xpBL"><button type="button" data-xpb="lower" aria-pressed="${p.better === 'lower'}">Lower</button><button type="button" data-xpb="higher" aria-pressed="${p.better !== 'lower'}">Higher</button></div></div></div>
-        <div class="field"><span class="label">Target by group</span><div class="xp-tg">${keys.map(g => `<label><small class="muted">${esc(Goals.glabel(g, d.settings))}</small><input class="input num" data-xpt="${g}" inputmode="decimal" value="${p.target && p.target[g] != null ? p.target[g] : ''}"></label>`).join('')}</div></div>` : ''}
-      <p class="err-msg" id="xpErr" role="alert"></p><button class="btn primary big block" type="button" id="xpGo">${i >= 0 ? 'Save pillar' : 'Add pillar'}</button>`;
+        <div class="field"><span class="label">Target by group</span><div class="xp-tg">${keys.map(g => `<label><small class="muted">${esc(Goals.glabel(g, d.settings))}</small><input class="input num" data-xpt="${g}" inputmode="decimal" value="${p.target && p.target[g] != null ? p.target[g] : ''}"></label>`).join('')}</div></div>` : ''}`}
+      <p class="err-msg" id="xpErr" role="alert"></p><button class="btn primary big block" type="button" id="xpGo">${i >= 0 ? 'Save' : C[1]}</button>`;
     const grab = sh => { p.name = $('#xpName', sh).value.trim(); p.desc = $('#xpDesc', sh).value.trim(); if ($('#xpUnit', sh)) p.unit = $('#xpUnit', sh).value.trim(); $$('[data-xpt]', sh).forEach(x => { const v = x.value.trim().replace(',', '.'); if (v === '') delete p.target[x.dataset.xpt]; else p.target[x.dataset.xpt] = +v; }); };
-    Sheet.open({ title: i >= 0 ? 'Edit pillar' : 'Add a pillar', html: `<div id="xpBody" class="stack">${body()}</div>`, onMount: sh => {
+    Sheet.open({ title: i >= 0 ? `Edit ${p.name || 'item'}` : C[1], html: `<div id="xpBody" class="stack">${body()}</div>`, onMount: sh => {
       const wire = () => {
         $$('[data-xpk]', sh).forEach(b => b.onclick = () => { grab(sh); p.kind = b.dataset.xpk; $('#xpBody', sh).innerHTML = body(); wire(); });
         $$('[data-xpb]', sh).forEach(b => b.onclick = () => { grab(sh); p.better = b.dataset.xpb; $('#xpBody', sh).innerHTML = body(); wire(); });
         $('#xpGo', sh).onclick = async () => {
           grab(sh); const er = $('#xpErr', sh);
-          if (!p.name) { er.textContent = 'Give the pillar a name.'; return; }
+          if (!p.name) { er.textContent = 'Give it a name.'; return; }
           if (/[<>]/.test(p.name + p.desc + p.unit)) { er.textContent = 'Please leave out < and >.'; return; }
-          if (p.kind === 'test' && !Object.values(p.target).some(v => isFinite(v))) { er.textContent = 'Give at least one group a target.'; return; }
-          if (p.kind === 'test' && Object.values(p.target).some(v => !isFinite(v) || v < 0)) { er.textContent = 'Targets must be numbers.'; return; }
-          if (p.kind !== 'test') { p.target = {}; p.unit = ''; }
+          if (lift) { p.kind = 'test'; p.unit = 'lb'; p.better = 'higher'; p.lv = p.lv || {}; }
+          else {
+            if (p.kind === 'test' && !Object.values(p.target).some(v => isFinite(v))) { er.textContent = 'Give at least one group a target.'; return; }
+            if (p.kind === 'test' && Object.values(p.target).some(v => !isFinite(v) || v < 0)) { er.textContent = 'Targets must be numbers.'; return; }
+            if (p.kind !== 'test') { p.target = {}; p.unit = ''; }
+          }
           if (i >= 0) L[i] = p; else L.push(p);
           await Sheet.close(); const sv = $('[data-act=sc-gsave]'); if (sv) sv.click();
         };
       }; wire();
     } });
-  }
+  },
+  /* ---------- the athlete's side ---------- */
+  mark(p, M, g) {
+    const m = (M || {})[p.id] || {}, v = m.value != null ? +m.value : null;
+    const met = p.kind === 'test' && v != null && this.target(p, g) != null ? !!this.met(p, v, g) : !!m.passed;
+    const t = this.target(p, g), pct = met ? 1 : (p.kind === 'test' && v != null && t ? clamp(p.better === 'lower' ? t / v : v / t, 0, .99) : 0);
+    return { v, met, pct, t };
+  },
+  myMarks() { return (Cloud.on && Cloud.profile && Social.on() ? this.marks().v : null) || {}; }
 };
 (() => {
-  /* the draft carries the pillars; the page shows the section; Save sends them */
+  /* the editor hooks Goals calls */
+  XH.heads = d => XP.heads(d); XH.cells = (d, g, l, n) => XP.cells(d, g, l, n); XH.items = (d, c) => XP.items(d, c);
+  const gr = Goals.read.bind(Goals); Goals.read = function () { gr(); const d = this.st && this.st.d; if (d) XP.read(d); };
+  /* the draft carries the items; Save sends them */
   const dr = Goals.draft.bind(Goals);
-  Goals.draft = function (o) { const d = dr(o); d.settings.xpillars = JSON.parse(JSON.stringify(o.xpillars || [])); if (o.pillars) Object.keys(o.pillars).forEach(k => { d.settings.pillars[k] = o.pillars[k]; }); return d; };
+  Goals.draft = function (o) { const d = dr(o); XP.last = JSON.parse(JSON.stringify(o.xpillars || [])); d.settings.xpillars = JSON.parse(JSON.stringify(o.xpillars || [])); d.settings.xpillars.forEach(p => { p.cat = XP.cat(p); if (p.cat === 'strength' && !(p.lv && Object.keys(p.lv).length) && p.target && Object.keys(p.target).length) { p.lv = {}; Object.keys(p.target).forEach(g => { p.lv[g] = { 'Iron Hokie': +p.target[g] }; }); } }); if (o.pillars) Object.keys(o.pillars).forEach(k => { d.settings.pillars[k] = o.pillars[k]; }); return d; };
   const bd = Goals.body.bind(Goals);
   Goals.body = function (param, hq) {
     const B = bd(param, hq); if (!B.save || !this.st) return B;
-    const key = 'goals:' + (param || 'mine'), ev = Social.c[key] && Social.c[key].v; this.st.saved = ev ? ev.xpillars || [] : [];
+    const key = 'goals:' + (param || 'mine'), ev = Social.c[key] && Social.c[key].v; this.st.saved = ev ? ev.xpillars || [] : (XP.last || []);
     let h = B.html, d = this.st.d, P = d.settings.pillars || {};
-    /* custom pillars join the "Needed for the title" chips */
-    h = h.replace(/(aria-label="Pillars needed for the title">[\s\S]*?)(<\/div>)/, (m, a, b) => a + (d.settings.xpillars || []).map(p => `<button type="button" class="chip" data-act="sc-pil" data-k="${p.id || ''}" aria-pressed="${P[p.id] !== false}" ${p.id ? '' : 'disabled title="Save first"'}>${esc(p.name)}</button>`).join('') + b);
+    /* added items join the "Needed for the title" chips */
+    h = h.replace(/(aria-label="Pillars needed for the title">[\s\S]*?)(<\/div>)/, (m, a, b) => a + (d.settings.xpillars || []).map(p => `<button type="button" class="chip" data-act="sc-pil" data-k="${p.id || ''}" aria-pressed="${P[p.id] !== false}">${esc(p.name)}</button>`).join('') + b);
     const at = h.indexOf('<section class="panel stack" data-stg id="sc-cond">');
-    h = at < 0 ? h + XP.section(d, hq) : h.slice(0, at) + XP.section(d, hq) + h.slice(at);
+    h = at < 0 ? h + XP.section(d) : h.slice(0, at) + XP.section(d) + h.slice(at);
     return Object.assign({}, B, { html: h });
   };
-  /* the athlete's goal: their school's own pillars, signed off by the coach */
+  /* the athlete's goal: added items count inside their own pillar; "Other" ones are pillars of their own */
   const pil = IronGoal.pillars.bind(IronGoal);
   IronGoal.pillars = function () {
     const P = pil(), X = XP.list().filter(p => Goals.need(p.id)); if (!X.length) return P;
-    const M = (Cloud.on && Cloud.profile && Social.on() ? XP.marks().v : null) || {}, g = Speed.group();
-    return P.concat(X.map(p => { const m = M[p.id] || {}, t = XP.target(p, g);
-      return { k: p.id, ic: p.kind === 'test' ? 'gauge' : 'clipboard-check', name: p.name, done: !!m.passed, pct: m.passed ? 1 : 0,
-        line: `${p.desc ? esc(p.desc) + ' · ' : ''}${p.kind === 'test' ? `Target ${p.better === 'lower' ? 'at most' : 'at least'} <b>${t != null ? fmtNum(t, 2) : '—'} ${esc(p.unit || '')}</b>${m.value != null ? ` · your result ${fmtNum(m.value, 2)}` : ''}` : (m.passed ? 'Signed off by your coach' : 'Your coach signs this off')}`, go: null }; }));
+    const M = XP.myMarks(), g = Speed.group(), out = P.map(p => Object.assign({}, p)), alone = [];
+    X.forEach(p => {
+      const c = XP.cat(p), host = c !== 'other' && out.find(q => q.k === c), k = XP.mark(p, M, g), u = XP.unit(p);
+      const part = p.kind === 'test' ? `<b>${esc(p.name)}</b> ${k.v != null ? fmtNum(k.v, 2) : '—'}${k.t != null ? ` / ${fmtNum(k.t, 2)}` : ''} ${esc(u)}${k.met ? ' ' + icon('check') : ''}` : `<b>${esc(p.name)}</b> ${k.met ? 'signed off ' + icon('check') : 'to be signed off'}`;
+      if (host) { host.xn = (host.xn || 0) + 1; host.xs = (host.xs || 0) + k.pct; host.done = host.done && k.met; host.line = host.line.replace(/^(\d+)\/(\d+) targets met/, (m, a, b) => `${+a + (k.met ? 1 : 0)}/${+b + 1} targets met`) + ` · ${part}`; return; }
+      alone.push({ k: p.id, ic: p.kind === 'test' ? 'gauge' : 'clipboard-check', name: p.name, done: k.met, pct: k.pct,
+        line: `${p.desc ? esc(p.desc) + ' · ' : ''}${p.kind === 'test' ? `Target ${p.better === 'lower' ? 'at most' : 'at least'} <b>${k.t != null ? fmtNum(k.t, 2) : '—'} ${esc(u)}</b>${k.v != null ? ` · your result ${fmtNum(k.v, 2)}` : ''}` : (k.met ? 'Signed off by your coach' : 'Your coach signs this off')}`, go: null });
+    });
+    out.forEach(q => { if (q.xn) { q.pct = q.done ? 1 : Math.min(.99, (q.pct + q.xs) / (1 + q.xn)); delete q.xn; delete q.xs; } });
+    return out.concat(alone);
+  };
+  /* the strength table gets a column for every added lift: the athlete's max and each level's number */
+  const ah = Awards.html.bind(Awards);
+  Awards.html = function () {
+    const h = ah(), X = XP.of('strength'); if (!X.length) return h;
+    const M = XP.myMarks(), g = Speed.group(), lv = [...AWARD_ORDER].reverse();
+    const ti = h.indexOf('<table class="tbl">'); if (ti < 0) return h;
+    let t = h.slice(ti, h.indexOf('</table>', ti));
+    t = t.replace('</tr></thead>', X.map(p => `<th class="xp-col">${esc(p.name)}</th>`).join('') + '</tr></thead>');
+    let n = -1; const body = t.slice(t.indexOf('<tbody>')).replace(/<\/tr>/g, () => { n++;
+      return X.map(p => { const k = XP.mark(p, M, g);
+        if (n === 0) return `<td class="xp-col"><b>${k.v != null ? fmtNum(k.v, 0) : '—'}</b></td>`;
+        const l = lv[n - 1], v = l ? XP.lv(p, g, l) : null; return `<td class="xp-col ${v != null && k.v != null && k.v >= v ? 'met' : ''}">${v != null ? v : '—'}</td>`; }).join('') + '</tr>'; });
+    t = t.slice(0, t.indexOf('<tbody>')) + body;
+    const note = `<p class="muted" style="font-size:12.5px;margin-top:6px">${X.map(p => esc(p.name)).join(', ')}: added by your school. Your coach records your max; ${X.length > 1 ? 'they don\'t' : 'it doesn\'t'} count in the total.</p>`;
+    const end = h.indexOf('</table>', ti);
+    return h.slice(0, ti) + t + h.slice(end, end + 8) + h.slice(end + 8).replace('</div>', '</div>' + note);
+  };
+  /* the speed & agility targets get a tile for every added test */
+  const sc = Speed.card.bind(Speed);
+  Speed.card = function () {
+    const h = sc(), X = XP.of('speed').filter(p => p.kind === 'test'); if (!X.length) return h;
+    const M = XP.myMarks(), g = this.group(), at = h.indexOf('</div>', h.indexOf('class="spd-grid"') + 1);
+    const close = h.lastIndexOf('</div>', h.indexOf('<p class="muted"', at)); if (close < 0) return h;
+    const tiles = X.map(p => { const k = XP.mark(p, M, g), u = XP.unit(p);
+      return `<div class="spd-t ${k.met ? 'met' : ''} ${Goals.need(p.id) ? 'req' : ''}" role="group" aria-label="${esc(p.name)}: ${k.v != null ? fmtNum(k.v, 2) + ' ' + esc(u) : 'no result yet'}${k.t != null ? `, target ${fmtNum(k.t, 2)} ${esc(u)}` : ''}">
+        <span class="label">${esc(p.name)}${Goals.need(p.id) ? '' : ' · extra'}</span><b class="num">${k.v != null ? fmtNum(k.v, 2) : '—'}<small> ${k.v != null ? esc(u) : ''}</small></b>
+        <span class="spd-tg">${k.met ? icon('check') + ' Target met' : k.t != null ? `Target ${p.better === 'lower' ? '≤' : '≥'} ${fmtNum(k.t, 2)} ${esc(u)}` : 'Set by your coach'}</span>${Social.bar(k.pct * 100, 'spd-' + p.id, k.met ? 'orange' : '')}<small class="muted xp-by">Recorded by your coach</small></div>`; }).join('');
+    const req = this.req(), d0 = req.filter(m => this.met(m)).length, need = X.filter(p => Goals.need(p.id)), d1 = need.filter(p => XP.mark(p, M, g).met).length;
+    return (h.slice(0, close) + tiles + h.slice(close)).replace(`<span class="label">${d0}/${req.length} met</span>`, `<span class="label">${d0 + d1}/${req.length + need.length} met</span>`);
   };
   /* actions */
   const redraw = () => { const y = scrollY; UI.render(); scrollTo(0, y); };
-  Actions['xp-edit'] = el => XP.edit(+el.dataset.i);
+  Actions['xp-edit'] = el => XP.edit(+el.dataset.i, el.dataset.cat || 'other');
   Actions['xp-rm'] = async el => {
     Goals.read(); const d = Goals.st.d, L = d.settings.xpillars || [], p = L[+el.dataset.i]; if (!p) return;
-    const ok = await Sheet.confirm({ title: `Remove "${p.name}"?`, danger: true, ok: 'Remove', body: '<p>It stops counting toward the title, and its sign-offs are no longer used.</p>' }); if (!ok) return;
+    const ok = await Sheet.confirm({ title: `Remove "${p.name}"?`, danger: true, ok: 'Remove', body: '<p>It stops counting toward the title, and its results and sign-offs are no longer used.</p>' }); if (!ok) return;
     L.splice(+el.dataset.i, 1); if (d.settings.pillars) delete d.settings.pillars[p.id]; const sv = $('[data-act=sc-gsave]'); if (sv) sv.click(); else redraw();
   };
   document.addEventListener('toggle', e => { const t = e.target; if (t && t.classList && t.classList.contains('xp-sign')) XP.open = t.open ? t.dataset.xp : (XP.open === t.dataset.xp ? null : XP.open); }, true);
@@ -17572,6 +17697,15 @@ const XP = {
     if (v !== '' && (!isFinite(+v) || +v < 0)) { UI.toast('Type a number.', 'bad'); inp.focus(); return; }
     const r = await Social.act(el, () => Social.rpc('pillar_mark_set', { p_user: el.dataset.u, p_pillar: p.id, p_passed: v === '' ? null : !!XP.met(p, +v, el.dataset.g), p_value: v === '' ? null : +v }));
     if (r) { Social.drop('pmt:', 'pmarks'); redraw(); }
+  };
+})();
+/* the title is never taken away while the coach's recorded results are still loading (or the phone is offline) */
+(() => {
+  const a = ACH.find(x => x.id === 'iron_hokie'); if (!a) return; const t0 = a.test;
+  a.test = () => {
+    const X = XP.list().filter(p => Goals.need(p.id));
+    if (X.length && !(Cloud.on && Cloud.profile && Social.on() && XP.marks().v)) return State.achievements.some(x => x.id === 'iron_hokie') || false;
+    return t0();
   };
 })();
 
@@ -17684,7 +17818,7 @@ const View = {
   /* Coach HQ lists the viewed school's teams; the header gets the switcher */
   const ht = HQ.teams.bind(HQ); HQ.teams = function () { const T = View.teams(); return T ? T.v : ht(); };
   const fr = HQ.frame.bind(HQ);
-  HQ.frame = function (title, body, opts) { const h = fr(title, body, opts), p = View.pill(); if (!p) return h; const i = h.indexOf('</header>'); return i < 0 ? h : h.slice(0, i) + `<div class="view-slot">${p}</div>` + h.slice(i); };
+  HQ.frame = function (title, body, opts) { const h = fr(title, body, opts), p = View.pill(); if (!p) return h; const a = h.indexOf('<div class="hq-actions">'); if (a >= 0 && a < h.indexOf('</header>')) { const k = a + '<div class="hq-actions">'.length; return h.slice(0, k) + `<div class="view-slot">${p}</div>` + h.slice(k); } const i = h.indexOf('</header>'); return i < 0 ? h : h.slice(0, i) + `<div class="view-slot">${p}</div>` + h.slice(i); };
   const hg = HQ.gate.bind(HQ); HQ.gate = function () { if (View.id() && Social.on()) { const T = View.teams(); if (T && T.v && !T.v.length) return `${Social.empty('users', 'No teams at this school yet', 'Its coaches haven\'t made a team. Switch to another school above.')}<div class="row" style="justify-content:center">${View.pill()}</div>`; return null; } return hg(); };
   /* standards and the board follow the viewed school */
   const gb = Goals.body.bind(Goals); Goals.body = function (param, hq) { if (!param && View.id()) param = View.id(); return gb(param, hq); };
@@ -17709,6 +17843,46 @@ const View = {
   const KEEP = new Set(['lb', 'lbs', 'kg', 'kcal', 'g', 'mg', 'ml', 'oz', 'yd', 'ft', 'in', 's', 'min', 'mins', 'sec']);
   const w = TitleCase.word.bind(TitleCase);
   TitleCase.word = function (x, first, afterNum) { const bare = String(x).replace(/[^a-z]/gi, ''); if (!first && KEEP.has(bare) && bare === bare.toLowerCase() && bare !== 'in') return x; if (bare === 'in' && afterNum) return x; return w(x, first, afterNum); };
+})();
+
+/* ============ ACTIVE REST ON THE DAYS OFF ============
+   By default, active rest now sits on the days with no workout in the plan (weekdays without a workout — the book's
+   "Active Rest" and "Off" days — and Saturday). Sunday stays a full day off. An athlete can still pick fixed days instead
+   in Settings (the old Tue/Thu choice). */
+(() => {
+  if (typeof AR === 'undefined') return;
+  const rule0 = AR.rule.bind(AR);
+  AR.rule = function () { const r = rule0(); r.mode = State.settings.arMode === 'pick' ? 'pick' : 'off'; return r; };
+  AR.offDays = function (week) {
+    const P = State.program || {}, busy = new Set((P.workouts || []).filter(w => w.week === week).map(w => +w.day));
+    return [1, 2, 3, 4, 5, 6].filter(d => !busy.has(d));
+  };
+  const days0 = AR.daysOf.bind(AR);
+  AR.daysOf = function (week) { return this.rule().mode === 'off' ? this.offDays(week) : days0(week); };
+  AR.sync = function () {
+    const P = State.program; if (!P || !P.weeks) return;
+    const sig = JSON.stringify(this.rule()) + P.id + P.weeks + (P.workouts || []).length; if (sig === this.sig && (P.restDays || []).some(r => r.ar)) return; this.sig = sig;
+    if (!P._restBase) Object.defineProperty(P, '_restBase', { value: (P.restDays || []).filter(r => !/active rest/i.test(r.title || '')), enumerable: false, writable: true });
+    const off = this.rule().mode === 'off', out = [];
+    for (let w = 1; w <= P.weeks; w++) {
+      const ds = this.daysOf(w);
+      P._restBase.filter(r => r.week === w && !(off && ds.includes(r.day))).forEach(r => out.push(r));   // a "Day off" becomes an active rest day
+      ds.forEach(d => { if (!out.some(r => r.week === w && r.day === d)) out.push({ id: `ar${w}d${d}`, week: w, day: d, title: 'Active rest', note: AR_NOTE, ar: true }); });
+    }
+    P._restBase.filter(r => r.week > P.weeks || r.week < 1).forEach(r => out.push(r));
+    P.restDays = out;
+  };
+  AR.sig = '';
+  Actions['ar-mode'] = el => { State.settings.arMode = el.dataset.v; Store.saveSettings(); AR.sig = ''; AR.sync(); const y = scrollY; UI.render(); scrollTo(0, y); UI.toast('Active rest days saved.'); };
+  const sg = Screens.settings; Screens.settings = function () {
+    const h = sg.call(Screens), a = h.indexOf('<section class="panel stack" data-stg><h2 class="h3">Active rest days</h2>'); if (a < 0) return h;
+    const b = h.indexOf('</section>', a) + 10, r = AR.rule(), off = r.mode === 'off';
+    const row = (g, sel, label) => `<div class="field"><span class="label">${label}</span><div class="chips" role="group" aria-label="${label}">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((n, i) => `<button type="button" class="chip" data-act="ar-day" data-g="${g}" data-v="${i + 1}" aria-pressed="${sel.includes(i + 1)}">${n}</button>`).join('')}</div></div>`;
+    const sec = `<section class="panel stack" data-stg><h2 class="h3">Active rest days</h2>
+      <div class="seg" role="group" aria-label="When active rest is"><button type="button" data-act="ar-mode" data-v="off" aria-pressed="${off}">On my days off</button><button type="button" data-act="ar-mode" data-v="pick" aria-pressed="${!off}">Days I pick</button></div>
+      ${off ? `<p class="muted" style="font-size:12.5px">Active rest fills the days with no workout in your plan, and Saturday. Sunday stays a full day off.</p>` : `${row('early', r.early, 'Weeks 1–2')}${row('later', r.later, 'Week 3 on')}<p class="muted" style="font-size:12.5px">On these days the plan shows an Active rest slot where you log what you did and for how long.</p>`}</section>`;
+    return h.slice(0, a) + sec + h.slice(b);
+  };
 })();
 
 </script>
