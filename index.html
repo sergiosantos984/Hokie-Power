@@ -3770,6 +3770,52 @@ html:root body .weekpills:not([style]){grid-template-columns:none;grid-auto-flow
 /* sport chips wrap instead of running off the screen */
 #sp-settings .chips,.sp-bar{display:flex;flex-wrap:wrap;gap:8px;overflow:visible}
 #sp-settings .sp-chip{flex:0 0 auto}
+/* softball: an all-dirt infield; track & field: the oval and lanes */
+html:root body[data-sport="softball"] .journey{background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 56px,transparent 56px 112px),linear-gradient(180deg,#2F6E3D 0%,#2A6337 50%,#2F6E3D 100%)}
+html:root body[data-sport="track"] .journey{background:linear-gradient(180deg,#2F6E3D 0%,#2A6337 100%)}
+html:root body[data-sport="softball"] .sfield{background:linear-gradient(180deg,transparent 0 30%,rgba(185,135,90,.95) 30% 70%,transparent 70%),linear-gradient(180deg,#2F7A44,#2A6A3B)}
+html:root body[data-sport="track"] .sfield{background:repeating-linear-gradient(180deg,rgba(255,255,255,.45) 0 1px,transparent 1px 16.6%),linear-gradient(180deg,#B5462E,#A13D27)}
+html:root body:is([data-sport="softball"],[data-sport="track"]) .sfield .lines{display:none}
+html:root body:is([data-sport="softball"],[data-sport="track"]) .sfield .nums{display:flex;justify-content:space-between;padding:0 8%}
+html:root body:is([data-sport="softball"],[data-sport="track"]) .sfield .ez{background:rgba(0,0,0,.22)}
+html:root body[data-sport="track"] .field-strip{background:linear-gradient(180deg,#B5462E,#A13D27)}
+/* ---------- Coaching Center: field words, week-by-week builder, plan library, help ---------- */
+.ww-prev{display:flex;flex-direction:column;gap:8px;margin:4px 0 6px}
+.ww-field{position:relative;display:flex;align-items:center;justify-content:space-between;height:54px;border-radius:12px;padding:0 6px;background:linear-gradient(180deg,#2F7A44,#2A6A3B);color:#fff;overflow:hidden}
+.ww-field[data-sport="basketball"]{background:linear-gradient(180deg,#C88B52,#B77A43)}
+.ww-field[data-sport="volleyball"]{background:linear-gradient(180deg,#2C5AA0,#284F8C)}
+.ww-field[data-sport="track"]{background:linear-gradient(180deg,#B5462E,#A13D27)}
+.ww-ez{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;letter-spacing:.12em;font-size:13px;text-transform:uppercase;background:rgba(0,0,0,.25);border-radius:8px;padding:8px 10px;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ww-mid{flex:1;display:flex;justify-content:center}.ww-ball{width:34px;height:22px}
+.ww-weeks{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.ww-weeks span{flex:none;display:flex;flex-direction:column;gap:2px;min-width:86px;max-width:120px;padding:6px 8px;border-radius:10px;background:var(--t-surface2,rgba(0,0,0,.04));border:1px solid var(--t-line,rgba(0,0,0,.08));font-size:12px;line-height:1.25}
+.ww-weeks b{font-size:10.5px;letter-spacing:.08em;color:var(--t-ink3,inherit);opacity:.75}
+.ww-row{display:flex;align-items:center;gap:8px}.ww-row .input{flex:1}
+.be-week{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--t-line,rgba(0,0,0,.08))}
+.be-week:first-of-type{border-top:0}
+.be-week select.input{width:auto;min-width:118px}
+.be-wdays,.be-week>small{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px}
+.be-wdays .chip.sm{min-height:30px;padding:0 10px;font-size:12.5px}
+.be-wdays .chip[aria-pressed="false"]{opacity:.5;text-decoration:line-through}
+.pl-list{max-height:min(62vh,620px);overflow:auto;padding-right:2px}
+.pl-item{display:flex;align-items:flex-start;gap:12px;padding:14px}
+.pl-item .lib-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--t-surface2,rgba(0,0,0,.04))}
+.pl-item.pl-hidden{opacity:.55}
+@media (max-width:560px){.pl-item{flex-wrap:wrap}.pl-item>.row{width:100%;justify-content:flex-end}}
+.help-hero{align-items:flex-start}
+.help-mark{display:flex;align-items:center}
+.help-q{border-top:1px solid var(--t-line,rgba(0,0,0,.08));padding:10px 0}
+.help-q:first-of-type{border-top:0}
+.help-q summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.help-q summary::-webkit-details-marker{display:none}
+.help-q summary::after{content:"+";font-weight:700;opacity:.5}
+.help-q[open] summary::after{content:"–"}
+.help-q p{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--t-ink2,inherit)}
+.help-btn.icon-only span{display:none}
+.help-btn.icon-only{min-width:40px;padding:0 10px}
+/* Coach HQ in VarsityIron navy & silver: the mark in the sidebar */
+body.vi-coach #nav .hq-brand-ic.vi{background:transparent!important;width:auto;padding:0}
+body.vi-coach #nav .hq-brand-ic.vi img{height:22px!important}
 </style>
 </head>
 <body>
@@ -4528,7 +4574,7 @@ const Workout = {
   buildEx(e) {
     const def = Program.exDef(e.ex), x = { uid: e.uid, exId: e.ex, name: e.title || def.name, cat: def.cat, type: e.type, rest: e.rest || 0, lift: def.lift || null, metric: e.metric || def.metric || null, dist: e.yards || null, distLabel: e.dist || null, target: e.target || null, testRun: !!e.testRun, key: !!e.key, unitLabel: e.unitLabel || null, presc: this.prescText(e), pNote: e.note || '', optional: !!e.optional, notes: '', skipped: false, pair: null, sets: [] };
     // non-percentage strength work can carry an optional weight so the next session can show it
-    x.weighted = e.type === 'reps' && def.cat === 'strength';
+    x.weighted = e.type === 'reps' && ['strength', 'power', 'explosive'].includes(def.cat);
     if (e.type === 'pct') {
       const ref = Calc.refFor(def.lift);
       x.ref = ref ? { w: ref.w, cls: ref.cls } : null;     // frozen reference: later baseline edits never rewrite this session
@@ -9972,7 +10018,7 @@ const PlanFx = {
 
 /* ---------- the editor ---------- */
 const EQUIP_KEYS = [['chain', 'Chains'], ['glute-ham', 'Glute-ham bench'], ['hyperextension', 'Hyper bench'], ['neck', 'Neck machine'], ['dot mat', 'Dot mat'], ['ladder', 'Speed ladder'], ['bullet', 'Bullet belt'], ['power rack', 'Power rack'], ['medicine', 'Medicine ball'], ['cable', 'Cable station'], ['dip', 'Dip rack'], ['pull-up', 'Pull-up bar'], ['platform', 'Platform'], ['straps', 'Straps'], ['partner', 'Partner'], ['machine', 'Machines'], ['bags', 'Bags'], ['cone', 'Cones'], ['jump rope', 'Jump rope'], ['band', 'Bands']];
-const EX_CATS = [['strength', 'Strength'], ['core', 'Core'], ['agility', 'Agility'], ['conditioning', 'Conditioning'], ['recovery', 'Recovery'], ['test', 'Testing']];
+const EX_CATS = [['strength', 'Strength'], ['power', 'Power'], ['explosive', 'Explosive'], ['plyometric', 'Plyometric'], ['core', 'Core'], ['agility', 'Agility'], ['conditioning', 'Conditioning'], ['recovery', 'Recovery'], ['test', 'Testing']];
 const PlanEdit = {
   st: null, rawC: {},
   base(track) { return this.rawC[track] || (this.rawC[track] = PlanFx.raw(track)); },
@@ -13910,7 +13956,7 @@ Social.live.add('goals'); Social.live.add('family');
   App.show = function (first) {
     show(first);
     if (Role.parent()) { UI.route = { name: 'p-home', param: null }; UI.render({ swap: true }); return; }
-    if (Cloud.on && Brand.isCoach() && HQ.pref('mode') !== 'training' && Social.on()) { UI.route = { name: 'hq', param: 'overview' }; Nav.stack = []; UI.render({ swap: true }); }
+    if (Cloud.on && Brand.isCoach() && Social.on()) { UI.route = { name: 'hq', param: 'overview' }; Nav.stack = []; UI.render({ swap: true }); }
   };
   const ex = Actions['hq-exit']; Actions['hq-exit'] = el => { HQ.pref('mode', 'training'); return ex(el); };
   const go = Nav.go.bind(Nav); Nav.go = function (name, param, opts) { if (name === 'hq') HQ.pref('mode', 'hq'); return go(name, param, opts); };
@@ -15243,7 +15289,7 @@ const CxYT = {
 };
 
 /* ---------- the exercise catalogue: the app's library + coaches' own exercises ---------- */
-const CX_CATS = [['strength', 'Strength', 'dumbbell'], ['conditioning', 'Conditioning', 'wind'], ['core', 'Core', 'shield'], ['agility', 'Agility', 'footprints'], ['plyometric', 'Plyometric', 'arrow-up-from-line'],
+const CX_CATS = [['strength', 'Strength', 'dumbbell'], ['conditioning', 'Conditioning', 'wind'], ['core', 'Core', 'shield'], ['agility', 'Agility', 'footprints'], ['plyometric', 'Plyometric', 'arrow-up-from-line'], ['power', 'Power', 'zap'], ['explosive', 'Explosive', 'rocket'],
   ['mobility', 'Mobility', 'move'], ['cardio', 'Cardio', 'heart-pulse'], ['recovery', 'Recovery', 'leaf'], ['test', 'Testing', 'flag'], ['other', 'Other', 'circle-dot']];
 const CX_DIFF = [['beginner', 'Beginner'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced']];
 const CxCat = {
@@ -16220,7 +16266,7 @@ const CxMine = {
    that exercise instead. Nothing is made up: no max and no history → no number. */
 const CxLoad = {
   lift(key) { const d = EXERCISES[key]; return d && d.lift ? d.lift : null; },
-  weighted(st) { const d = EXERCISES[st.key]; return !!((d && d.cat === 'strength') || (st.scheme || []).some(x => x[1] != null) || /@\s*\d/.test(st.note || '')); },
+  weighted(st) { const d = EXERCISES[st.key]; return !!((d && ['strength', 'power', 'explosive'].includes(d.cat)) || (st.scheme || []).some(x => x[1] != null) || /@\s*\d/.test(st.note || '')); },
   /* "3 × 5 @ 75%" from the note, or from the program sets */
   presc(st) {
     if (st.note) return st.note;
@@ -17278,8 +17324,8 @@ Speed.group = function () { const p = State.profile; return Goals.gof((p && p.po
    • Ownership: who owns the app, its code and its brand (Legal & ownership), accepted once at sign-up. */
 Object.entries({ 'shield-check': 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4',
   eraser: 'M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.828 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21M5.082 11.09l8.828 8.828' }).forEach(([k, v]) => { if (!ICONS[k]) ICONS[k] = v; });
-const TERMS_V = 'v1';
-const LEGAL = { owner: 'VarsityIron', year: 2026, updated: '27 November 2026' };   // the owner line: the legal entity's name goes here
+const TERMS_V = 'v2';
+const LEGAL = { owner: 'VarsityIron', year: 2026, updated: '16 December 2026' };   // the owner line: the legal entity's name goes here
 const Privacy = {
   get() { return Social.get('consent', () => Social.rpc('consent_get'), 30000); },
   athlete() { return !!(Cloud.on && Cloud.profile) && !(typeof Role !== 'undefined' && Role.parent()); },
@@ -17400,7 +17446,10 @@ const Privacy = {
         <p>The ${o} application — its source code, software, design, screens, text, graphics and features — and the ${o} name, logo (the V with the barbell) and other brand elements are owned by ${o} and protected by copyright, trademark and other intellectual property laws.</p>
         <p>You may use the app for its intended purpose while you have an account. You may not copy, modify, distribute, sell, rent, reverse-engineer or decompile the app or its code, remove ownership notices, or use the ${o} name or logo, without written permission from ${o}.</p>
         <h2 class="h3">Schools and other content</h2>
-        <p>School names, logos and colors belong to their schools and appear for their members. Exercise videos are links to their owners' pages. Training programs and other third-party material remain the property of their owners.</p>
+        <p>School names, logos and colors belong to their schools and appear for their members. Exercise videos are links to their owners' pages. Programs that a school or partner brought to ${o} from elsewhere (for example a school's existing program) remain the property of their owners.</p>
+        <h2 class="h3">Workout plans and exercises made in the app</h2>
+        <p>Every workout plan, program, workout, circuit, standard and exercise that anyone creates, adds, edits or uploads in ${o} — coaches, athletes and staff alike — belongs to ${o}, including every copy, version and change. By creating or adding it you assign to ${o} all rights in it, and where that is not possible you give ${o} a free, permanent, worldwide, irrevocable licence to use, copy, change, rename, publish and share it.</p>
+        <p>${o} may add these plans to its shared plan library under generic names, with the names of people, schools and teams removed, so that other coaches can start from them and adapt them. You keep using your own plans and exercises in the app while you have an account.</p>
         <h2 class="h3">Your content and data</h2>
         <p>What you log — workouts, results, body weight, food, check-ins, photos and posts — stays yours. You let ${o} store and process it to run the app for you. It is shared with your coaches only if you (or, under 18, your parent) agree, and you can download it, remove any part of it or delete your account at any time in More → Privacy & your data.</p>
         <h2 class="h3">Safety</h2>
@@ -17420,7 +17469,7 @@ const Privacy = {
     } catch (e) { this._tchk = false; }
   },
   askTerms() {
-    Sheet.open({ title: 'Terms of use', html: `<p style="font-size:15px">${esc(LEGAL.owner)} and its code, name and logo belong to ${esc(LEGAL.owner)}. Your training data stays yours, and it is shared with coaches only if you agree.</p>
+    Sheet.open({ title: 'Terms of use', html: `<p style="font-size:15px">${esc(LEGAL.owner)} and its code, name and logo belong to ${esc(LEGAL.owner)}, and so do the workout plans and exercises made or added in the app. Your training data stays yours, and it is shared with coaches only if you agree.</p>
       <p><button class="btn sm ghost" type="button" id="pvTRead">${icon('scale')} Read the terms</button></p>
       <label class="gopt"><input type="checkbox" id="pvTOk"><span>I agree to the ${esc(LEGAL.owner)} terms of use and ownership notice.</span></label>
       <p class="err-msg" id="pvTErr" role="alert"></p><button class="btn primary big block" type="button" id="pvTGo">Continue</button>`,
@@ -18900,7 +18949,7 @@ const ThemePreview = {
      per sport and per men / women. Football men stays the VT Summer 2005 book; football women is that book scaled.
    • Each sport has an 11-week starter program (foundation → strength → power & speed → testing) that coaches and
      athletes can edit like any other plan. */
-const SPORT_IDS = ['football', 'soccer', 'basketball', 'volleyball', 'baseball'];
+const SPORT_IDS = ['football', 'soccer', 'basketball', 'volleyball', 'baseball', 'softball', 'track'];
 /* women's starting numbers from the men's: lifts by lift, speed & jumps by test */
 const W_LIFT = [.65, .55, .62, .60], W_SPEED = { sprint40: 1.10, shuttle20: 1.08, cone3: 1.08, vj: .78, broad: .82 };
 const r5 = v => Math.round(v / 5) * 5;
@@ -18975,6 +19024,40 @@ const SPORTS = {
       agility: ['start_drill', 'falling_start', 'get_up_and_sprint'], speed: [['sprint_60', 4, '60 yd', 60, 75], ['flying_20', 4, '20 yd', 20, 60]],
       cond: [['sprint_60', 8, '60 yd', 60, 30], ['110_yard_strides', 6, '110 yd', 110, 45]], core: [['dying_cockroach', 2, 30, 't'], ['v_ups', 2, 12]]
     }
+  },
+  softball: {
+    name: 'Softball', start: 'PLAY BALL', end: 'HOME PLATE', outline: '#163A20', nums: ['HOME', '1ST', '2ND', '3RD', 'HOME'],
+    tracks: { los: 'Pitchers', skill: 'Position players' }, line: ['P'],
+    positions: { P: ['Pitcher', 'los'], C: ['Catcher', 'skill'], IF: ['Infielder', 'skill'], OF: ['Outfielder', 'skill'] },
+    lifts: { line: lv4([385, 245, 225, 195], [345, 225, 205, 175], [305, 205, 185, 155], [265, 185, 165, 135]), skill: lv4([425, 275, 245, 215], [385, 250, 225, 195], [345, 225, 205, 175], [295, 205, 190, 160]) },
+    speed: { line: { sprint40: 5.00, shuttle20: 4.55, cone3: 7.45, vj: 25, broad: 98 }, skill: { sprint40: 4.80, shuttle20: 4.40, cone3: 7.25, vj: 27, broad: 102 } }, speedReq: ['sprint40', 'shuttle20', 'broad'],
+    cond: { ex: 'softball_60_test', title: '60-Yard Repeat Test', short: '10 × 60', reps: 10, sec: { line: 8.4, skill: 8.2 }, wsec: .8, rest: 30, dist: '60 yd', yards: 60, how: '10 sprints of 60 yards with 30 seconds rest. Every sprint must be on time.' },
+    weeks: ['Spring Training', 'Build the Base', 'First Inning', 'Work the Count', 'Steal Second', 'Middle Innings', 'Rally Time', 'Late Innings', 'Seventh Inning', 'Bases Loaded', 'WALK-OFF'],
+    ms: [[.25, 'first base'], [.5, 'second base'], [.75, 'third base'], [1, 'home plate']],
+    prog: {
+      lower: [['rear_foot_split_squat', 3, 8], ['db_rdl', 3, 10], ['lateral_squat', 3, 6], ['single_leg_calf_raise', 3, 12]],
+      upper: [['inverted_row', 3, 10], ['band_face_pull', 3, 15], ['band_external_rotation', 3, 15], ['push_ups', 3, 12]],
+      power: [['med_ball_rotational_throw', 3, 6], ['broad_jump_reps', 3, 5], ['lateral_bounds', 3, 6]],
+      agility: ['start_drill', 'falling_start', 'get_up_and_sprint'], speed: [['sprint_60', 4, '60 yd', 60, 75], ['flying_20', 4, '20 yd', 20, 60]],
+      cond: [['sprint_60', 8, '60 yd', 60, 30], ['110_yard_strides', 6, '110 yd', 110, 45]], core: [['dying_cockroach', 2, 30, 't'], ['v_ups', 2, 12]]
+    }
+  },
+  track: {
+    name: 'Track & Field', start: 'ON YOUR MARKS', end: 'FINISH LINE', outline: '#7A2E1E', nums: ['START', '100', '200', '300', '400'],
+    tracks: { los: 'Throwers', skill: 'Sprinters, jumpers & runners' }, line: ['THR'],
+    positions: { SPR: ['Sprinter', 'skill'], HUR: ['Hurdler', 'skill'], JMP: ['Jumper', 'skill'], PV: ['Pole Vaulter', 'skill'], DST: ['Distance Runner', 'skill'], THR: ['Thrower', 'los'] },
+    lifts: { line: lv4([455, 315, 275, 245], [405, 285, 250, 225], [365, 255, 225, 205], [315, 225, 205, 185]), skill: lv4([385, 245, 235, 205], [345, 225, 215, 185], [305, 205, 195, 165], [265, 185, 175, 145]) },
+    speed: { line: { sprint40: 5.00, shuttle20: 4.55, cone3: 7.45, vj: 27, broad: 102 }, skill: { sprint40: 4.60, shuttle20: 4.30, cone3: 7.10, vj: 30, broad: 110 } }, speedReq: ['sprint40', 'vj', 'broad'],
+    cond: { ex: 'track_200_test', title: '6 × 200 m Test', short: '6 × 200 m', reps: 6, sec: { line: 36, skill: 30 }, wsec: 4, rest: 90, dist: '200 m', yards: 219, how: '6 runs of 200 metres with 90 seconds rest. Every run must be on time.' },
+    weeks: ['Starting Blocks', 'Build the Base', 'First Lap', 'Find Your Stride', 'Clear the Hurdles', 'Halfway', 'Pick Up the Pace', 'Back Stretch', 'Final Turn', 'Final Stretch', 'FINISH LINE'],
+    ms: [[.25, 'the first 100'], [.5, 'the halfway mark'], [.75, 'the final turn'], [1, 'the finish line']],
+    prog: {
+      lower: [['rear_foot_split_squat', 3, 8], ['single_leg_rdl', 3, 8], ['nordic_curl', 3, 5], ['single_leg_calf_raise', 3, 15]],
+      upper: [['pullups', 3, 8], ['db_bent_over_row', 3, 10], ['push_ups', 3, 15], ['band_face_pull', 3, 15]],
+      power: [['broad_jump_reps', 3, 5], ['series_box_jumps', 3, 5], ['med_ball_rotational_throw', 3, 6]],
+      agility: ['a_skip', 'start_drill', 'falling_start'], speed: [['flying_20', 4, '20 yd', 20, 60], ['build_up', 4, '40 yd', 40, 60]],
+      cond: [['200_meter_sprints', 6, '200 m', 219, 90], ['110_yard_strides', 6, '110 yd', 110, 45]], core: [['hanging_leg_raises', 2, 12], ['bicycle_abs', 2, 30, 't']]
+    }
   }
 };
 /* the sport-specific exercises the starter programs use (and anyone can add from the library) */
@@ -18991,15 +19074,22 @@ const SPORT_EX = {
   soccer_120s_test: { name: 'Soccer 120s Test', cat: 'test', equip: 'Field, timing', muscles: '', notes: SPORTS.soccer.cond.how },
   basketball_17s_test: { name: '17s Court Test', cat: 'test', equip: 'Court, timing', muscles: '', notes: SPORTS.basketball.cond.how },
   volleyball_line_test: { name: 'Volleyball Line Test', cat: 'test', equip: 'Court, timing', muscles: '', notes: SPORTS.volleyball.cond.how },
-  baseball_60_test: { name: '60-Yard Repeat Test', cat: 'test', equip: 'Field, timing', muscles: '', notes: SPORTS.baseball.cond.how }
+  baseball_60_test: { name: '60-Yard Repeat Test', cat: 'test', equip: 'Field, timing', muscles: '', notes: SPORTS.baseball.cond.how },
+  softball_60_test: { name: '60-Yard Repeat Test (Softball)', cat: 'test', equip: 'Field, timing', muscles: '', notes: SPORTS.softball.cond.how },
+  track_200_test: { name: '6 × 200 m Test', cat: 'test', equip: 'Track, timing', muscles: '', notes: SPORTS.track.cond.how }
 };
 Object.entries(SPORT_EX).forEach(([k, v]) => { if (!EXERCISES[k]) EXERCISES[k] = v; });
 
 const Sport = {
   k: null, O: null,
   name(s) { return (SPORTS[s] || SPORTS.football).name; },
-  divName(d) { return d === 'women' ? 'Women' : 'Men'; },
-  label(s, d) { return `${this.name(s)} · ${d === 'women' ? "Women's" : "Men's"}`; },
+  divName(d) { return d === 'women' ? 'Women' : d === 'coed' ? 'Coed' : 'Men'; },
+  divLabel(d) { return d === 'women' ? "Women's" : d === 'coed' ? 'Coed' : "Men's"; },
+  LEVELS: [['varsity', 'Varsity'], ['jv', 'JV'], ['freshman', 'Freshman']],
+  lvlName(l) { return (this.LEVELS.find(x => x[0] === l) || this.LEVELS[0])[1]; },
+  label(s, d, l) { return `${this.name(s)} · ${this.divLabel(d)}${l && l !== 'varsity' ? ' · ' + this.lvlName(l) : ''}`; },
+  /* the key standards are kept under: sport:division, plus :jv / :freshman for those levels */
+  skey(s, d, l) { return `${s || 'football'}:${d || 'men'}${l && l !== 'varsity' ? ':' + l : ''}`; },
   /* the football book as the app ships it (kept so we can always go back) */
   orig() {
     if (this.O) return this.O; const c = x => JSON.parse(JSON.stringify(x));
@@ -19012,7 +19102,7 @@ const Sport = {
   wSpeed(S) { const o = {}; Object.keys(S).forEach(m => { o[m] = W_SPEED[m] >= 1 ? Math.round(S[m] * W_SPEED[m] * 100) / 100 : Math.round(S[m] * W_SPEED[m]); }); return o; },
   /* the book for one sport + men / women */
   book(s, d) {
-    const O = this.orig(), W = d === 'women';
+    const O = this.orig(), W = d === 'women' || d === 'coed';
     if (s === 'football' || !SPORTS[s] || !SPORTS[s].positions) {
       const VG = JSON.parse(JSON.stringify(O.VG)), SS = JSON.parse(JSON.stringify(O.SS)), B = Object.assign({}, O.B110);
       if (W) { Object.keys(VG).forEach(g => { VG[g].levels = this.wLevels(VG[g].levels); }); Object.keys(SS).forEach(g => { SS[g] = this.wSpeed(SS[g]); }); Object.keys(B).forEach(k => { B[k] = B[k] + 2; }); }
@@ -19029,16 +19119,16 @@ const Sport = {
     return { POS, TR: S.tracks, VG, SS, SR: S.speedReq, B110: B, WL: S.weeks, GL: ['Squat', 'Bench', 'Clean', 'Push Press', 'Total'] };
   },
   /* put a sport's book in place: everything that reads the standards follows */
-  use(s, d) {
-    s = SPORTS[s] ? s : 'football'; d = d === 'women' ? 'women' : 'men'; const key = s + ':' + d; if (key === this.k) return false;
+  use(s, d, l) {
+    s = SPORTS[s] ? s : 'football'; d = ['women', 'coed'].includes(d) ? d : 'men'; l = ['jv', 'freshman'].includes(l) ? l : 'varsity'; const key = this.skey(s, d, l); if (key === this.k) return false;
     const B = this.book(s, d);
     this.fill(POSITIONS, B.POS); this.fill(TRACKS, B.TR); this.fill(VT_GOALS, B.VG); this.fill(SPEED_STD, B.SS); this.arr(SPEED_REQ, B.SR); this.fill(Goals.BOOK110, B.B110); this.arr(WEEK_LABELS, B.WL); this.arr(GOAL_LIFTS, B.GL);
-    this.k = key; if (document.body) { document.body.dataset.sport = s; document.body.dataset.div = d; }
+    this.k = key; if (document.body) { document.body.dataset.sport = s; document.body.dataset.div = d; document.body.dataset.lvl = l; }
     if (typeof PlanEdit !== 'undefined') PlanEdit.rawC = {};
     return true;
   },
   /* the athlete's own teams (with their sport and standards) */
-  teams() { const I = (typeof PlanFx !== 'undefined' && (PlanFx.info || PlanFx.load() && PlanFx.info)) || null; return ((I && I.teams) || []).map(t => Object.assign({ sport: 'football', division: 'men' }, t)); },
+  teams() { const I = (typeof PlanFx !== 'undefined' && (PlanFx.info || PlanFx.load() && PlanFx.info)) || null; return ((I && I.teams) || []).map(t => Object.assign({ sport: 'football', division: 'men', level: 'varsity' }, t)); },
   mySports() { return [...new Set(this.teams().map(t => t.sport || 'football'))]; },
   /* what the athlete trains for right now */
   mine() {
@@ -19047,17 +19137,18 @@ const Sport = {
     if (sp.length && (!s || !sp.includes(s))) s = sp[0];
     s = s || 'football';
     const t = T.find(x => (x.sport || 'football') === s && (!st.team || x.id === st.team)) || T.find(x => (x.sport || 'football') === s);
-    const d = t ? (t.division || 'men') : (st.division === 'women' ? 'women' : 'men');
-    return [s, d];
+    const d = t ? (t.division || 'men') : (['women', 'coed'].includes(st.division) ? st.division : 'men');
+    const l = t ? (t.level || 'varsity') : 'varsity';
+    return l === 'varsity' ? [s, d] : [s, d, l];   // the level only when it isn't varsity, so the key reads sport:division
   },
   /* the sport on screen: the open team in Coach HQ, the set being edited in the standards, else the athlete's own */
   ctx() {
     const r = UI.route && UI.route.name;
-    if ((r === 'standards' || (r === 'hq' && /^standards/.test(String(UI.route.param || '')))) && Goals.setKey) { const [s, d] = Goals.setKey.split(':'); return [s, d]; }
-    if (r === 'hq' && typeof HQ !== 'undefined') { const t = HQ.team(); if (t) return [t.sport || 'football', t.division || 'men']; }
+    if ((r === 'standards' || (r === 'hq' && /^standards/.test(String(UI.route.param || '')))) && Goals.setKey) return Goals.setKey.split(':');
+    if (r === 'hq' && typeof HQ !== 'undefined') { const t = HQ.team(); if (t) return (t.level && t.level !== 'varsity') ? [t.sport || 'football', t.division || 'men', t.level] : [t.sport || 'football', t.division || 'men']; }
     return this.mine();
   },
-  key() { return this.ctx().join(':'); },
+  key() { return this.skey(...this.ctx()); },
   sx() { return this.k ? this.k.split(':')[0] : 'football'; },
   /* the standards a school saved for one sport + men / women, over that sport's defaults */
   defaults(s, d) {
@@ -19065,9 +19156,22 @@ const Sport = {
     const S = SPORTS[s];
     return { groups: { n: 2, line: S.line.slice() }, speed_req: S.speedReq.slice(), cond: { reps: S.cond.reps }, lift_names: { jerk: 'Push Press' } };
   },
+  /* a team with no standards of its own starts from: its sport + division at varsity, then the numbers the school last
+     saved for that division (any sport; lifts, speed and pillars only — positions and tests stay the sport's). Same as the server. */
+  resolve(S, key) {
+    const sets = S.sets || {}, full = o => o && Object.keys(o).length, own = sets[key];
+    if (full(own)) return [own, null];
+    const [s, d] = key.split(':'), base = s + ':' + d;
+    if (base !== key && full(sets[base])) return [sets[base], base];
+    const dd = S.div_default || {}, src = dd[d] || (d === 'men' ? 'football:men' : null) || (d === 'coed' ? dd.women : null);
+    if (!src || src === key || src === base) return [{}, null];
+    const sj = src === 'football:men' ? S : sets[src]; if (!sj || !(sj.lifts || sj.speed || sj.xpillars)) return [{}, null];
+    const o = {}; ['lifts', 'speed', 'pillars', 'xpillars'].forEach(k => { if (sj[k] != null) o[k] = sj[k]; });
+    return [o, src];
+  },
   setOf(S, key) {
     S = S || {}; if (!key || key === 'football:men') return S;
-    const [s, d] = key.split(':'), own = (S.sets || {})[key] || {}, def = this.defaults(s, d);
+    const [s, d] = key.split(':'), [own] = this.resolve(S, key), def = this.defaults(s, d);
     return Object.assign({}, def, own, { groups: own.groups && own.groups.n ? own.groups : def.groups }, { bench_name: S.bench_name });
   },
   /* the athlete moves to another sport: their position for it, their program for it */
@@ -19075,7 +19179,7 @@ const Sport = {
     const p = State.profile; if (!p || !SPORTS[s]) return;
     const [old] = this.mine(); p.positions = p.positions || {}; if (p.position) p.positions[old] = p.position;
     State.settings.sport = s; State.settings.team = null; Store.saveSettings();
-    const [, d] = this.mine(); this.use(s, d);
+    const [, d, l] = this.mine(); this.use(s, d, l);
     const np = p.positions[s], ok = np && POSITIONS[np] && !POSITIONS[np].hidden;
     if (ok) { p.position = np; p.track = POSITIONS[np].track === 'los' ? 'los' : 'skill'; }
     p.sport = s; Store.saveProfile();
@@ -19100,7 +19204,7 @@ const SP_PCT = { 1: [[8, 60], [8, 65], [8, 65]], 2: [[8, 63], [8, 68], [8, 68]],
 const SP_CYCLES = { 1: { name: 'Foundation', phase: 'Weeks 1–4', weeks: [1, 4] }, 2: { name: 'Strength', phase: 'Weeks 5–8', weeks: [5, 8] }, 3: { name: 'Power & speed', phase: 'Weeks 9–10', weeks: [9, 10] }, 4: { name: 'Testing', phase: 'Week 11', weeks: [11, 11] } };
 const SportProg = {
   build(s, d, pos) {
-    const S = SPORTS[s], G = S.prog, W = d === 'women', workouts = [], restDays = [];
+    const S = SPORTS[s], G = S.prog, W = d === 'women' || d === 'coed', workouts = [], restDays = [];
     pos = S.positions[pos] ? pos : Object.keys(S.positions)[0]; const g = S.line.includes(pos) ? 'line' : 'skill';
     const vol = w => w === 6 ? .75 : w <= 4 ? 1 : w <= 8 ? 1.25 : 1.5;
     const cyc = w => w <= 4 ? 1 : w <= 8 ? 2 : w <= 10 ? 3 : 4;
@@ -19127,7 +19231,7 @@ const SportProg = {
       day(5, 'Total-Body Power', 'Power', 'strength', [pct('power_clean', 5), pct('push_press', 6), ...G.power.map(acc)]);
     }
     const P = { id: `sport-${s}-${d}`, version: 1, source: 'sport', sport: s, division: d, starter: true, track: S.positions[pos][1] === 'los' ? 'los' : 'skill', position: pos,
-      name: `${S.name} ${W ? "women's" : "men's"} starter program`, weeks: 11, cycles: SP_CYCLES, dayOffsets: [0, 1, 2, 3, 4], dayNames: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], weekInfo: null, restDays, workouts, prep: [], testWeeks: [1, 11] };
+      name: `${S.name} ${d === 'coed' ? 'coed' : W ? "women's" : "men's"} starter program`, weeks: 11, cycles: SP_CYCLES, dayOffsets: [0, 1, 2, 3, 4], dayNames: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], weekInfo: null, restDays, workouts, prep: [], testWeeks: [1, 11] };
     return P;
   }
 };
@@ -19137,20 +19241,22 @@ const SportProg = {
   /* the program: a sport other than football gets its starter program (a coach's plan for that sport still applies) */
   const prev = buildVTProgram;
   buildVTProgram = function (track, pos) {
-    const [s, d] = PlanFx.off ? Sport.ctx() : Sport.mine();
-    const was = Sport.k; Sport.use(s, d);
+    const [s, d, l] = PlanFx.off ? Sport.ctx() : Sport.mine();
+    const was = Sport.k; Sport.use(s, d, l);
     try {
       if (s === 'football') {
         if (!PlanFx.off && !Sport.planFits(PlanFx.cur || PlanFx.load(), s)) { PlanFx.off = true; try { return prev(track, pos); } finally { PlanFx.off = false; } }
         return prev(track, pos);
       }
+      /* a coach's own block (started as the athlete's season) runs as built, in any sport */
+      if (!PlanFx.off && typeof Seasons !== 'undefined') { const k = Seasons.block(); if (k && k.startsWith('coach:')) { const c = Seasons.coachBlock(); if (c && c.id === k.slice(6)) return prev(track, pos); } }
       const P = SportProg.build(s, d, pos);
       if (!PlanFx.off) { try { const c = PlanFx.cur || PlanFx.load(); if (c && c.changes && Sport.planFits(c, s)) PlanFx.apply(P, c.changes, { id: c.id, name: c.name, version: c.version, coach: c.coach }); } catch (e) { console.warn('plan', e); } }
       return P;
-    } finally { if (was && was !== Sport.k) { const [a, b] = was.split(':'); Sport.use(a, b); } }
+    } finally { if (was && was !== Sport.k) Sport.use(...was.split(':')); }
   };
   /* every screen draws with the sport on screen */
-  const rd = UI.render.bind(UI); UI.render = function (o) { try { const [s, d] = Sport.ctx(); Sport.use(s, d); } catch (e) { } return rd(o); };
+  const rd = UI.render.bind(UI); UI.render = function (o) { try { Sport.use(...Sport.ctx()); } catch (e) { } return rd(o); };
   /* the standards: the athlete's sport and men / women (or the one open in Coach HQ / being edited) */
   const gs = Goals.set.bind(Goals); Goals.set = function () { return Sport.setOf(gs(), Sport.k || Sport.key()); };
   const gl = Goals.glabel.bind(Goals); Goals.glabel = function (g, S) { const s = Sport.sx(); if (s !== 'football' && SPORTS[s].tracks) return SPORTS[s].tracks[g === 'line' || g === 'te' ? 'los' : 'skill']; return gl(g, S); };
@@ -19175,6 +19281,8 @@ const SportArt = {
     if (s === 'basketball') return `<svg ${c}><circle cx="17" cy="11" r="9.5" fill="#E07A2F" stroke="#5A2A0C" stroke-width="1.2"/><path d="M7.5 11h19M17 1.5v19M10 4.2c3 2.6 3 11 0 13.6M24 4.2c-3 2.6-3 11 0 13.6" stroke="#5A2A0C" stroke-width="1" fill="none"/></svg>`;
     if (s === 'volleyball') return `<svg ${c}><circle cx="17" cy="11" r="9.5" fill="#fff" stroke="#1E3C6E" stroke-width="1.2"/><path d="M17 1.5c-1 4 0 7.5 3 9.5M26.3 13c-3.5-1.5-7.5-1-10 1.8M9.5 17c2-3.5 2.5-7 .3-10.5" stroke="#1E3C6E" stroke-width="1.1" fill="none"/><path d="M17 11c3.5 2 6.5 4.5 7.5 7.4" stroke="#F2C230" stroke-width="2.2" fill="none"/></svg>`;
     if (s === 'baseball') return `<svg ${c}><circle cx="17" cy="11" r="9.5" fill="#fff" stroke="#9AA0A6" stroke-width="1.1"/><path d="M11 3.4c2.6 2.4 2.6 12.8 0 15.2M23 3.4c-2.6 2.4-2.6 12.8 0 15.2" stroke="#C8102E" stroke-width="1.1" fill="none" stroke-dasharray="1.6 1.2"/></svg>`;
+    if (s === 'softball') return `<svg ${c}><circle cx="17" cy="11" r="9.5" fill="#E8F04A" stroke="#9AA03A" stroke-width="1.1"/><path d="M11 3.4c2.6 2.4 2.6 12.8 0 15.2M23 3.4c-2.6 2.4-2.6 12.8 0 15.2" stroke="#C8102E" stroke-width="1.1" fill="none" stroke-dasharray="1.6 1.2"/></svg>`;
+    if (s === 'track') return `<svg ${c}><circle cx="17" cy="12" r="8.5" fill="#fff" stroke="#1d1d1f" stroke-width="1.3"/><rect x="15" y="1" width="4" height="3" rx="1" fill="#1d1d1f"/><path d="M17 12V7.5M17 12l3 2" stroke="#C8102E" stroke-width="1.5" stroke-linecap="round"/><path d="M24 5l2-2" stroke="#1d1d1f" stroke-width="1.4"/></svg>`;
     return null;
   },
   /* the journey map's ground for each sport (same size as the football field it replaces) */
@@ -19195,6 +19303,17 @@ const SportArt = {
         <path d="M${cx} ${hy} L${b1[0]} ${b1[1]} L${b2[0]} ${b2[1]} L${b3[0]} ${b3[1]} Z" fill="#3E8A4A" stroke="rgba(255,255,255,.8)" stroke-width="2"/><circle cx="${cx}" cy="${hy - r}" r="12" fill="#B9875A"/>
         ${[b1, b2, b3].map(([x, y]) => `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="#fff" transform="rotate(45 ${x} ${y})"/>`).join('')}<path d="M${cx - 7} ${hy - 4} h14 v6 l-7 6 l-7 -6z" fill="#fff"/>
         <path d="M${x0 + 10} ${y0 + 40} Q${cx} ${y0 - 30} ${x1 - 10} ${y0 + 40}" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/>${end(y1 - 8, S.end)}`; }
+    if (s === 'softball') { const hy = y1 - 50, r = Math.min((x1 - x0) * .32, (y1 - y0) * .2), b1 = [cx + r, hy - r], b2 = [cx, hy - 2 * r], b3 = [cx - r, hy - r];
+      return `<path d="M${cx} ${hy} L${x1} ${hy - (x1 - cx)} M${cx} ${hy} L${x0} ${hy - (cx - x0)}" ${L}/><path d="M${cx - r * 1.6} ${hy - r * 1.2} A${r * 2} ${r * 2} 0 0 1 ${cx + r * 1.6} ${hy - r * 1.2} L${cx} ${hy + 16} Z" fill="#B9875A" opacity=".95"/>
+        <path d="M${cx} ${hy} L${b1[0]} ${b1[1]} L${b2[0]} ${b2[1]} L${b3[0]} ${b3[1]} Z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2"/><circle cx="${cx}" cy="${hy - r}" r="16" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
+        ${[b1, b2, b3].map(([x, y]) => `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="#fff" transform="rotate(45 ${x} ${y})"/>`).join('')}<path d="M${cx - 7} ${hy - 4} h14 v6 l-7 6 l-7 -6z" fill="#fff"/>
+        <path d="M${x0 + 10} ${y0 + 40} Q${cx} ${y0 - 30} ${x1 - 10} ${y0 + 40}" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/>${end(y1 - 8, S.end)}`; }
+    if (s === 'track') { const lanes = 6, lw = 9, rx = (x1 - x0) / 2;
+      let g = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="${rx}" fill="#B5462E"/>`;
+      for (let i = 0; i <= lanes; i++) { const o = i * lw; g += `<rect x="${x0 + o}" y="${y0 + o}" width="${x1 - x0 - 2 * o}" height="${y1 - y0 - 2 * o}" rx="${rx - o}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.3"/>`; }
+      const io = lanes * lw; g += `<rect x="${x0 + io}" y="${y0 + io}" width="${x1 - x0 - 2 * io}" height="${y1 - y0 - 2 * io}" rx="${rx - io}" fill="#2F6E3D" stroke="rgba(255,255,255,.7)" stroke-width="2"/>`;
+      g += `<line x1="${x1 - io}" x2="${x1}" y1="${mid}" y2="${mid}" stroke="#fff" stroke-width="4"/><line x1="${x0}" x2="${x0 + io}" y1="${mid}" y2="${mid}" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>`;
+      return g + end(y1 - io - 14, S.end); }
     return '';
   },
   /* the small progress strip */
@@ -19204,6 +19323,8 @@ const SportArt = {
     if (s === 'soccer') g = `<rect x="21" y="6" width="258" height="48" ${L}/><line x1="150" x2="150" y1="6" y2="54" ${L}/><circle cx="150" cy="30" r="10" ${L}/><rect x="21" y="16" width="22" height="28" ${L}/><rect x="257" y="16" width="22" height="28" ${L}/>`;
     else if (s === 'basketball') g = `<rect x="21" y="6" width="258" height="48" ${L}/><line x1="150" x2="150" y1="6" y2="54" ${L}/><circle cx="150" cy="30" r="9" ${L}/><rect x="21" y="20" width="32" height="20" ${L}/><rect x="247" y="20" width="32" height="20" ${L}/><path d="M21 9 Q80 30 21 51 M279 9 Q220 30 279 51" ${L}/>`;
     else if (s === 'volleyball') g = `<rect x="21" y="6" width="258" height="48" fill="rgba(217,121,58,.5)" ${L.replace('fill="none"', '')}/><line x1="150" x2="150" y1="3" y2="57" stroke="#fff" stroke-width="3"/><line x1="107" x2="107" y1="6" y2="54" ${L}/><line x1="193" x2="193" y1="6" y2="54" ${L}/>`;
+    else if (s === 'softball') g = `<path d="M21 30 H279" stroke="rgba(185,135,90,.95)" stroke-width="16"/>${[21, 85.5, 150, 214.5, 279].map((x, i) => i === 0 || i === 4 ? `<path d="M${x - 5} 25 h10 v5 l-5 5 l-5 -5z" fill="#fff"/>` : `<rect x="${x - 5}" y="25" width="10" height="10" fill="#fff" transform="rotate(45 ${x} 30)"/>`).join('')}`;
+    else if (s === 'track') g = `${[0, 1, 2, 3, 4, 5, 6].map(i => `<line x1="21" x2="279" y1="${9 + i * 7}" y2="${9 + i * 7}" stroke="rgba(255,255,255,.5)" stroke-width="1"/>`).join('')}<line x1="279" x2="279" y1="6" y2="54" stroke="#fff" stroke-width="3"/>`;
     else if (s === 'baseball') g = `<path d="M21 30 H279" stroke="rgba(185,135,90,.85)" stroke-width="10"/>${[21, 85.5, 150, 214.5, 279].map((x, i) => i === 0 || i === 4 ? `<path d="M${x - 5} 25 h10 v5 l-5 5 l-5 -5z" fill="#fff"/>` : `<rect x="${x - 5}" y="25" width="10" height="10" fill="#fff" transform="rotate(45 ${x} 30)"/>`).join('')}`;
     return { g, ball: `<g transform="translate(${(endX - 17).toFixed(1)} 19)">${this.ball(s, 'strip-ball', 'width="34" height="22"') || ''}</g>` };
   }
@@ -19264,9 +19385,9 @@ const SportArt = {
   /* Settings: my sport (set by the team when there is one) */
   const spSec = () => { const T = Sport.teams(), [s, d] = Sport.mine();
     const sec = `<section class="panel stack" data-stg id="sp-settings"><h2 class="h3">${icon('trophy')} Sport & standards</h2>
-      ${T.length ? `<p class="muted" style="font-size:13.5px">Set by your team${T.length > 1 ? 's' : ''}: ${T.map(t => `<b>${esc(t.name)}</b> (${esc(Sport.label(t.sport || 'football', t.division || 'men'))})`).join(', ')}.</p>${Sport.mySports().length > 1 ? `<div class="chips" role="group" aria-label="Train for">${Sport.mySports().map(x => chip(x, x === s, 'sport-set')).join('')}</div>` : ''}`
+      ${T.length ? `<p class="muted" style="font-size:13.5px">Set by your team${T.length > 1 ? 's' : ''}: ${T.map(t => `<b>${esc(t.name)}</b> (${esc(Sport.label(t.sport || 'football', t.division || 'men', t.level))})`).join(', ')}.</p>${Sport.mySports().length > 1 ? `<div class="chips" role="group" aria-label="Train for">${Sport.mySports().map(x => chip(x, x === s, 'sport-set')).join('')}</div>` : ''}`
         : `<div class="chips" role="group" aria-label="Sport">${SPORT_IDS.map(x => chip(x, x === s, 'sport-set')).join('')}</div>
-        <div class="field"><span class="label" id="spDivL">Standards</span><div class="seg" role="group" aria-labelledby="spDivL"><button type="button" data-act="sport-div" data-v="men" aria-pressed="${d !== 'women'}">Men's</button><button type="button" data-act="sport-div" data-v="women" aria-pressed="${d === 'women'}">Women's</button></div></div>`}
+        <div class="field"><span class="label" id="spDivL">Standards</span><div class="seg" role="group" aria-labelledby="spDivL">${[['men', "Men's"], ['women', "Women's"], ['coed', 'Coed']].map(([k, l]) => `<button type="button" data-act="sport-div" data-v="${k}" aria-pressed="${d === k}">${l}</button>`).join('')}</div></div>`}
       ${s !== 'football' ? `<div class="kv"><span>Position</span><b>${State.profile && POSITIONS[State.profile.position] && !POSITIONS[State.profile.position].hidden ? esc(POSITIONS[State.profile.position].name) : '—'}</b></div><button class="btn sm" type="button" data-act="sport-possheet">${icon('user')} Change position</button>` : ''}</section>`;
     return sec; };
   const put = (h, sec) => { const i = h.indexOf('<section'); return i < 0 ? h + sec : h.slice(0, i) + sec + h.slice(i); };
@@ -19275,7 +19396,7 @@ const SportArt = {
   const mo2 = Screens.more; Screens.more = function () { return put(mo2.call(Screens), spSec()); };
   Object.assign(Actions, {
     'sport-set': el => { const s = el.dataset.v; if (s === Sport.mine()[0]) return; Sport.switchTo(s); const y = scrollY; UI.render(); scrollTo(0, y); },
-    'sport-div': el => { State.settings.division = el.dataset.v; Store.saveSettings(); Sport.k = null; PlanFx.rebuild(); UI.toast(`${el.dataset.v === 'women' ? "Women's" : "Men's"} standards.`); const y = scrollY; UI.render(); scrollTo(0, y); },
+    'sport-div': el => { State.settings.division = el.dataset.v; Store.saveSettings(); Sport.k = null; PlanFx.rebuild(); UI.toast(`${Sport.divLabel(el.dataset.v)} standards.`); const y = scrollY; UI.render(); scrollTo(0, y); },
     'sport-possheet': () => Sport.posSheet(),
     'sport-pos': async el => {
       if (el.dataset.close) await Sheet.close(); const p = State.profile, k = el.dataset.v; if (!p || !POSITIONS[k]) return;
@@ -19285,15 +19406,17 @@ const SportArt = {
   });
 
   /* coaches: each team's sport and men / women — when making a team, and from the team's header in Coach HQ */
-  const sportFields = (s = 'football', d = 'men') => `<div class="field"><span class="label" id="tsSportL">Sport</span><div class="chips" role="group" aria-labelledby="tsSportL">${SPORT_IDS.map(x => chip(x, x === s, 'ts-sport')).join('')}</div></div>
-    <div class="field"><span class="label" id="tsDivL">Standards</span><div class="seg" role="group" aria-labelledby="tsDivL"><button type="button" data-act="ts-div" data-v="men" aria-pressed="${d !== 'women'}">Men's</button><button type="button" data-act="ts-div" data-v="women" aria-pressed="${d === 'women'}">Women's</button></div><small class="muted">The team's standards, speed targets, conditioning test, program and field design follow these.</small></div>`;
+  const sportFields = (s = 'football', d = 'men', l = 'varsity') => `<div class="field"><span class="label" id="tsSportL">Sport</span><div class="chips" role="group" aria-labelledby="tsSportL">${SPORT_IDS.map(x => chip(x, x === s, 'ts-sport')).join('')}</div></div>
+    <div class="field"><span class="label" id="tsDivL">Division</span><div class="seg" role="group" aria-labelledby="tsDivL">${[['men', "Men's"], ['women', "Women's"], ['coed', 'Coed']].map(([k, l]) => `<button type="button" data-act="ts-div" data-v="${k}" aria-pressed="${d === k}">${l}</button>`).join('')}</div></div>
+    <div class="field"><span class="label" id="tsLvlL">Level</span><div class="seg" role="group" aria-labelledby="tsLvlL">${Sport.LEVELS.map(([k, l]) => `<button type="button" data-act="ts-lvl" data-v="${k}" aria-pressed="${l === k}">${l}</button>`).join('')}</div><small class="muted">The team's standards, speed targets, conditioning test, program and field design follow these.</small></div>`;
   const wire = (sh, st) => {
     $$('[data-act="ts-sport"]', sh).forEach(b => b.onclick = e => { e.stopPropagation(); st.s = b.dataset.v; $$('[data-act="ts-sport"]', sh).forEach(z => z.setAttribute('aria-pressed', z === b)); });
     $$('[data-act="ts-div"]', sh).forEach(b => b.onclick = e => { e.stopPropagation(); st.d = b.dataset.v; $$('[data-act="ts-div"]', sh).forEach(z => z.setAttribute('aria-pressed', z === b)); });
+    $$('[data-act="ts-lvl"]', sh).forEach(b => b.onclick = e => { e.stopPropagation(); st.l = b.dataset.v; $$('[data-act="ts-lvl"]', sh).forEach(z => z.setAttribute('aria-pressed', z === b)); });
   };
   /* the "New team" sheet gets the two questions; the team is set up straight after it's made */
   const nw = Actions['co-new']; Actions['co-new'] = function (el) {
-    const so = Sheet.open, st = { s: 'football', d: 'men' };
+    const so = Sheet.open, st = { s: 'football', d: 'men', l: 'varsity' };
     Sheet.open = function (o) {
       Sheet.open = so; if (o && o.html) { o.html = o.html.replace('<p class="err-msg" id="tnErr">', sportFields() + '<p class="err-msg" id="tnErr">'); const om = o.onMount; o.onMount = sh => { if (om) om(sh); wire(sh, st); }; }
       return so.apply(Sheet, arguments);
@@ -19301,16 +19424,16 @@ const SportArt = {
     try { nw.call(this, el); } finally { Sheet.open = so; }
     const rp = Social.rpc; Social.rpc = async function (fn, args) {
       const r = await rp.call(Social, fn, args);
-      if (fn === 'team_create') { Social.rpc = rp; if (r && r.id && (st.s !== 'football' || st.d !== 'men')) { try { await rp.call(Social, 'team_set_sport', { p_team: r.id, p_sport: st.s, p_division: st.d }); } catch (e) { UI.toast(String(e.message || e), 'bad'); } } }
+      if (fn === 'team_create') { Social.rpc = rp; if (r && r.id && (st.s !== 'football' || st.d !== 'men' || st.l !== 'varsity')) { try { await rp.call(Social, 'team_set_sport', { p_team: r.id, p_sport: st.s, p_division: st.d, p_level: st.l }); } catch (e) { UI.toast(String(e.message || e), 'bad'); } } }
       return r;
     };
     setTimeout(() => { if (Social.rpc !== rp && !$('#tnGo')) Social.rpc = rp; }, 600000);
   };
   Actions['hq-sport'] = () => {
-    const t = HQ.team(); if (!t) return; const st = { s: t.sport || 'football', d: t.division || 'men' };
-    Sheet.open({ title: `${t.name}: sport & standards`, html: `${sportFields(st.s, st.d)}<p class="err-msg" id="tsErr" role="alert"></p><button class="btn big primary block" type="button" id="tsGo">${icon('check')} Save</button>`,
+    const t = HQ.team(); if (!t) return; const st = { s: t.sport || 'football', d: t.division || 'men', l: t.level || 'varsity' };
+    Sheet.open({ title: `${t.name}: sport & standards`, html: `${sportFields(st.s, st.d, st.l)}<p class="err-msg" id="tsErr" role="alert"></p><button class="btn big primary block" type="button" id="tsGo">${icon('check')} Save</button>`,
       onMount: sh => { wire(sh, st); $('#tsGo', sh).onclick = async e => {
-        const r = await Social.act(e.currentTarget, () => Social.rpc('team_set_sport', { p_team: t.id, p_sport: st.s, p_division: st.d }), `${t.name} is now ${Sport.label(st.s, st.d)}.`);
+        const r = await Social.act(e.currentTarget, () => Social.rpc('team_set_sport', { p_team: t.id, p_sport: st.s, p_division: st.d, p_level: st.l }), `${t.name} is now ${Sport.label(st.s, st.d, st.l)}.`);
         if (r === undefined) return; await Sheet.close(); Social.drop('myteams', 'roster:', 'hq:', 'tboard', 'goals:'); Sport.k = null; Goals.setKey = null; Goals.st = null; UI.render();
       }; } });
   };
@@ -19318,14 +19441,15 @@ const SportArt = {
   const fr = HQ.frame.bind(HQ); HQ.frame = function (title, body, opts) {
     const h = fr(title, body, opts), t = HQ.team(); if (!t || !/class="hq-team" data-act="hq-team"/.test(h)) return h;
     const can = ['owner', 'admin'].includes(t.role) || Cloud.isAdmin();
-    const pill = `<button type="button" class="hq-sport" ${can ? 'data-act="hq-sport"' : 'disabled'} aria-label="${esc(Sport.label(t.sport || 'football', t.division || 'men'))}${can ? '. Change' : ''}">${SportArt.ball(t.sport || 'football', 'sp-ic', 'width="22" height="14"') || icon('shield')}<span>${esc(Sport.label(t.sport || 'football', t.division || 'men'))}</span></button>`;
+    const lab = Sport.label(t.sport || 'football', t.division || 'men', t.level);
+    const pill = `<button type="button" class="hq-sport" ${can ? 'data-act="hq-sport"' : 'disabled'} aria-label="${esc(lab)}${can ? '. Change' : ''}">${SportArt.ball(t.sport || 'football', 'sp-ic', 'width="22" height="14"') || icon('shield')}<span>${esc(lab)}</span></button>`;
     return h.replace(/(<button type="button" class="hq-team" data-act="hq-team"[\s\S]*?<\/button>)/, `$1${pill}`);
   };
   /* the team switcher shows each team's sport */
   const ht = Actions['hq-team']; if (ht) Actions['hq-team'] = function (el) {
     const so = Sheet.open; Sheet.open = function (o) {
       Sheet.open = so; const T = HQ.teams() || [];
-      if (o && o.html) T.forEach(t => { o.html = o.html.replace(new RegExp(`(>${t.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}<)`), `$1/span><small class="muted sp-tag"> ${esc(Sport.label(t.sport || 'football', t.division || 'men'))}</small><span hidden>`); });
+      if (o && o.html) T.forEach(t => { o.html = o.html.replace(new RegExp(`(>${t.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}<)`), `$1/span><small class="muted sp-tag"> ${esc(Sport.label(t.sport || 'football', t.division || 'men', t.level))}</small><span hidden>`); });
       return so.apply(Sheet, arguments);
     };
     try { return ht.call(this, el); } finally { Sheet.open = so; }
@@ -19338,19 +19462,25 @@ const SportArt = {
   };
   const sget = Social.get.bind(Social); Social.get = function (key, fn, ttl) { if (/^goals:/.test(key) && Goals.setKey && Goals.setKey !== 'football:men') key = key + '@' + Goals.setKey; return sget(key, fn, ttl); };
   const bd = Goals.body.bind(Goals); Goals.body = function (param, hq) {
-    if (!Goals.setKey) { const t = hq && HQ.team(); Goals.setKey = t ? `${t.sport || 'football'}:${t.division || 'men'}` : Sport.mine().join(':'); }
-    const [s, d] = Goals.setKey.split(':'); Sport.use(s, d);
+    if (!Goals.setKey) { const t = hq && HQ.team(); Goals.setKey = t ? Sport.skey(t.sport, t.division, t.level) : Sport.skey(...Sport.mine()); }
+    const [s, d, l = 'varsity'] = Goals.setKey.split(':'); Sport.use(s, d, l);
+    const [, from] = Goals.setKey === 'football:men' ? [null, null] : Sport.resolve(Brand.o().settings || {}, Goals.setKey);
+    const fromLab = from ? (() => { const [a, b, c] = from.split(':'); return Sport.label(a, b, c); })() : '';
     const B = bd(param, hq); if (!B.save) return B;
     const pick = `<section class="panel stack gs-sets" data-stg><span class="label">Standards for</span><div class="chips" role="group" aria-label="Sport">${SPORT_IDS.map(x => chip(x, x === s, 'gs-set-sport')).join('')}</div>
-      <div class="seg" role="group" aria-label="Men's or women's"><button type="button" data-act="gs-set-div" data-v="men" aria-pressed="${d !== 'women'}">Men's</button><button type="button" data-act="gs-set-div" data-v="women" aria-pressed="${d === 'women'}">Women's</button></div>
-      ${s !== 'football' || d === 'women' ? `<p class="muted" style="font-size:13px">${icon('info')} ${esc(Sport.label(s, d))}: these start from VarsityIron's <b>starter numbers</b>${s === 'football' ? ' (the college book scaled for women)' : ''}. They're a starting point — change any of them to fit your athletes.</p>` : ''}</section>`;
+      <div class="seg" role="group" aria-label="Division">${[['men', "Men's"], ['women', "Women's"], ['coed', 'Coed']].map(([k, l]) => `<button type="button" data-act="gs-set-div" data-v="${k}" aria-pressed="${d === k}">${l}</button>`).join('')}</div>
+      <div class="seg" role="group" aria-label="Level">${Sport.LEVELS.map(([k, l]) => `<button type="button" data-act="gs-set-lvl" data-v="${k}" aria-pressed="${l === k}">${l}</button>`).join('')}</div>
+      ${from ? `<p class="muted gs-inh" style="font-size:13px">${icon('info')} ${esc(Sport.label(s, d, l))} has no standards of its own yet, so it uses the lifting and speed numbers saved for <b>${esc(fromLab)}</b>. Save here to give it its own.</p>`
+        : s !== 'football' || d !== 'men' || l !== 'varsity' ? `<p class="muted" style="font-size:13px">${icon('info')} ${esc(Sport.label(s, d, l))}: these start from VarsityIron's <b>starter numbers</b>${s === 'football' && d !== 'men' ? ' (the college book scaled for women)' : ''}. They're a starting point — change any of them to fit your athletes. Once you save standards for one ${esc(Sport.divLabel(d).toLowerCase())} team, every ${esc(Sport.divLabel(d).toLowerCase())} team without its own starts from them.</p>` : ''}</section>`;
     let h = B.html.replace(/(<section class="panel stack" data-stg id="sc-goals">)/, pick + '$1');
     if (s !== 'football') h = h.replace(/<button type="button" data-act="sc-gmode" data-n="4"[^>]*>[\s\S]*?<\/button>/, '');
     return Object.assign({}, B, { html: h });
   };
   const resetSet = () => { Goals.st = null; Social.drop('goals:'); const y = scrollY; UI.render(); scrollTo(0, y); };
-  Actions['gs-set-sport'] = el => { Goals.setKey = `${el.dataset.v}:${(Goals.setKey || 'football:men').split(':')[1]}`; resetSet(); };
-  Actions['gs-set-div'] = el => { Goals.setKey = `${(Goals.setKey || 'football:men').split(':')[0]}:${el.dataset.v}`; resetSet(); };
+  const cur = () => { const [s, d, l] = (Goals.setKey || 'football:men').split(':'); return { s, d, l: l || 'varsity' }; };
+  Actions['gs-set-sport'] = el => { const c = cur(); Goals.setKey = Sport.skey(el.dataset.v, c.d, c.l); resetSet(); };
+  Actions['gs-set-div'] = el => { const c = cur(); Goals.setKey = Sport.skey(c.s, el.dataset.v, c.l); resetSet(); };
+  Actions['gs-set-lvl'] = el => { const c = cur(); Goals.setKey = Sport.skey(c.s, c.d, el.dataset.v); resetSet(); };
   /* switching the team in Coach HQ starts the standards on that team's sport */
   const tsel = HQ.pref.bind(HQ); HQ.pref = function (k, v) { if (k === 'team' && v !== undefined) { Goals.setKey = null; Goals.st = null; } return tsel(k, v); };
 })();
@@ -19596,7 +19726,7 @@ Screens.pedit = function (param) { return PE.screen(param); };
 TAB_OF.pedit = 'training';
 Object.assign(Actions, {
   'pe-open': async el => { if (el.dataset.close) await Sheet.close(); const s = Workout.active(); if (s && s.tid === el.dataset.id) { UI.toast('Finish or end this workout first, then edit it.'); return; } PE.d = null; Nav.go('pedit', el.dataset.id); },
-  'pe-new': () => {
+  'pe-addw': () => {
     const st = Stats.get(), wk = st.programWeek || 1, busy = new Set((State.program.workouts || []).filter(w => w.week === wk).map(w => +w.day)), free = [1, 2, 3, 4, 5, 6, 7].find(d => !busy.has(d)) || 6;
     PE.d = null; Nav.go('pedit', `new:${wk}:${free}`);
   },
@@ -19647,7 +19777,7 @@ Object.assign(Actions, {
     const P = PlanEdits.base(); if (!P || !(P.workouts || []).length) return h;
     const n = PlanEdits.live(PlanEdits.planKey(P)).length;
     const card = `<section class="panel pe-card" data-stg><span class="xp-ic">${icon('pencil')}</span><div class="grow"><b>Make it yours</b><small class="muted">Open any workout and tap <b>Edit workout</b> to add, remove or swap exercises${PlanEdits.coach(P) ? ' (your own copy — your coach\'s plan stays the same)' : ''}.</small></div>
-      <div class="row wrap pe-card-acts"><button class="btn sm" type="button" data-act="pe-new">${icon('plus')} Add a workout</button>${n ? `<button class="btn sm ghost" type="button" data-act="pe-changes">${icon('history')} Your changes · ${n}</button>` : ''}</div></section>`;
+      <div class="row wrap pe-card-acts"><button class="btn sm" type="button" data-act="pe-addw">${icon('plus')} Add a workout</button>${n ? `<button class="btn sm ghost" type="button" data-act="pe-changes">${icon('history')} Your changes · ${n}</button>` : ''}</div></section>`;
     const i = h.indexOf('</div>', h.indexOf('role="tablist"')); return i < 0 ? h.replace('<div class="screen', card + '<div class="screen') : h.slice(0, i + 6) + card + h.slice(i + 6);
   };
   /* Coach HQ → an athlete → Plan: what they changed, and "back to the team plan" */
@@ -19670,6 +19800,341 @@ Object.assign(Actions, {
   }
   try { PlanEdits.refresh(); } catch (e) { }
 })();
+
+</script>
+<script>
+/* ============ COACHING CENTER (Dec 16) ============
+   • The coach's words on the field / court: start and end labels, one title per week, phase names, the finish message
+     and the program title — per team, previewed in the sheet and published to the team's athletes.
+   • Weekly Program Builder: a coach's block runs 1–24 weeks, any day Mon–Sun, and every week has its own name and kind
+     (training, deload, testing, rest week) and its own days off. The journey and the week bars follow the program's length.
+   • The plan library: every plan made in the app, under a generic name; any coach copies one and makes it their own.
+   • Help Center (button in Coach HQ, on Home and in More) and the coach setup guide (PDF).
+   • Coach HQ wears VarsityIron's navy and silver; athletes keep their school's colors. */
+const VI_BRAND = { c1: '#2F4156', c2: '#C8D9E6' };
+
+/* ---------- the words on the field ---------- */
+const Wording = {
+  /* the team whose words apply: the open team in Coach HQ, else the athlete's team for the sport they train for */
+  team() {
+    const r = UI.route && UI.route.name;
+    if (r === 'hq' && typeof HQ !== 'undefined') return HQ.team();
+    const T = Sport.teams(), [s] = Sport.mine(), cur = (State.settings || {}).team;
+    return T.find(t => t.id === cur && (t.sport || 'football') === s) || T.find(t => (t.sport || 'football') === s) || null;
+  },
+  get() { const t = this.team(); return (t && t.wording && typeof t.wording === 'object') ? t.wording : {}; },
+  /* one name per program week: the block's own names, then the team's, then the sport's */
+  labels(P, base) {
+    const w = this.get(), n = Math.max(1, (P && P.weeks) || base.length);
+    return Array.from({ length: n }, (_, i) => ((P && P.weekNames && P.weekNames[i]) || (w.weeks && w.weeks[i]) || (P && P.source === 'block' ? '' : base[i]) || `Week ${i + 1}`));
+  },
+  apply() {
+    try {
+      const base = Sport.WL || WEEK_LABELS.slice(), P = State.program;
+      Sport.arr(WEEK_LABELS, this.labels(P, base));
+    } catch (e) { }
+  }
+};
+(() => {
+  /* keep the sport's own week names so the overlay can always go back to them */
+  const us = Sport.use.bind(Sport); Sport.use = function (s, d, l) { const r = us(s, d, l); if (r) Sport.WL = WEEK_LABELS.slice(); return r; };
+  try { Sport.WL = WEEK_LABELS.slice(); } catch (e) { }
+  const rd = UI.render.bind(UI); UI.render = function (o) { Wording.apply(); return rd(o); };
+  /* phase names from the coach */
+  const bp = buildVTProgram; buildVTProgram = function (track, pos) {
+    const P = bp(track, pos), w = Wording.get();
+    if (P && P.cycles && Array.isArray(w.phases) && w.phases.some(Boolean)) {
+      P.cycles = JSON.parse(JSON.stringify(P.cycles));
+      Object.keys(P.cycles).sort((a, b) => a - b).forEach((k, i) => { if (w.phases[i]) P.cycles[k].name = w.phases[i]; });
+    }
+    return P;
+  };
+  /* Home: the coach's start / end labels, program title and finish message */
+  const sh = Season.html.bind(Season); Season.html = function (st, opts) {
+    let h = sh(st, opts); const w = Wording.get();
+    if (w.start || w.end) h = h.replace(/<span class="ez" style="left:0">([^<]*)<\/span><span class="ez" style="right:0">([^<]*)<\/span>/, (m, a, b) => `<span class="ez" style="left:0">${esc((w.start || a)).toUpperCase()}</span><span class="ez" style="right:0">${esc((w.end || b)).toUpperCase()}</span>`);
+    if (w.title) h = h.replace('<span class="label">Season progress</span>', `<span class="label">${esc(w.title)}</span>`);
+    if (w.done) h = h.replace('<b>Every scheduled workout is complete.</b>', `<b>${esc(w.done)}</b>`);
+    return h;
+  };
+  /* the journey: the end label, and the right number of weeks in its name */
+  const jm = Screens.journeyMap.bind(Screens); Screens.journeyMap = function (st, sel) {
+    let h = jm(st, sel); const w = Wording.get(), n = (State.program && State.program.weeks) || 11;
+    if (w.end) h = h.replace(/(letter-spacing="[56]">)([^<]*)(<\/text>)/, (m, a, b, c) => a + esc(w.end).toUpperCase() + c);
+    return h.replace('aria-label="Eleven-week journey map"', `aria-label="${n}-week journey map"`);
+  };
+})();
+
+/* the editor: Coach HQ → Training → "Field & court words" */
+const WordEdit = {
+  async open(planId) {
+    const t = HQ.team(); if (!t) return;
+    const s = t.sport || 'football', S = SPORTS[s] || SPORTS.football, w = Object.assign({}, t.wording || {});
+    let n = 11, names = [];
+    if (planId) { try { const p = await Social.rpc('plan_get', { p_id: planId }); const b = p && p.changes && p.changes.block; if (b) { n = Math.max(1, +b.weeks || n); names = (b.wk || []).map(x => (x && x.n) || ''); } } catch (e) { } }
+    const base = Sport.book(s, t.division || 'men').WL, ph = (typeof SP_CYCLES !== 'undefined' ? Object.values(SP_CYCLES).map(c => c.name) : ['Phase 1', 'Phase 2', 'Phase 3', 'Phase 4']);
+    const st = { start: w.start || '', end: w.end || '', title: w.title || '', done: w.done || '', weeks: Array.from({ length: n }, (_, i) => (w.weeks && w.weeks[i]) || ''), phases: Array.from({ length: 4 }, (_, i) => (w.phases && w.phases[i]) || '') };
+    const dStart = S.start || 'START', dEnd = S.end || 'GAME DAY';
+    const inp = (id, lab, v, ph, max) => `<div class="field"><label for="${id}">${lab}</label><input class="input ww-in" id="${id}" maxlength="${max || 30}" value="${esc(v)}" placeholder="${esc(ph)}"></div>`;
+    const html = `<p class="muted" style="font-size:13.5px">These words show on your athletes' field and court: on Home, on the journey and at the finish. Leave any box empty to keep the ${esc(S.name.toLowerCase())} default.</p>
+      <div class="ww-prev" aria-hidden="true"><div class="ww-field" data-sport="${esc(s)}"><span class="ww-ez" id="wwPS">${esc(st.start || dStart)}</span><span class="ww-mid">${SportArt.ball(s, 'ww-ball', 'width="34" height="22"') || ''}</span><span class="ww-ez" id="wwPE">${esc(st.end || dEnd)}</span></div>
+        <div class="ww-weeks" id="wwPW">${st.weeks.map((x, i) => `<span><b>W${i + 1}</b>${esc(x || names[i] || base[i] || 'Week ' + (i + 1))}</span>`).join('')}</div></div>
+      <div class="grid2">${inp('wwS', 'Start label', st.start, dStart)}${inp('wwE', 'End label', st.end, dEnd)}</div>
+      ${inp('wwT', 'Program title (above the progress bar)', st.title, 'Season progress', 30)}
+      <div class="field"><label for="wwD">Finish message</label><textarea class="input ww-in" id="wwD" rows="2" maxlength="160" placeholder="Every scheduled workout is complete.">${esc(st.done)}</textarea></div>
+      <details class="panel flat"><summary class="label" style="cursor:pointer">Week names (${n})</summary><div class="stack" style="margin-top:8px">${st.weeks.map((x, i) => `<div class="ww-row"><span class="badge">W${i + 1}</span><input class="input ww-wk" data-i="${i}" maxlength="30" value="${esc(x)}" placeholder="${esc(names[i] || base[i] || 'Week ' + (i + 1))}" aria-label="Week ${i + 1} name"></div>`).join('')}</div></details>
+      <details class="panel flat"><summary class="label" style="cursor:pointer">Phase names</summary><div class="stack" style="margin-top:8px">${st.phases.map((x, i) => `<div class="ww-row"><span class="badge">${i + 1}</span><input class="input ww-ph" data-i="${i}" maxlength="30" value="${esc(x)}" placeholder="${esc(ph[i] || 'Phase ' + (i + 1))}" aria-label="Phase ${i + 1} name"></div>`).join('')}</div></details>
+      ${names.some(Boolean) ? `<p class="muted" style="font-size:12.5px">${icon('info')} The team's plan names its own weeks; those names win over these.</p>` : ''}
+      <p class="err-msg" id="wwErr" role="alert"></p>
+      <div class="row wrap"><button class="btn big primary grow" type="button" id="wwGo">${icon('send')} Publish to ${esc(t.name)}</button><button class="btn ghost" type="button" id="wwClr">${icon('rotate-ccw')} Back to defaults</button></div>`;
+    Sheet.open({ title: 'Field & court words', wide: true, html, onMount: sh => {
+      const live = () => {
+        st.start = $('#wwS', sh).value.trim(); st.end = $('#wwE', sh).value.trim(); st.title = $('#wwT', sh).value.trim(); st.done = $('#wwD', sh).value.trim();
+        $$('.ww-wk', sh).forEach(i => { st.weeks[+i.dataset.i] = i.value.trim(); }); $$('.ww-ph', sh).forEach(i => { st.phases[+i.dataset.i] = i.value.trim(); });
+        $('#wwPS', sh).textContent = st.start || dStart; $('#wwPE', sh).textContent = st.end || dEnd;
+        $('#wwPW', sh).innerHTML = st.weeks.map((x, i) => `<span><b>W${i + 1}</b>${esc(x || names[i] || base[i] || 'Week ' + (i + 1))}</span>`).join('');
+      };
+      $$('input,textarea', sh).forEach(i => i.oninput = live);
+      const save = async (btn, body, msg) => {
+        const r = await Social.act(btn, () => Social.rpc('team_wording_save', { p_team: t.id, p_wording: body }), msg);
+        if (r === undefined) return; t.wording = r.wording || body; await Sheet.close(); Social.drop('myteams', 'hq:', 'roster:'); UI.render();
+      };
+      $('#wwGo', sh).onclick = e => { live(); const trim = a => { const x = a.slice(); while (x.length && !x[x.length - 1]) x.pop(); return x; };
+        save(e.currentTarget, { start: st.start, end: st.end, title: st.title, done: st.done, weeks: trim(st.weeks), phases: trim(st.phases) }, `Published to ${t.name}.`); };
+      $('#wwClr', sh).onclick = e => save(e.currentTarget, {}, 'Back to the default words.');
+    } });
+  }
+};
+
+/* ---------- Weekly Program Builder: the coach's block, week by week ---------- */
+(() => {
+  if (typeof BlockFx === 'undefined') return;
+  BlockFx.DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  BlockFx.KINDS = [['train', 'Training'], ['deload', 'Deload'], ['test', 'Testing'], ['rest', 'Rest week']];
+  BlockFx.wk = (b, w) => ((b && b.wk && b.wk[w - 1]) || {});
+  const pa = BlockFx.pctAt.bind(BlockFx); BlockFx.pctAt = function (b, e, w) { return this.wk(b, w).k === 'deload' ? e.pct : pa(b, e, w); };
+  const sa = BlockFx.setsAt.bind(BlockFx); BlockFx.setsAt = function (b, e, w) { return this.wk(b, w).k === 'deload' ? Math.max(1, Math.ceil(e.sets / 2)) : sa(b, e, w); };
+  /* a testing week: max day, speed day, then the sport's conditioning test, on the block's first training days */
+  BlockFx.testWeek = function (b, w, pos) {
+    const s = (Sport.k || 'football').split(':')[0], S = SPORTS[s], fem = /:(women|coed)/.test(Sport.k || ''), days = b.days.map(d => d.dow).sort((x, y) => x - y);
+    const slot = (id, j, x) => Object.assign({ uid: `${id}e${j + 1}`, note: '', title: null, key: true }, x);
+    const cond = s === 'football' || !S.positions
+      ? { ex: '16_110_yard_conditioning_test', type: 'sprint', sets: 16, dist: '110 yd', yards: 110, targets: Object.assign({}, Goals.BOOK110), rest: 45, testRun: true, metric: 'sprint110', note: "Rest 45 seconds between 110's. Record your times." }
+      : { ex: S.cond.ex, type: 'sprint', sets: S.cond.reps, dist: S.cond.dist, yards: S.cond.yards, target: S.cond.sec[S.line.includes(pos) ? 'line' : 'skill'] + (fem ? S.cond.wsec : 0), rest: S.cond.rest, testRun: true, metric: null, note: S.cond.how };
+    const plan = [
+      ['Max Day', [{ ex: 'test_squat', type: 'test', sets: 3, rest: 180, note: 'Build up, then max attempts with spotters.' }, { ex: 'test_bench', type: 'test', sets: 3, rest: 180, note: 'Build up, then max attempts with spotters.' }, { ex: 'test_clean', type: 'test', sets: 3, rest: 180, note: 'Build up, then max attempts.' }, { ex: 'test_jerk', type: 'test', sets: 3, rest: 180, note: 'Push press: build up, then max attempts.' }]],
+      ['Speed & Agility Testing', [{ ex: 'test_40', type: 'sprint', sets: 3, dist: '40 yd', yards: 40, target: null, rest: 180, metric: 'sprint40' }, { ex: 'test_pro', type: 'sprint', sets: 3, dist: '5-10-5 shuttle', yards: 20, target: null, rest: 120, metric: 'shuttle20' }, { ex: 'test_vj', type: 'check', sets: 3, rest: 45 }]],
+      [S && S.cond ? S.cond.title : 'Conditioning Test', [cond]]
+    ];
+    if (days.length < 3) { const all = plan.flatMap(p => p[1]); plan.splice(0, 3, ...(days.length === 2 ? [['Max Day', plan[0][1]], ['Speed & Conditioning Testing', plan[1][1].concat(plan[2][1])]] : [['Testing Day', all]])); }
+    return plan.slice(0, Math.max(1, days.length)).map(([title, ex], i) => { const dow = days[i] || i + 1, id = `cb-w${w}d${dow}`;
+      return { id, week: w, day: dow, cycle: 1, title, focus: 'Testing', category: 'test', warmup: [], exercises: ex.filter(x => EXERCISES[x.ex]).map((x, j) => slot(id, j, x)),
+        instructions: 'Testing week. Warm up well, then give each test your best effort.', completion: 'Finish the session in the logger (every prescribed set attempted or marked skipped).' }; }).filter(x => x.exercises.length);
+  };
+  const bb = BlockFx.build.bind(BlockFx); BlockFx.build = function (b, meta, track, pos) {
+    const P = bb(b, meta, track, pos), out = [], tests = [], rest = [];
+    P.dayOffsets = [0, 1, 2, 3, 4, 5, 6]; P.dayNames = this.DAYS.slice();
+    P.weekInfo = null;   // an empty object made the Training page's week detail look for dates that aren't there
+    P.weekNames = Array.from({ length: b.weeks }, (_, i) => (this.wk(b, i + 1).n || '').trim());
+    for (let w = 1; w <= b.weeks; w++) {
+      const c = this.wk(b, w), off = c.off || [];
+      if (c.k === 'rest') { b.days.forEach(d => rest.push({ id: `cb-w${w}r${d.dow}`, week: w, day: d.dow, title: 'Rest week', note: 'Planned rest: recover, sleep, stay loose. It doesn\'t count as a missed workout.' })); continue; }
+      if (c.k === 'test') { out.push(...this.testWeek(b, w, pos)); tests.push(w); continue; }
+      P.workouts.filter(x => x.week === w && !off.includes(x.day)).forEach(x => { if (c.k === 'deload') x.instructions = x.instructions.replace('. Warm up', ' · deload week: fewer sets, lighter. Warm up'); out.push(x); });
+    }
+    P.workouts = out; P.testWeeks = tests; P.restDays = (P.restDays || []).concat(rest);
+    return P;
+  };
+  const ck = BlockFx.check.bind(BlockFx); BlockFx.check = function (b) {
+    if (!b || !(b.weeks >= 1 && b.weeks <= 24)) return 'Programs run 1 to 24 weeks.';
+    const why = ck(Object.assign({}, b, { weeks: Math.max(2, Math.min(16, b.weeks)) }));
+    if (why) return why;
+    if (Array.from({ length: b.weeks }, (_, i) => this.wk(b, i + 1)).every(c => c.k === 'rest')) return 'Every week is a rest week — make at least one a training week.';
+    return '';
+  };
+  /* the editor: a "Week by week" panel above the days */
+  const wrow = (b, w, can) => {
+    const c = BlockFx.wk(b, w), off = c.off || [], k = c.k || 'train';
+    return `<div class="be-week" data-w="${w}"><span class="badge">W${w}</span><input class="input be-wn" data-w="${w}" maxlength="30" value="${esc(c.n || '')}" placeholder="Week ${w} name" aria-label="Week ${w} name" ${can ? '' : 'disabled'}>
+      <select class="input be-wk" data-w="${w}" aria-label="Week ${w} kind" ${can ? '' : 'disabled'}>${BlockFx.KINDS.map(([v, l]) => `<option value="${v}" ${k === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      ${k === 'train' || k === 'deload' ? `<span class="be-wdays" role="group" aria-label="Week ${w} training days">${b.days.map(d => `<button type="button" class="chip sm" data-act="be-wday" data-w="${w}" data-v="${d.dow}" aria-pressed="${!off.includes(d.dow)}" ${can ? '' : 'disabled'}>${BlockFx.DAYS[d.dow - 1]}</button>`).join('')}</span>` : `<small class="muted">${k === 'test' ? 'Max, speed & conditioning tests' : 'No workouts · not missed'}</small>`}</div>`;
+  };
+  const vw = BlockEdit.view.bind(BlockEdit); BlockEdit.view = function () {
+    const h = vw(), b = this.b(), can = this.st().can;
+    if (!b.weeks || b.weeks < 1) return h;
+    const n = Math.min(24, b.weeks), cnt = w => { const c = BlockFx.wk(b, w); if (c.k === 'rest') return 0; if (c.k === 'test') return Math.min(3, b.days.length); return b.days.filter(d => d.ex.length && !(c.off || []).includes(d.dow)).length; };
+    const sec = `<section class="panel stack be-weeks" data-stg><div class="spread"><h2 class="h3">Week by week</h2><span class="badge">${n} week${n === 1 ? '' : 's'} · ${Array.from({ length: n }, (_, i) => cnt(i + 1)).reduce((a, x) => a + x, 0)} workouts</span></div>
+      <p class="muted" style="font-size:13px">Name each week (athletes see it on their field), make a week a deload, testing or rest week, or switch a day off for one week. Each week is one marker on the athlete's progress bar.</p>
+      ${Array.from({ length: n }, (_, i) => wrow(b, i + 1, can)).join('')}</section>`;
+    const i = h.indexOf('<section class="panel stack be-day"');
+    return i < 0 ? h + sec : h.slice(0, i) + sec + h.slice(i);
+  };
+  const setWk = (w, f) => { const b = BlockEdit.b(); b.wk = b.wk || []; while (b.wk.length < w) b.wk.push({}); b.wk[w - 1] = Object.assign({}, b.wk[w - 1] || {}); f(b.wk[w - 1]); PlanEdit.touch(); };
+  Actions['be-wday'] = el => { const w = +el.dataset.w, d = +el.dataset.v; setWk(w, c => { const o = new Set(c.off || []); o.has(d) ? o.delete(d) : o.add(d); c.off = [...o]; }); BlockEdit.redraw(); };
+  Actions['be-day'] = () => { const b = BlockEdit.b(), free = [1, 2, 3, 4, 5, 6, 7].find(n => !b.days.some(d => d.dow === n)); if (!free) return; b.days.push({ dow: free, title: `Day ${b.days.length + 1}`, ex: [] }); b.days.sort((x, y) => x.dow - y.dow); PlanEdit.touch(); BlockEdit.redraw(); };
+  const ac = After.cplan; After.cplan = view => {
+    ac(view); if (!PlanEdit.st || PlanEdit.st.track !== 'block') return;
+    $$('.be-wn', view).forEach(i => i.oninput = () => setWk(+i.dataset.w, c => { c.n = i.value; }));
+    $$('.be-wk', view).forEach(i => i.onchange = () => { setWk(+i.dataset.w, c => { c.k = i.value; }); BlockEdit.redraw(); });
+  };
+  /* "+ Add a training day" up to seven */
+  const v2 = BlockEdit.view; BlockEdit.view = function () { const h = v2.call(this), b = this.b(), can = this.st().can;
+    return can && b.days.length >= 5 && b.days.length < 7 && !/data-act="be-day"/.test(h) ? h.replace('<p class="err-msg" id="beErr"', `<button class="btn block" type="button" data-act="be-day" data-stg>${icon('plus')} Add a training day</button><p class="err-msg" id="beErr"`) : h; };
+})();
+
+/* ---------- the plan library ---------- */
+const PlanLib = {
+  st: { s: null, d: '', q: '' },
+  open() {
+    const t = typeof HQ !== 'undefined' && HQ.team(); if (!this.st.s) this.st.s = (t && t.sport) || 'football';
+    Sheet.open({ title: 'Plan library', wide: true, html: `<p class="muted" style="font-size:13.5px">Plans made by coaches on ${esc(Brand.app ? Brand.app() : 'VarsityIron')}, with names, schools and teams taken out. Copy one, then change anything — your copy is yours to edit and give to your team.</p>
+      <div class="chips" role="group" aria-label="Sport"><button type="button" class="chip" data-pl-s="all" aria-pressed="${this.st.s === 'all'}">All sports</button>${SPORT_IDS.map(x => `<button type="button" class="chip sp-chip" data-pl-s="${x}" aria-pressed="${this.st.s === x}">${SportArt.ball(x, 'sp-ic', 'width="22" height="14"') || icon('shield')}<span>${esc(Sport.name(x))}</span></button>`).join('')}</div>
+      <div class="seg" role="group" aria-label="Division">${[['', 'All'], ['men', "Men's"], ['women', "Women's"], ['coed', 'Coed']].map(([k, l]) => `<button type="button" data-pl-d="${k}" aria-pressed="${this.st.d === k}">${l}</button>`).join('')}</div>
+      <div class="input-unit"><input class="input" type="search" id="plQ" placeholder="Search the library" value="${esc(this.st.q)}"><span>${icon('search')}</span></div>
+      <div id="plList" class="stack pl-list"><p class="muted">Loading…</p></div>`,
+      onMount: sh => {
+        $$('[data-pl-s]', sh).forEach(b => b.onclick = () => { this.st.s = b.dataset.plS; $$('[data-pl-s]', sh).forEach(z => z.setAttribute('aria-pressed', z === b)); this.load(sh); });
+        $$('[data-pl-d]', sh).forEach(b => b.onclick = () => { this.st.d = b.dataset.plD; $$('[data-pl-d]', sh).forEach(z => z.setAttribute('aria-pressed', z === b)); this.load(sh); });
+        $('#plQ', sh).oninput = debounce(() => { this.st.q = $('#plQ', sh).value.trim(); this.load(sh); }, 300);
+        this.load(sh);
+      } });
+  },
+  async load(sh) {
+    const box = $('#plList', sh); if (!box) return; const my = ++this._n;
+    try {
+      const L = await Social.rpc('plan_library_list', { p_sport: this.st.s === 'all' ? null : this.st.s, p_division: this.st.d || null, p_q: this.st.q || null });
+      if (my !== this._n) return;
+      box.innerHTML = (L || []).length ? L.map(p => this.item(p)).join('') : `<div class="panel flat stack"><b>No plans here yet</b><p class="muted" style="font-size:13.5px">Plans appear as coaches make them. Try all sports, or build your own — it joins the library too.</p></div>`;
+      UI.icons(box);
+      $$('[data-pl-copy]', box).forEach(b => b.onclick = async () => {
+        const r = await Social.act(b, () => Social.rpc('plan_library_copy', { p_id: b.dataset.plCopy }), 'Copied to your plans.');
+        if (r === undefined || !r.id) return; await Sheet.close(); Social.drop('plans'); Nav.go('cplan', r.id);
+      });
+      $$('[data-pl-hide]', box).forEach(b => b.onclick = async () => { const r = await Social.act(b, () => Social.rpc('plan_library_hide', { p_id: b.dataset.plHide, p_hidden: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Hidden from coaches.' : 'Shown to coaches again.'); if (r !== undefined) this.load(sh); });
+    } catch (e) { if (my === this._n) box.innerHTML = `<p class="err-msg">${esc(Social.msg ? Social.msg(e) : String(e.message || e))}</p>`; }
+  },
+  _n: 0,
+  item(p) {
+    const meta = p.block ? `${p.weeks} week${p.weeks === 1 ? '' : 's'} · ${p.days} day${p.days === 1 ? '' : 's'} a week · ${p.size} exercise${p.size === 1 ? '' : 's'}` : `Changes to the ${esc(Sport.name(p.sport).toLowerCase())} starter program · ${p.size} change${p.size === 1 ? '' : 's'}`;
+    const days = (p.days_list || []).filter(d => d.title).slice(0, 7).map(d => `<span class="badge">${esc(d.title)}${d.n ? ` · ${d.n}` : ''}</span>`).join('');
+    return `<div class="panel pl-item${p.hidden ? ' pl-hidden' : ''}"><span class="lib-ico">${SportArt.ball(p.sport, 'sp-ic', 'width="22" height="14"') || icon('clipboard-list')}</span><div class="grow stack" style="gap:4px"><b>${esc(p.name)}</b>
+      <small class="muted">${meta} · ${p.uses ? `copied ${p.uses} time${p.uses === 1 ? '' : 's'}` : 'new'}${p.mine ? ' · yours' : ''}${p.hidden ? ' · hidden' : ''}</small>${days ? `<div class="row wrap" style="gap:4px">${days}</div>` : ''}</div>
+      <div class="row" style="gap:6px;flex:none">${Cloud.isAdmin && Cloud.isAdmin() ? `<button class="btn sm ghost" type="button" data-pl-hide="${p.id}" data-v="${p.hidden ? '0' : '1'}">${p.hidden ? 'Show' : 'Hide'}</button>` : ''}<button class="btn sm primary" type="button" data-pl-copy="${p.id}">${icon('copy')} Copy & edit</button></div></div>`;
+  }
+};
+Actions['pl-open'] = () => PlanLib.open();
+Actions['ww-open'] = el => WordEdit.open(el.dataset.p || null);
+
+/* Coach HQ → Training: the library and the field words; the standard program isn't always 11 weeks of football */
+(() => {
+  const tr = HQ.training.bind(HQ); HQ.training = function () {
+    let h = tr(); const t = HQ.team(); if (!t) return h;
+    const lib = `<button type="button" class="hq-create" data-act="pl-open"><span class="hq-create-ic">${icon('library')}</span><span class="grow"><b>Start from the plan library</b><small class="muted">Plans other coaches built, by sport — copy one and change anything</small></span>${icon('chevron-right')}</button>`;
+    h = h.replace(/(data-act="ai-draft"[\s\S]*?<\/button>)/, `$1${lib}`);
+    const R = HQ.roster(HQ.tid()), plan = R && R.v && R.v.team && R.v.team.plan, w = t.wording || {}, n = ['start', 'end', 'title', 'done'].filter(k => w[k]).length + (w.weeks || []).filter(Boolean).length + (w.phases || []).filter(Boolean).length;
+    const words = `<section class="panel hq-card stack" data-stg><div class="spread"><h2 class="h3">${icon('flag')} Field & court words</h2><span class="badge">${n ? `${n} custom` : 'Defaults'}</span></div>
+      <p class="muted hq-note">What your athletes see on their ${esc(Sport.name(t.sport || 'football').toLowerCase())} field: start and end labels, week names, phase names and the finish message.</p>
+      <div><button class="btn" type="button" data-act="ww-open" ${plan ? `data-p="${plan.id}"` : ''}>${icon('pen-line')} Edit the words</button></div></section>`;
+    h = h.replace('<section class="panel hq-card" data-stg><div class="spread"><h2 class="h3">Your plans</h2>', words + '<section class="panel hq-card" data-stg><div class="spread"><h2 class="h3">Your plans</h2>');
+    if ((t.sport || 'football') !== 'football') h = h.replace('The team follows the standard 11-week program.', `The team follows the ${esc(Sport.name(t.sport).toLowerCase())} starter program.`);
+    return h;
+  };
+  /* new coaches: point them at the library from the welcome */
+  const ov = HQ.overview && HQ.overview.bind(HQ);
+  if (ov) HQ.overview = function () { const h = ov(); return h.replace(/(<section class="panel hq-welcome stack" data-stg>[\s\S]*?)(<\/section>)/, (m, a, b) => /data-act="pl-open"/.test(a) ? m : `${a}<button class="btn" type="button" data-act="pl-open">${icon('library')} Browse the plan library</button>${b}`); };
+})();
+
+/* ---------- Coach HQ in VarsityIron's colours ---------- */
+const HQBrand = {
+  keys: [],
+  on() {
+    if (typeof ThemeEngine === 'undefined' || !document.body) return;
+    this.off(); const el = document.body, R = ThemeEngine.apply(VI_BRAND.c1, VI_BRAND.c2, ThemeEngine.mode(), el), st = el.style;
+    const lit = Brand.mix(VI_BRAND.c1, '#FFFFFF', .18), vars = [['--b1', VI_BRAND.c1], ['--b2', VI_BRAND.c2], ['--b1l', lit], ['--b1d', '#263546'], ['--b1dd', '#1E2A38'], ['--b2l', '#E3ECF3'], ['--b2d', '#567C8D']];
+    vars.forEach(([k, v]) => { st.setProperty(k, v); st.setProperty(k + 'rgb', Brand.hex2rgb(v).join(',')); });
+    this.keys = Object.keys(R.t).concat(Object.keys(R.pal).flatMap(h => ['--p' + h, '--p' + h + '-rgb'])).concat(vars.flatMap(([k]) => [k, k + 'rgb']));
+    el.classList.add('vi-coach');
+    const ic = $('#nav .hq-brand-ic'); if (ic && window.viMark) { ic.innerHTML = window.viMark(22); ic.classList.add('vi'); }
+  },
+  off() { const st = document.body && document.body.style; if (!st) return; this.keys.forEach(k => st.removeProperty(k)); this.keys = []; document.body.classList.remove('vi-coach'); }
+};
+(() => {
+  const en = HQNav.enter.bind(HQNav); HQNav.enter = function () { const was = this.on; en(); if (this.on && !was) HQBrand.on(); };
+  const ex = HQNav.exit.bind(HQNav); HQNav.exit = function () { const was = this.on; ex(); if (was && !this.on) HQBrand.off(); };
+  const ba = Brand.apply.bind(Brand); Brand.apply = function (o) { const r = ba(o); if (typeof HQNav !== 'undefined' && HQNav.on) HQBrand.on(); return r; };
+})();
+
+/* ---------- Help Center ---------- */
+const Help = {
+  q: '',
+  GUIDE: 'coach-guide.pdf',
+  SECTIONS() {
+    const coach = Brand.isCoach && Brand.isCoach(), parent = typeof Role !== 'undefined' && Role.parent && Role.parent();
+    const A = [
+      ['Getting started', 'rocket', [
+        ['Put the app on your Home Screen', 'On iPhone open the app in Safari, tap Share, then Add to Home Screen. On Android tap the ⋮ menu, then Install app. It opens like an app and works without signal.'],
+        ['Join your school and team', 'Ask your coach for the team code (or the join link), then enter it under Social → Team (or More → My team → Join with a code). Your coach sees you once you agree to share your training (More → Privacy & your data).'],
+        ['Pick your sport and position', 'Your team sets your sport. If you are on teams in two sports, switch between them on Home, on Training or in More → Sport & standards. Each sport keeps its own position, plan and progress.']]],
+      ['Training', 'dumbbell', [
+        ['Start today\'s workout', 'Home shows today\'s mission. Tap it (or a day on Training), then Start. Log every set; the app works out your weights from your maxes.'],
+        ['Change a workout', 'Open any workout and tap Edit workout. Add, remove, swap or reorder exercises and change sets, reps, time or rest. It changes only your own copy — your coach can see what you changed and put you back on the team plan. "Back to the plan\'s version" undoes it.'],
+        ['Add a whole workout', 'Training → Make it yours → Add a workout. Pick a free day (Saturday and Sunday too) and add exercises from the library or make your own.'],
+        ['Your progress bar', 'The bar has one marker per week of your program — 5 weeks, 5 markers; 11 weeks, 11. A week is complete when its scheduled workouts are done. Planned rest days and rest weeks never count as missed.']]],
+      ['Standards & Iron Goals', 'trophy', [
+        ['Where the numbers come from', 'Your coach sets the standards for your sport, division (men\'s, women\'s or coed) and level (varsity, JV or freshman). Numbers marked "starter" are VarsityIron\'s starting points until your coach sets their own.'],
+        ['Speed, jumps and the conditioning test', 'Testing weeks have max day, speed & agility tests and your sport\'s conditioning test. Log your times — the app compares them with your group\'s targets.']]],
+      ['Privacy & your account', 'shield-check', [
+        ['Who sees my data', 'Only coaches you agree to share with (under 18, a parent decides). Change it any time in More → Privacy & your data, where you can also download or delete your data.'],
+        ['Change your password', 'More → Change password.'],
+        ['The app looks out of date', 'Close it fully and open it again. The version is at the bottom of More.']]]
+    ];
+    const C = [
+      ['Coach HQ', 'layout-dashboard', [
+        ['Coach HQ opens first', 'As a coach the app opens straight into Coach HQ. "My training" (bottom of the menu) takes you to your own lifting; the next time you open the app you are back in Coach HQ.'],
+        ['Make a team', 'Tap the team name at the top of Coach HQ → New team. Pick its sport (football, soccer, basketball, volleyball, baseball, softball, track & field), its division (men\'s, women\'s or coed) and its level (varsity, JV or freshman).'],
+        ['Jump between teams', 'Tap the team name at the top of Coach HQ and pick another team. Overview, Athletes, Messages, Training, Recovery and Reports all switch to that team. The pill next to the team name changes its sport, division or level.'],
+        ['Add athletes and parents', 'Coach HQ → Athletes → Add athletes: share the team code or link. Athletes appear once they join and agree to share.']]],
+      ['Plans & programs', 'clipboard-list', [
+        ['Start from the plan library', 'Coach HQ → Training → Start from the plan library. Filter by sport and division, copy a plan and change anything. Every plan made in the app joins the library under a generic name, without your name, school or team.'],
+        ['Build your own program', 'Coach HQ → Training → Build it yourself, then choose "My own block" under "Built on". Choose 1 to 24 weeks, your training days (Monday to Sunday) and exercises. Under Week by week, name each week and make any week a deload, testing or rest week, or switch a day off for one week.'],
+        ['Give a plan to the team', 'In Your plans tap Use for team (or Change plan on the team card). Athletes get it on their next sync; their own edits stay theirs until you reset them (athlete → Plan → Back to the team plan).'],
+        ['Field & court words', 'Coach HQ → Training → Field & court words: start and end labels, week names, phase names, the program title and the finish message. The sheet previews them; Publish sends them to the team.']]],
+      ['Standards', 'trophy', [
+        ['Set standards', 'Coach HQ → Training → Standards. At the top pick the sport, division and level you are setting. Change lifts, speed and jump targets, the conditioning test and the position groups, then save.'],
+        ['Set once, used everywhere', 'Once you save men\'s (or women\'s) standards for one team, every men\'s (or women\'s) team in your school without its own standards starts from those numbers. Coed teams start from the women\'s. Save a team\'s own standards to change just that team.'],
+        ['Starter numbers', 'Numbers marked "starter" are VarsityIron\'s starting points, not prescriptions. Set what fits your athletes.']]],
+      ['Reports', 'file-text', [
+        ['PDF reports and spreadsheets', 'Coach HQ → Reports: a team PDF, an athlete PDF, and the roster, attendance and test results as a spreadsheet.']]]
+    ];
+    const P = [['For parents', 'users', [['See your athlete', 'Use the link or code your athlete\'s coach sent. Once linked you see their progress and messages from coaches.']]]];
+    return (coach ? C : []).concat(parent ? P : []).concat(A);
+  },
+  screen() {
+    const coach = Brand.isCoach && Brand.isCoach(), q = this.q.toLowerCase();
+    const secs = this.SECTIONS().map(([t, ic, items]) => [t, ic, items.filter(([a, b]) => !q || (a + ' ' + b).toLowerCase().includes(q))]).filter(s => s[2].length);
+    return `<div class="screen help">${backBar('Help Center')}
+      <section class="panel stack help-hero" data-stg><span class="help-mark">${window.viMark ? window.viMark(34) : icon('info')}</span><h2 class="h2">How can we help?</h2>
+        <div class="input-unit"><input class="input" type="search" id="helpQ" placeholder="Search help — e.g. standards, plan library, password" value="${esc(this.q)}"><span>${icon('search')}</span></div>
+        ${coach ? `<a class="btn primary" href="${this.GUIDE}" target="_blank" rel="noopener">${icon('file-down')} Coach setup guide (PDF)</a>` : ''}</section>
+      ${secs.length ? secs.map(([t, ic, items]) => `<section class="panel stack" data-stg><h2 class="h3">${icon(ic)} ${esc(t)}</h2>${items.map(([a, b]) => `<details class="help-q"${q ? ' open' : ''}><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join('')}</section>`).join('')
+        : `<section class="panel" data-stg><p class="muted">Nothing matches "${esc(this.q)}". Try another word, or ask your coach.</p></section>`}
+      <section class="panel stack" data-stg><h2 class="h3">${icon('message-circle')} Still stuck?</h2><p class="muted" style="font-size:13.5px">${coach ? 'Message your school\'s head coach or the VarsityIron team from Social → Messages.' : 'Ask your coach — Social → Messages — or a parent who follows your progress.'}</p>
+        <button class="btn sm ghost" type="button" data-act="go" data-r="legal">${icon('scale')} Terms of use & ownership</button></section></div>`;
+  }
+};
+Screens.help = () => Help.screen();
+After.help = view => { const i = $('#helpQ', view); if (i) i.oninput = debounce(() => { Help.q = i.value.trim(); const y = scrollY; UI.render(); const n = $('#helpQ'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } scrollTo(0, y); }, 250); };
+TAB_OF.help = 'more'; if (typeof NavFive !== 'undefined') NavFive.MORE.push('help'); if (typeof PRole !== 'undefined') PRole.ROUTES.add('help');
+(() => {
+  const btn = cls => `<button type="button" class="btn sm ghost ${cls}" data-act="go" data-r="help" aria-label="Help Center">${icon('circle-help')}<span>Help</span></button>`;
+  /* Coach HQ header */
+  const fr = HQ.frame.bind(HQ); HQ.frame = function (title, body, opts) { const h = fr(title, body, opts); return h.replace('<div class="hq-actions">', `<div class="hq-actions">${btn('help-btn')}`); };
+  /* Home: next to the Coach HQ button / avatar */
+  const ah = After.home; After.home = function (view, opts) { if (ah) ah.call(After, view, opts); const row = $('.topbar .row', view); if (row && !$('.help-btn', row)) { row.insertAdjacentHTML('afterbegin', btn('help-btn icon-only')); UI.icons(row); } };
+  /* More: first in the list */
+  const mo = Screens.more; Screens.more = function () { const h = mo.call(Screens), it = `<section class="panel" data-stg><button class="list-item" type="button" data-act="go" data-r="help">${icon('circle-help')}<div class="grow"><b>Help Center</b><div class="muted" style="font-size:12.5px">How-tos for athletes and coaches${Brand.isCoach && Brand.isCoach() ? ' · the coach setup guide' : ''}</div></div>${icon('chevron-right')}</button></section>`; const i = h.indexOf('<section'); return i < 0 ? h + it : h.slice(0, i) + it + h.slice(i); };
+})();
+if (!ICONS['circle-help']) ICONS['circle-help'] = 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01';
 
 </script>
 <script>

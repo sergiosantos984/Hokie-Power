@@ -3,14 +3,14 @@
      so a new upload shows the next time the app is opened (and everything works offline).
    • Account data (supabase.co) is never cached.
    • Push: shows the reminder; tapping it opens or focuses the app on the right screen. */
-const V = 'vi-20261216-0200';   // competition board, own pillars, AI up front
+const V = 'vi-20261216-1200';   // coaching center: levels, coed, plan library, field words, help
 const CORE = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png?v=2', './icon-180.png?v=2', './icon-512.png?v=2', './icon-maskable-512.png?v=2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => null)))));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hp-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith('hp-') || k.startsWith('vi-')) && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 const isPage = (req, u) => req.mode === 'navigate' || (u.origin === location.origin && (/\/$|\.html$|config\.js$/.test(u.pathname)));
 self.addEventListener('fetch', e => {
