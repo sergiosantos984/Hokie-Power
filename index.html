@@ -3767,6 +3767,9 @@ html:root body[data-sport="basketball"] .field-strip{background:linear-gradient(
 html:root body[data-sport="volleyball"] .field-strip{background:linear-gradient(180deg,#2C5AA0,#284F8C)}
 /* the week strip: one column per day, however many days the plan has */
 html:root body .weekpills:not([style]){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+/* sport chips wrap instead of running off the screen */
+#sp-settings .chips,.sp-bar{display:flex;flex-wrap:wrap;gap:8px;overflow:visible}
+#sp-settings .sp-chip{flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -19259,15 +19262,17 @@ const SportArt = {
   const hm = Screens.home; Screens.home = function () { const h = hm.call(Screens), add = bar() + pos(); if (!add) return h; const i = h.indexOf('<div class="screen'); const j = h.indexOf('>', i) + 1; return i < 0 ? add + h : h.slice(0, j) + add + h.slice(j); };
   const tr = Screens.training; Screens.training = function (tab) { const h = tr.call(Screens, tab), add = bar(); if (!add) return h; const i = h.indexOf('</div>', h.indexOf('role="tablist"')); return i < 0 ? h : h.slice(0, i + 6) + add + h.slice(i + 6); };
   /* Settings: my sport (set by the team when there is one) */
-  const sg = Screens.settings; Screens.settings = function () {
-    const h = sg.call(Screens), T = Sport.teams(), [s, d] = Sport.mine();
+  const spSec = () => { const T = Sport.teams(), [s, d] = Sport.mine();
     const sec = `<section class="panel stack" data-stg id="sp-settings"><h2 class="h3">${icon('trophy')} Sport & standards</h2>
       ${T.length ? `<p class="muted" style="font-size:13.5px">Set by your team${T.length > 1 ? 's' : ''}: ${T.map(t => `<b>${esc(t.name)}</b> (${esc(Sport.label(t.sport || 'football', t.division || 'men'))})`).join(', ')}.</p>${Sport.mySports().length > 1 ? `<div class="chips" role="group" aria-label="Train for">${Sport.mySports().map(x => chip(x, x === s, 'sport-set')).join('')}</div>` : ''}`
         : `<div class="chips" role="group" aria-label="Sport">${SPORT_IDS.map(x => chip(x, x === s, 'sport-set')).join('')}</div>
         <div class="field"><span class="label" id="spDivL">Standards</span><div class="seg" role="group" aria-labelledby="spDivL"><button type="button" data-act="sport-div" data-v="men" aria-pressed="${d !== 'women'}">Men's</button><button type="button" data-act="sport-div" data-v="women" aria-pressed="${d === 'women'}">Women's</button></div></div>`}
       ${s !== 'football' ? `<div class="kv"><span>Position</span><b>${State.profile && POSITIONS[State.profile.position] && !POSITIONS[State.profile.position].hidden ? esc(POSITIONS[State.profile.position].name) : '—'}</b></div><button class="btn sm" type="button" data-act="sport-possheet">${icon('user')} Change position</button>` : ''}</section>`;
-    const i = h.indexOf('<section'); return i < 0 ? h + sec : h.slice(0, i) + sec + h.slice(i);
-  };
+    return sec; };
+  const put = (h, sec) => { const i = h.indexOf('<section'); return i < 0 ? h + sec : h.slice(0, i) + sec + h.slice(i); };
+  const sg = Screens.settings; Screens.settings = function () { return put(sg.call(Screens), spSec()); };
+  /* also at the top of More, where people look first */
+  const mo2 = Screens.more; Screens.more = function () { return put(mo2.call(Screens), spSec()); };
   Object.assign(Actions, {
     'sport-set': el => { const s = el.dataset.v; if (s === Sport.mine()[0]) return; Sport.switchTo(s); const y = scrollY; UI.render(); scrollTo(0, y); },
     'sport-div': el => { State.settings.division = el.dataset.v; Store.saveSettings(); Sport.k = null; PlanFx.rebuild(); UI.toast(`${el.dataset.v === 'women' ? "Women's" : "Men's"} standards.`); const y = scrollY; UI.render(); scrollTo(0, y); },
