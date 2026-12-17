@@ -3881,6 +3881,12 @@ body.vi-coach #nav .hq-brand-ic.vi img{height:22px!important}
 .at-bar i{top:8px;bottom:auto;height:6px}
 .at-bar small{position:absolute;right:0;padding:0;color:inherit;mix-blend-mode:normal;font-weight:700}
 .staff-row .grow .badge{align-self:flex-start}
+/* sign-up: sport and gender */
+.su-sports{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.su-sport{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;border:1.5px solid var(--t-line,rgba(0,0,0,.12));background:var(--t-surface,rgba(255,255,255,.7));color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:84px}
+.su-sport[aria-pressed="true"]{border-color:var(--b1,#2F4156);background:rgba(var(--b1rgb,47,65,86),.1);box-shadow:0 0 0 2px var(--b1,#2F4156) inset}
+.su-ball{width:40px;height:26px}.su-g{max-width:340px}
+.su-chosen{display:flex;align-items:center;gap:12px}
 </style>
 </head>
 <body>
@@ -20277,6 +20283,11 @@ const Help = {
         ['The lifts, award levels and the title rule', 'Under "The four lifts" pick the exercise from the library behind each lift — an athlete\'s best single of it counts. "Award level names" renames the levels for the whole school (e.g. Bronze · Silver · Gold · Platinum). "The title needs" sets every pillar, or any 1, 2… of them.'],
         ['Adjust one athlete', 'Coach HQ → Athletes → an athlete → Goals → Adjust: put them in another group or move their lifting targets (for example -10% after an injury), with a note they see.'],
         ['Preview as an athlete', 'Coach HQ → Training → Preview as an athlete: the field with your words, the loading-screen line, every week\'s name and the standards each group sees.']]],
+      ['Circuits', 'timer', [
+        ['Build a circuit', 'Coach HQ → Training → Circuits → New circuit. Add exercises (tap to add, hold and drag to place), set each station\'s work and rest time, the rounds and the rest between rounds. Add "@ 70%" to an exercise and each athlete sees their own weights. Or start from a workout or plan day.'],
+        ['Station tablets', 'In the builder choose how many tablets and group the exercises per tablet. On the day tap Open station tablets: each tablet shows a code to enter on the tablet at that station (Station tablet? Enter its code). Athletes tap their name to log sets.'],
+        ['Run it', 'Set up teams & run: drag athletes into teams and each team onto its first station, choose Automatic or Coach moves teams, then Start circuit. The clock runs on your screen, every phone and the tablets. End circuit shows who took part and every logged set.'],
+        ['Afterwards', 'Logged sets go into each athlete\'s workout history. Circuits → Sessions keeps every circuit you ran. An athlete who missed it can run it alone with Start my timer.']]],
       ['Reports', 'file-text', [
         ['PDF reports and spreadsheets', 'Coach HQ → Reports: a team PDF, an athlete PDF, and the roster, attendance and test results as a spreadsheet.']]]
     ];
@@ -20876,6 +20887,75 @@ try { Look.boot(); } catch (e) { }
   const tr = HQ.training.bind(HQ); HQ.training = function () {
     const h = tr(); if (this.st.ttab === 'standards') return h; const R = HQ.roster(HQ.tid()), plan = R && R.v && R.v.team && R.v.team.plan;
     return h.replace(/(<button class="btn" type="button" data-act="ww-open"[^>]*>[\s\S]*?<\/button>)/, `$1<button class="btn ghost" type="button" data-act="pv-open" ${plan ? `data-p="${plan.id}"` : ''}>${icon('eye')} Preview as an athlete</button>`);
+  };
+})();
+
+</script>
+<script>
+/* ============ SIGN-UP: SPORT AND GENDER FIRST ============
+   A new athlete's first question is their sport (all twelve) and their gender, before the questions already asked
+   (experience → Olympic lifting → where to start → position, units, body weight, start date, baselines, goals).
+   The answers set their program, positions, standards (men's or women's) and the look of their field from the start.
+   Joining a team later still follows the team's sport. */
+const SignUp = {
+  pending(d) { return !(d.sport && d.gender); },
+  render(d) {
+    const s = d.sport || '', g = d.gender || '';
+    $('#lockerContent').innerHTML = `<div class="path stack su">
+      <div class="path-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <span class="label">Welcome, ${esc(State.settings.name || 'athlete')}</span><h1 class="h1">What sport do you train for?</h1>
+      <p class="muted">Your program, positions, standards and the look of your field follow your sport. If you play more than one, pick your main one — you can add the others later.</p>
+      <div class="su-sports" role="group" aria-label="Sport">${SPORT_IDS.map(x => `<button type="button" class="su-sport" data-act="su-sport" data-v="${x}" aria-pressed="${s === x}">${SignUp.ball(x)}<span>${esc(Sport.name(x))}</span></button>`).join('')}</div>
+      <span class="label" id="suGL" style="margin-top:8px">Gender</span>
+      <div class="seg su-g" role="group" aria-labelledby="suGL"><button type="button" data-act="su-gender" data-v="male" aria-pressed="${g === 'male'}">Male</button><button type="button" data-act="su-gender" data-v="female" aria-pressed="${g === 'female'}">Female</button></div>
+      <p class="muted" style="font-size:13px">Used for your standards: men's or women's numbers. Your coach can change them.</p>
+      <button type="button" class="btn big red block" data-act="su-next" ${s && g ? '' : 'disabled'}>Continue</button></div>`;
+    UI.icons(); Motion.stagger($('#lockerContent'), '[data-stg]', 120);
+  },
+  FB: '<svg class="su-ball" viewBox="0 0 34 22" width="40" height="26" aria-hidden="true"><ellipse cx="17" cy="11" rx="15" ry="9" fill="#8B4A2B" stroke="#5C2E18" stroke-width="1"/><path d="M11 11h12M13 9v4M15.5 9v4M18 9v4M20.5 9v4" stroke="#fff" stroke-width="1.2"/><path d="M5 7.5c1.5 2 1.5 5 0 7M29 7.5c-1.5 2-1.5 5 0 7" stroke="#fff" stroke-width="1.2" fill="none"/></svg>',
+  ball(s) { return s === 'football' ? this.FB : (SportArt.ball(s, 'su-ball', 'width="40" height="26"') || ''); },
+  div(d) { return d.gender === 'female' ? 'women' : 'men'; },
+  /* the sport's positions, and a sensible first one */
+  positions(s) { return s === 'football' ? Object.keys(POSITIONS).filter(k => !POSITIONS[k].hidden) : Object.keys((SPORTS[s] || {}).positions || {}); },
+  set(k, v) { const d = Locker.draft(); d[k] = v; if (k === 'sport' && !this.positions(v).includes(d.pos)) delete d.pos; LSX.set(LS.draft, d); this.render(d); }
+};
+(() => {
+  /* the first step, before experience */
+  const pr = Path.render.bind(Path); Path.render = function (d) {
+    if (!d.suDone) return SignUp.render(d);
+    pr(d);
+    /* step 1 (experience) gets a way back to the sport */
+    if (!d.exp) { const p = $('#lockerContent .path'); if (p && !$('.path-back', p)) { p.insertAdjacentHTML('afterbegin', `<button type="button" class="btn sm ghost path-back" data-act="ob-back">${icon('chevron-left')} Back</button>`); UI.icons(p); } }
+  };
+  Actions['su-sport'] = el => SignUp.set('sport', el.dataset.v);
+  Actions['su-gender'] = el => SignUp.set('gender', el.dataset.v);
+  Actions['su-next'] = el => { if (el.disabled) return; const d = Locker.draft(); if (SignUp.pending(d)) return; d.suDone = true; LSX.set(LS.draft, d); Locker.render(); const L = $('#locker'); if (L) L.scrollTop = 0; };
+  const bk = Actions['ob-back']; Actions['ob-back'] = el => { const d = Locker.draft(); if (!d.path && !d.oly && !d.exp && d.suDone) { delete d.suDone; LSX.set(LS.draft, d); Locker.render(); return; } return bk(el); };
+  /* the profile form: the sport's positions and wording */
+  const lr = Locker.render.bind(Locker); Locker.render = function () {
+    const d = this.draft();
+    if (d.sport) { Sport.use(d.sport, SignUp.div(d)); if (!SignUp.positions(d.sport).includes(d.pos)) { d.pos = SignUp.positions(d.sport)[0] || 'OL'; LSX.set(LS.draft, d); } }
+    const r = lr();
+    if (d.sport && d.path && d.suDone) {
+      const box = $('#lockerContent'); if (box) {
+        if (d.sport !== 'football') box.innerHTML = box.innerHTML.replace('Your position also sets sprint times, offense/defense exercises and your Hokie award goals.', `Your position also sets your ${esc(Sport.name(d.sport).toLowerCase())} group, sprint and conditioning targets, and your award goals.`);
+        const h = $('.path-chosen', box); if (h) h.insertAdjacentHTML('beforebegin', `<div class="panel su-chosen" data-stg>${SignUp.ball(d.sport)}<div class="grow stack" style="gap:2px"><span class="label">Your sport</span><b>${esc(Sport.name(d.sport))} · ${d.gender === 'female' ? "Women's" : "Men's"} standards</b></div><button type="button" class="btn sm ghost" data-act="su-change">Change</button></div>`);
+        UI.icons(box);
+      }
+    }
+    return r;
+  };
+  Actions['su-change'] = () => { const d = Locker.draft(); delete d.suDone; LSX.set(LS.draft, d); Locker.render(); const L = $('#locker'); if (L) L.scrollTop = 0; };
+  /* saving: the sport, the division and the position for that sport */
+  const ls = Locker.submit.bind(Locker); Locker.submit = function () {
+    const d = this.draft();
+    if (d.sport) { State.settings.sport = d.sport; State.settings.division = SignUp.div(d); Store.saveSettings(); Sport.use(d.sport, SignUp.div(d)); }
+    const r = ls();
+    if (State.profile && d.sport) {
+      const p = State.profile; p.sport = d.sport; p.gender = d.gender || null; p.positions = Object.assign({}, p.positions || {}, { [d.sport]: p.position }); Store.saveProfile();
+      try { PlanFx.rebuild(); } catch (e) { }
+    }
+    return r;
   };
 })();
 
