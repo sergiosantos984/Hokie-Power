@@ -3779,6 +3779,25 @@ html:root body:is([data-sport="softball"],[data-sport="track"]) .sfield .lines{d
 html:root body:is([data-sport="softball"],[data-sport="track"]) .sfield .nums{display:flex;justify-content:space-between;padding:0 8%}
 html:root body:is([data-sport="softball"],[data-sport="track"]) .sfield .ez{background:rgba(0,0,0,.22)}
 html:root body[data-sport="track"] .field-strip{background:linear-gradient(180deg,#B5462E,#A13D27)}
+/* lacrosse · wrestling · swimming · tennis · cross country */
+html:root body[data-sport="lacrosse"] .journey{background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 56px,transparent 56px 112px),linear-gradient(180deg,#2F6E3D,#2A6337)}
+html:root body[data-sport="wrestling"] .journey{background:linear-gradient(180deg,#151F38,#1B2645)}
+html:root body[data-sport="swimming"] .journey{background:linear-gradient(180deg,#D7ECF7,#BFE0F2)}
+html:root body[data-sport="tennis"] .journey{background:linear-gradient(180deg,#3E8E5A,#357D4E)}
+html:root body[data-sport="crosscountry"] .journey{background:radial-gradient(circle at 30% 20%,#5C8A34,transparent 60%),linear-gradient(180deg,#3F6B25,#36601F)}
+html:root body[data-sport="lacrosse"] .sfield{background:linear-gradient(180deg,#2F7A44,#2A6A3B)}
+html:root body[data-sport="wrestling"] .sfield{background:radial-gradient(circle at 50% 50%,#C8102E 0 22%,#22305A 23%)}
+html:root body[data-sport="swimming"] .sfield{background:repeating-linear-gradient(180deg,rgba(255,255,255,.55) 0 2px,transparent 2px 20%),linear-gradient(180deg,#1E88C7,#1676AF)}
+html:root body[data-sport="tennis"] .sfield{background:linear-gradient(90deg,transparent 49.6%,#eee 49.6% 50.4%,transparent 50.4%),linear-gradient(180deg,#2B6FA0,#265F8A)}
+html:root body[data-sport="crosscountry"] .sfield{background:linear-gradient(180deg,transparent 35%,#C9A877 35% 65%,transparent 65%),linear-gradient(180deg,#4E7A2A,#426A22)}
+html:root body:is([data-sport="lacrosse"],[data-sport="wrestling"],[data-sport="swimming"],[data-sport="tennis"],[data-sport="crosscountry"]) .sfield .lines{display:none}
+html:root body:is([data-sport="lacrosse"],[data-sport="wrestling"],[data-sport="swimming"],[data-sport="tennis"],[data-sport="crosscountry"]) .sfield .nums{display:flex;justify-content:space-between;padding:0 8%}
+html:root body:is([data-sport="wrestling"],[data-sport="swimming"],[data-sport="tennis"],[data-sport="crosscountry"]) .sfield .ez{background:rgba(0,0,0,.25)}
+html:root body[data-sport="wrestling"] .field-strip{background:linear-gradient(180deg,#22305A,#1B2645)}
+html:root body[data-sport="swimming"] .field-strip{background:linear-gradient(180deg,#1E88C7,#1676AF)}
+html:root body[data-sport="tennis"] .field-strip{background:linear-gradient(180deg,#2B6FA0,#265F8A)}
+html:root body[data-sport="crosscountry"] .field-strip{background:linear-gradient(180deg,#4E7A2A,#426A22)}
+.ww-field[data-sport="wrestling"]{background:linear-gradient(180deg,#22305A,#1B2645)}.ww-field[data-sport="swimming"]{background:linear-gradient(180deg,#1E88C7,#1676AF)}.ww-field[data-sport="tennis"]{background:linear-gradient(180deg,#2B6FA0,#265F8A)}.ww-field[data-sport="crosscountry"]{background:linear-gradient(180deg,#4E7A2A,#426A22)}
 /* ---------- Coaching Center: field words, week-by-week builder, plan library, help ---------- */
 .ww-prev{display:flex;flex-direction:column;gap:8px;margin:4px 0 6px}
 .ww-field{position:relative;display:flex;align-items:center;justify-content:space-between;height:54px;border-radius:12px;padding:0 6px;background:linear-gradient(180deg,#2F7A44,#2A6A3B);color:#fff;overflow:hidden}
@@ -3816,6 +3835,52 @@ html:root body[data-sport="track"] .field-strip{background:linear-gradient(180de
 /* Coach HQ in VarsityIron navy & silver: the mark in the sidebar */
 body.vi-coach #nav .hq-brand-ic.vi{background:transparent!important;width:auto;padding:0}
 body.vi-coach #nav .hq-brand-ic.vi img{height:22px!important}
+/* ---------- Coaching Center 2 ---------- */
+.cg-box{margin-top:10px;padding:12px;border-radius:14px;background:var(--t-surface2,rgba(0,0,0,.03));border:1px solid var(--t-line,rgba(0,0,0,.08))}
+.cg-row{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr) auto;gap:8px;align-items:center}
+@media (max-width:560px){.cg-row{grid-template-columns:auto minmax(0,1fr) auto}.cg-row select{grid-column:2/-1;grid-row:2}}
+.cg-pos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.cg-p{display:flex;flex-direction:column;gap:4px;font-size:12.5px}.cg-p span{font-weight:600}
+.gs-copy{margin-top:10px}
+.gs-lifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.gs-lift{display:flex;flex-direction:column;gap:5px}
+.gs-rule select{max-width:320px}
+.gs-lvrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.gs-lvrow label{display:flex;flex-direction:column;gap:4px}
+.adj-note{margin:6px 0 0;font-size:13px;padding:8px 10px;border-radius:10px;background:var(--t-surface2,rgba(0,0,0,.04))}
+.adj-pct{flex-wrap:wrap}
+.tg-card{border-left:4px solid var(--tg,#2F4156)}.tg-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tg);margin-right:8px;vertical-align:middle}
+.tg-ppl{gap:6px}.tg-list{max-height:min(46vh,420px);overflow:auto;display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.tg-cand{display:flex;gap:10px;align-items:center;padding:8px 6px;border-radius:10px;cursor:pointer}.tg-cand:hover{background:var(--t-surface2,rgba(0,0,0,.04))}
+.tg-col{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}.tg-col[aria-pressed="true"]{border-color:var(--t-ink,#000);box-shadow:0 0 0 2px #fff inset}
+.staff-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.staff-key div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:var(--t-surface2,rgba(0,0,0,.04));font-size:13px}
+.staff-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--t-line,rgba(0,0,0,.08))}.staff-row:first-child{border-top:0}
+.staff-row .grow{display:flex;flex-direction:column;gap:2px}.staff-row select{width:auto;min-width:210px}
+@media (max-width:560px){.staff-row{flex-wrap:wrap}.staff-row select{width:100%}}
+.staff-pol{gap:10px;align-items:center;font-size:14px}
+.at-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.at-tile{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:16px;background:var(--t-surface,#fff);border:1px solid var(--t-line,rgba(0,0,0,.08));box-shadow:var(--t-shadow-sm,none)}
+.at-tile b{font-size:26px;line-height:1.1;font-weight:800}.at-tile b small{font-size:14px;opacity:.6;font-weight:600}.at-tile>span:not(.at-ic){font-weight:600;font-size:13px}.at-tile small{font-size:11.5px}
+.at-ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(var(--b1rgb,47,65,86),.1);color:var(--b1,#2F4156);margin-bottom:6px}.at-ic svg{width:16px;height:16px}
+.at-list{display:flex;flex-direction:column}
+.at-row{display:grid;grid-template-columns:minmax(180px,2fr) repeat(2,minmax(56px,.5fr)) minmax(90px,1fr) repeat(3,minmax(52px,.5fr)) 18px;gap:10px;align-items:center;padding:12px 6px;border:0;border-top:1px solid var(--t-line,rgba(0,0,0,.08));background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;border-radius:0}
+.at-row:first-child{border-top:0}.at-row:hover{background:var(--t-surface2,rgba(0,0,0,.03))}
+.at-name{display:flex;gap:10px;align-items:center;min-width:0}.at-name>span{display:flex;flex-direction:column;min-width:0}.at-name b,.at-name small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.at-n{display:flex;flex-direction:column;align-items:flex-start}.at-n b{font-size:16px}.at-n small{font-size:11px;opacity:.65}
+.at-bar{position:relative;height:22px;border-radius:999px;background:var(--t-surface2,rgba(0,0,0,.06));overflow:hidden;display:flex;align-items:center}
+.at-bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--b1,#2F4156),var(--b1l,#4A6079));border-radius:999px}.at-bar small{position:relative;padding-left:8px;font-weight:700;font-size:11.5px;color:#fff;mix-blend-mode:difference}
+@media (max-width:760px){.at-row{grid-template-columns:1fr repeat(3,auto);row-gap:6px}.at-row .at-name{grid-column:1/-1}.at-row>svg{display:none}.at-bar{grid-column:1/-1}}
+.lic-sum{display:flex;align-items:baseline;gap:8px}.lic-sum b{font-size:30px;font-weight:800}
+.lic-bar{height:6px;border-radius:99px;background:var(--t-surface2,rgba(0,0,0,.08));overflow:hidden;margin-top:6px}.lic-bar i{display:block;height:100%;background:var(--b1,#2F4156)}.lic-bar.over i{background:#C0392B}
+.lic-st{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--t-line,rgba(0,0,0,.08))}.lic-st .grow{display:flex;flex-direction:column;gap:2px;min-width:0}.lic-st.off b{opacity:.55;text-decoration:line-through}
+.badge.bad{background:#C0392B;color:#fff}
+.pv-boot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px;border-radius:16px;background:radial-gradient(circle at 50% 30%,var(--b1l,#4A6079),var(--b1dd,#1E2A38));color:#fff;text-align:center}
+.pv-boot b{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:26px;letter-spacing:.06em;text-transform:uppercase}.pv-boot small{letter-spacing:.2em;font-size:11px;opacity:.85}
+.ww-weeks span.pv-k{border-style:dashed}
+#boot .b-sball{width:120px;height:74px}
+.at-bar{overflow:visible;background:none;gap:8px}.at-bar::before{content:"";position:absolute;left:0;right:46px;top:8px;height:6px;border-radius:99px;background:var(--t-surface2,rgba(0,0,0,.08))}
+.at-bar i{top:8px;bottom:auto;height:6px}
+.at-bar small{position:absolute;right:0;padding:0;color:inherit;mix-blend-mode:normal;font-weight:700}
+.staff-row .grow .badge{align-self:flex-start}
 </style>
 </head>
 <body>
@@ -18949,7 +19014,7 @@ const ThemePreview = {
      per sport and per men / women. Football men stays the VT Summer 2005 book; football women is that book scaled.
    • Each sport has an 11-week starter program (foundation → strength → power & speed → testing) that coaches and
      athletes can edit like any other plan. */
-const SPORT_IDS = ['football', 'soccer', 'basketball', 'volleyball', 'baseball', 'softball', 'track'];
+const SPORT_IDS = ['football', 'soccer', 'basketball', 'volleyball', 'baseball', 'softball', 'track', 'lacrosse', 'wrestling', 'swimming', 'tennis', 'crosscountry'];
 /* women's starting numbers from the men's: lifts by lift, speed & jumps by test */
 const W_LIFT = [.65, .55, .62, .60], W_SPEED = { sprint40: 1.10, shuttle20: 1.08, cone3: 1.08, vj: .78, broad: .82 };
 const r5 = v => Math.round(v / 5) * 5;
@@ -19058,6 +19123,74 @@ const SPORTS = {
       agility: ['a_skip', 'start_drill', 'falling_start'], speed: [['flying_20', 4, '20 yd', 20, 60], ['build_up', 4, '40 yd', 40, 60]],
       cond: [['200_meter_sprints', 6, '200 m', 219, 90], ['110_yard_strides', 6, '110 yd', 110, 45]], core: [['hanging_leg_raises', 2, 12], ['bicycle_abs', 2, 30, 't']]
     }
+  },
+  lacrosse: {
+    name: 'Lacrosse', start: 'FACE-OFF', end: 'FINAL HORN', outline: '#163A20', nums: ['GOAL', '20', 'MID', '20', 'GOAL'],
+    tracks: { los: 'Defense & goalies', skill: 'Attack & midfield' }, line: ['D', 'G'],
+    positions: { A: ['Attack', 'skill'], M: ['Midfield', 'skill'], D: ['Defense', 'los'], G: ['Goalie', 'los'] },
+    lifts: { line: lv4([425, 285, 245, 215], [385, 255, 225, 195], [345, 230, 205, 175], [295, 205, 185, 155]), skill: lv4([405, 265, 245, 215], [365, 240, 225, 195], [325, 215, 205, 175], [285, 195, 185, 155]) },
+    speed: { line: { sprint40: 5.00, shuttle20: 4.50, cone3: 7.40, vj: 26, broad: 100 }, skill: { sprint40: 4.80, shuttle20: 4.35, cone3: 7.20, vj: 28, broad: 104 } }, speedReq: ['sprint40', 'shuttle20', 'cone3'],
+    cond: { ex: 'shuttle_300_test', title: '300-Yard Shuttle', short: '2 × 300', reps: 2, sec: { line: 62, skill: 58 }, wsec: 6, rest: 300, dist: '300 yd', yards: 300, how: '25-yard shuttle: 12 lengths (300 yards), twice, with 5 minutes rest. Both runs must be on time.' },
+    weeks: ['Face-Off', 'Build the Base', 'Win the Ground Ball', 'Clear It', 'Ride Hard', 'Halftime', 'Transition', 'Man Up', 'Fourth Quarter', 'Sudden Victory', 'FINAL HORN'],
+    ms: [[.25, 'the first quarter'], [.5, 'halftime'], [.75, 'the fourth quarter'], [1, 'the final horn']],
+    prog: { lower: [['rear_foot_split_squat', 3, 8], ['single_leg_rdl', 3, 8], ['lateral_squat', 3, 6], ['single_leg_calf_raise', 3, 12]], upper: [['pullups', 3, 8], ['db_bent_over_row', 3, 10], ['push_ups', 3, 15], ['band_face_pull', 3, 15]], power: [['med_ball_rotational_throw', 3, 6], ['broad_jump_reps', 3, 5], ['lateral_bounds', 3, 6]],
+      agility: ['start_drill', 'get_up_and_sprint', 'reactive_run'], speed: [['flying_20', 4, '20 yd', 20, 60], ['build_up', 4, '40 yd', 40, 60]],
+      cond: [['110_yard_strides', 8, '110 yd', 110, 40], ['200_meter_sprints', 4, '200 m', 219, 90]], core: [['dying_cockroach', 2, 30, 't'], ['v_ups', 2, 12]] }
+  },
+  wrestling: {
+    name: 'Wrestling', start: 'FIRST WHISTLE', end: 'CHAMPIONSHIP', outline: '#1F2A44', nums: ['', '1ST', '2ND', '3RD', ''],
+    tracks: { los: 'Upper weights', skill: 'Lower & middle weights' }, line: ['UPR', 'HWT'],
+    positions: { LWT: ['Lightweight', 'skill'], MWT: ['Middleweight', 'skill'], UPR: ['Upper weight', 'los'], HWT: ['Heavyweight', 'los'] },
+    lifts: { line: lv4([455, 315, 265, 225], [405, 285, 245, 205], [365, 255, 225, 185], [315, 225, 195, 165]), skill: lv4([365, 245, 225, 185], [325, 220, 205, 165], [285, 195, 185, 145], [245, 175, 165, 125]) },
+    speed: { line: { sprint40: 5.20, shuttle20: 4.70, cone3: 7.70, vj: 24, broad: 96 }, skill: { sprint40: 4.95, shuttle20: 4.50, cone3: 7.40, vj: 26, broad: 100 } }, speedReq: ['shuttle20', 'vj', 'broad'],
+    cond: { ex: 'shuttle_300_test', title: '300-Yard Shuttle', short: '2 × 300', reps: 2, sec: { line: 66, skill: 60 }, wsec: 6, rest: 300, dist: '300 yd', yards: 300, how: '25-yard shuttle: 12 lengths (300 yards), twice, with 5 minutes rest. Both runs must be on time.' },
+    weeks: ['First Whistle', 'Build the Base', 'Hand Fight', 'Take Them Down', 'Ride Tough', 'Second Period', 'Escape', 'Third Period', 'Make Weight', 'Overtime', 'CHAMPIONSHIP'],
+    ms: [[.25, 'the first period'], [.5, 'the second period'], [.75, 'the third period'], [1, 'the championship']],
+    prog: { lower: [['rear_foot_split_squat', 3, 8], ['single_leg_rdl', 3, 8], ['lateral_squat', 3, 6], ['glute_ham_raises', 3, 8]], upper: [['pullups', 4, 8], ['towel_pullups', 3, 6], ['push_ups', 3, 20], ['one_arm_dumbbell_row', 3, 10]],
+      power: [['med_ball_rotational_throw', 3, 6], ['broad_jump_reps', 3, 5], ['explosive_bear_jumps', 3, 6]],
+      agility: ['shark_in_a_tank', 'reactive_run', 'get_up_and_sprint'], speed: [['flying_20', 4, '20 yd', 20, 60], ['build_up', 4, '40 yd', 40, 60]],
+      cond: [['modified_suicides', 4, 'suicide', 150, 60], ['110_yard_strides', 6, '110 yd', 110, 40]], core: [['hanging_leg_raises', 3, 12], ['bicycle_abs', 2, 30, 't']] }
+  },
+  swimming: {
+    name: 'Swimming', start: 'ON THE BLOCKS', end: 'FINAL TOUCH', outline: '#0E4F7A', nums: ['', '25', '50', '75', ''],
+    tracks: { los: 'Distance & IM', skill: 'Sprint & stroke' }, line: ['DIST', 'IM'],
+    positions: { SPR: ['Sprinter', 'skill'], STR: ['Stroke specialist', 'skill'], MID: ['Middle distance', 'skill'], DIST: ['Distance', 'los'], IM: ['Individual medley', 'los'] },
+    lifts: { line: lv4([325, 215, 195, 165], [295, 195, 175, 145], [255, 175, 155, 125], [215, 155, 135, 105]), skill: lv4([355, 235, 215, 185], [315, 215, 195, 165], [275, 195, 175, 145], [235, 175, 155, 125]) },
+    speed: { line: { sprint40: 5.30, shuttle20: 4.80, cone3: 7.80, vj: 24, broad: 96 }, skill: { sprint40: 5.10, shuttle20: 4.65, cone3: 7.60, vj: 26, broad: 100 } }, speedReq: ['vj', 'broad'],
+    cond: { ex: 'swim_100_test', title: '10 × 100 Free', short: '10 × 100', reps: 10, sec: { line: 80, skill: 76 }, wsec: 6, rest: 20, dist: '100 yd', yards: 100, how: '10 × 100-yard freestyle with 20 seconds rest. Every 100 must be on time.' },
+    weeks: ['On the Blocks', 'Build the Base', 'Find Your Stroke', 'Streamline', 'Flip Turn', 'Halfway', 'Negative Split', 'Hold Your Pace', 'Taper Time', 'Last Lap', 'FINAL TOUCH'],
+    ms: [[.25, 'the first 25'], [.5, 'the turn'], [.75, 'the last lap'], [1, 'the wall']],
+    prog: { lower: [['rear_foot_split_squat', 3, 8], ['single_leg_rdl', 3, 8], ['box_step_ups', 3, 8], ['single_leg_calf_raise', 3, 12]], upper: [['pullups', 4, 8], ['lat_pulldowns', 3, 10], ['band_external_rotation', 3, 15], ['band_face_pull', 3, 15]],
+      power: [['broad_jump_reps', 3, 5], ['series_box_jumps', 3, 5], ['med_ball_rotational_throw', 3, 6]],
+      agility: ['jump_rope', 'dot_drills', 'speed_ladder'], speed: [['flying_20', 3, '20 yd', 20, 60], ['build_up', 3, '40 yd', 40, 60]],
+      cond: [['400_meter_sprints', 3, '400 m', 437, 120], ['200_meter_sprints', 4, '200 m', 219, 90]], core: [['hanging_leg_raises', 3, 12], ['flutter_kick', 3, 30, 't']] }
+  },
+  tennis: {
+    name: 'Tennis', start: 'LOVE-ALL', end: 'MATCH POINT', outline: '#1B4D3E', nums: ['', 'SERVICE', 'NET', 'SERVICE', ''],
+    tracks: { los: 'Doubles', skill: 'Singles' }, line: ['DBL'],
+    positions: { SGL: ['Singles', 'skill'], DBL: ['Doubles', 'los'] },
+    lifts: { line: lv4([355, 235, 215, 185], [315, 215, 195, 165], [275, 195, 175, 145], [235, 175, 155, 125]), skill: lv4([355, 235, 215, 185], [315, 215, 195, 165], [275, 195, 175, 145], [235, 175, 155, 125]) },
+    speed: { line: { sprint40: 5.10, shuttle20: 4.60, cone3: 7.50, vj: 25, broad: 98 }, skill: { sprint40: 5.00, shuttle20: 4.50, cone3: 7.40, vj: 26, broad: 100 } }, speedReq: ['shuttle20', 'cone3', 'vj'],
+    cond: { ex: 'tennis_spider_test', title: 'Spider Drill', short: '3 × spider', reps: 3, sec: { line: 19, skill: 18 }, wsec: 1.5, rest: 60, dist: 'spider', yards: 50, how: 'From the center mark, touch the five lines around the court and come back after each (the spider). Three runs, 60 seconds rest; each must be on time.' },
+    weeks: ['Love-All', 'Build the Base', 'First Serve', 'Hold Serve', 'Break Point', 'Second Set', 'Deuce', 'Advantage', 'Third Set', 'Tiebreak', 'MATCH POINT'],
+    ms: [[.25, 'the first set'], [.5, 'the second set'], [.75, 'the third set'], [1, 'match point']],
+    prog: { lower: [['rear_foot_split_squat', 3, 8], ['single_leg_rdl', 3, 8], ['lateral_squat', 3, 6], ['single_leg_calf_raise', 3, 12]], upper: [['one_arm_dumbbell_row', 3, 10], ['band_external_rotation', 3, 15], ['push_ups', 3, 15], ['band_face_pull', 3, 15]], power: [['med_ball_rotational_throw', 4, 6], ['lateral_bounds', 3, 6], ['broad_jump_reps', 3, 5]],
+      agility: ['tennis_ball_drills', 'dot_drills', 'reactive_run'], speed: [['flying_20', 4, '20 yd', 20, 60], ['court_sprints', 6, 'court', 26, 30]],
+      cond: [['court_sprints', 10, 'court', 26, 20], ['110_yard_strides', 6, '110 yd', 110, 45]], core: [['dying_cockroach', 2, 30, 't'], ['v_ups', 2, 12]] }
+  },
+  crosscountry: {
+    name: 'Cross Country', start: 'THE GUN', end: 'FINISH CHUTE', outline: '#3B5A1E', nums: ['START', '1 MI', '2 MI', '3 MI', 'FINISH'],
+    tracks: { los: 'Developmental', skill: 'Varsity runners' }, line: ['DEV'],
+    positions: { VAR: ['Varsity runner', 'skill'], JVR: ['JV runner', 'skill'], DEV: ['Developmental', 'los'] },
+    lifts: { line: lv4([255, 175, 155, 125], [225, 155, 135, 105], [195, 135, 115, 95], [165, 115, 95, 75]), skill: lv4([285, 195, 175, 145], [255, 175, 155, 125], [225, 155, 135, 105], [195, 135, 115, 95]) },
+    speed: { line: { sprint40: 5.40, shuttle20: 4.90, cone3: 7.90, vj: 22, broad: 90 }, skill: { sprint40: 5.20, shuttle20: 4.70, cone3: 7.70, vj: 24, broad: 94 } }, speedReq: ['vj', 'broad'],
+    cond: { ex: 'mile_trial_test', title: 'Mile Time Trial', short: '1 mile', reps: 1, sec: { line: 450, skill: 360 }, wsec: 60, rest: 0, dist: '1 mi', yards: 1760, how: 'One mile on the track, all out. Your time must be at or under the target.' },
+    weeks: ['The Gun', 'Build the Base', 'Find Your Pace', 'First Mile', 'The Hills', 'Halfway', 'Tempo', 'Second Mile', 'Hold the Pack', 'Kick', 'FINISH CHUTE'],
+    ms: [[.25, 'the first mile'], [.5, 'halfway'], [.75, 'the last mile'], [1, 'the finish chute']],
+    prog: { lower: [['rear_foot_split_squat', 3, 10], ['single_leg_rdl', 3, 10], ['box_step_ups', 3, 10], ['single_leg_calf_raise', 3, 15]], upper: [['pullups', 3, 6], ['push_ups', 3, 15], ['one_arm_dumbbell_row', 3, 10], ['band_face_pull', 3, 15]],
+      power: [['series_box_jumps', 3, 5], ['broad_jump_reps', 3, 5], ['lateral_bounds', 3, 6]],
+      agility: ['a_skip', 'jump_rope', 'speed_ladder'], speed: [['build_up', 4, '100 m', 109, 60], ['110_yard_strides', 4, '110 yd', 110, 60]],
+      cond: [['400_meter_sprints', 6, '400 m', 437, 90], ['200_meter_sprints', 6, '200 m', 219, 60]], core: [['hanging_leg_raises', 2, 12], ['bicycle_abs', 2, 30, 't']] }
   }
 };
 /* the sport-specific exercises the starter programs use (and anyone can add from the library) */
@@ -19076,7 +19209,11 @@ const SPORT_EX = {
   volleyball_line_test: { name: 'Volleyball Line Test', cat: 'test', equip: 'Court, timing', muscles: '', notes: SPORTS.volleyball.cond.how },
   baseball_60_test: { name: '60-Yard Repeat Test', cat: 'test', equip: 'Field, timing', muscles: '', notes: SPORTS.baseball.cond.how },
   softball_60_test: { name: '60-Yard Repeat Test (Softball)', cat: 'test', equip: 'Field, timing', muscles: '', notes: SPORTS.softball.cond.how },
-  track_200_test: { name: '6 × 200 m Test', cat: 'test', equip: 'Track, timing', muscles: '', notes: SPORTS.track.cond.how }
+  track_200_test: { name: '6 × 200 m Test', cat: 'test', equip: 'Track, timing', muscles: '', notes: SPORTS.track.cond.how },
+  shuttle_300_test: { name: '300-Yard Shuttle', cat: 'test', equip: 'Field, cones, timing', muscles: '', notes: SPORTS.lacrosse.cond.how },
+  swim_100_test: { name: '10 × 100 Free', cat: 'test', equip: 'Pool, pace clock', muscles: '', notes: SPORTS.swimming.cond.how },
+  tennis_spider_test: { name: 'Spider Drill', cat: 'test', equip: 'Court, timing', muscles: '', notes: SPORTS.tennis.cond.how },
+  mile_trial_test: { name: 'Mile Time Trial', cat: 'test', equip: 'Track, timing', muscles: '', notes: SPORTS.crosscountry.cond.how }
 };
 Object.entries(SPORT_EX).forEach(([k, v]) => { if (!EXERCISES[k]) EXERCISES[k] = v; });
 
@@ -19281,6 +19418,11 @@ const SportArt = {
     if (s === 'basketball') return `<svg ${c}><circle cx="17" cy="11" r="9.5" fill="#E07A2F" stroke="#5A2A0C" stroke-width="1.2"/><path d="M7.5 11h19M17 1.5v19M10 4.2c3 2.6 3 11 0 13.6M24 4.2c-3 2.6-3 11 0 13.6" stroke="#5A2A0C" stroke-width="1" fill="none"/></svg>`;
     if (s === 'volleyball') return `<svg ${c}><circle cx="17" cy="11" r="9.5" fill="#fff" stroke="#1E3C6E" stroke-width="1.2"/><path d="M17 1.5c-1 4 0 7.5 3 9.5M26.3 13c-3.5-1.5-7.5-1-10 1.8M9.5 17c2-3.5 2.5-7 .3-10.5" stroke="#1E3C6E" stroke-width="1.1" fill="none"/><path d="M17 11c3.5 2 6.5 4.5 7.5 7.4" stroke="#F2C230" stroke-width="2.2" fill="none"/></svg>`;
     if (s === 'baseball') return `<svg ${c}><circle cx="17" cy="11" r="9.5" fill="#fff" stroke="#9AA0A6" stroke-width="1.1"/><path d="M11 3.4c2.6 2.4 2.6 12.8 0 15.2M23 3.4c-2.6 2.4-2.6 12.8 0 15.2" stroke="#C8102E" stroke-width="1.1" fill="none" stroke-dasharray="1.6 1.2"/></svg>`;
+    if (s === 'lacrosse') return `<svg ${c}><path d="M4 18 L20 6" stroke="#8B6B3E" stroke-width="2.2" stroke-linecap="round"/><path d="M18 2.5c4-1 8 1.5 8 5.5s-3.5 6-7 5.5" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M19.5 4l4.5 6M22 3.5l1 8" stroke="rgba(255,255,255,.7)" stroke-width=".8"/><circle cx="26" cy="15" r="4.6" fill="#fff" stroke="#bbb"/></svg>`;
+    if (s === 'wrestling') return `<svg ${c}><circle cx="17" cy="11" r="10" fill="#1F2A44"/><circle cx="17" cy="11" r="7" fill="none" stroke="#C8102E" stroke-width="2"/><circle cx="17" cy="11" r="2" fill="none" stroke="#fff" stroke-width="1.2"/></svg>`;
+    if (s === 'swimming') return `<svg ${c}><circle cx="17" cy="11" r="10" fill="#1E88C7"/><path d="M8 9.5c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0M8 14c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    if (s === 'tennis') return `<svg ${c}><circle cx="17" cy="11" r="9.5" fill="#D4E33A" stroke="#A9B52A" stroke-width="1"/><path d="M8.2 7.5c4 1.5 4 5.5 0 7M25.8 7.5c-4 1.5-4 5.5 0 7" fill="none" stroke="#fff" stroke-width="1.5"/></svg>`;
+    if (s === 'crosscountry') return `<svg ${c}><circle cx="17" cy="11" r="10" fill="#4E7A2A"/><path d="M9 17c3-1 4-5 8-5s4-4 8-5" fill="none" stroke="#D9B98A" stroke-width="2.4" stroke-linecap="round"/><path d="M24 4v6M24 4h4l-1 1.5 1 1.5h-4" fill="#fff" stroke="#fff" stroke-width="1"/></svg>`;
     if (s === 'softball') return `<svg ${c}><circle cx="17" cy="11" r="9.5" fill="#E8F04A" stroke="#9AA03A" stroke-width="1.1"/><path d="M11 3.4c2.6 2.4 2.6 12.8 0 15.2M23 3.4c-2.6 2.4-2.6 12.8 0 15.2" stroke="#C8102E" stroke-width="1.1" fill="none" stroke-dasharray="1.6 1.2"/></svg>`;
     if (s === 'track') return `<svg ${c}><circle cx="17" cy="12" r="8.5" fill="#fff" stroke="#1d1d1f" stroke-width="1.3"/><rect x="15" y="1" width="4" height="3" rx="1" fill="#1d1d1f"/><path d="M17 12V7.5M17 12l3 2" stroke="#C8102E" stroke-width="1.5" stroke-linecap="round"/><path d="M24 5l2-2" stroke="#1d1d1f" stroke-width="1.4"/></svg>`;
     return null;
@@ -19308,6 +19450,23 @@ const SportArt = {
         <path d="M${cx} ${hy} L${b1[0]} ${b1[1]} L${b2[0]} ${b2[1]} L${b3[0]} ${b3[1]} Z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2"/><circle cx="${cx}" cy="${hy - r}" r="16" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
         ${[b1, b2, b3].map(([x, y]) => `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="#fff" transform="rotate(45 ${x} ${y})"/>`).join('')}<path d="M${cx - 7} ${hy - 4} h14 v6 l-7 6 l-7 -6z" fill="#fff"/>
         <path d="M${x0 + 10} ${y0 + 40} Q${cx} ${y0 - 30} ${x1 - 10} ${y0 + 40}" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/>${end(y1 - 8, S.end)}`; }
+    if (s === 'lacrosse') return `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" ${L}/><line x1="${x0}" x2="${x1}" y1="${mid}" y2="${mid}" ${L}/><rect x="${cx - 6}" y="${mid - 6}" width="12" height="12" ${L}/>
+      <line x1="${x0}" x2="${x1}" y1="${y0 + (y1 - y0) * .2}" y2="${y0 + (y1 - y0) * .2}" ${L}/><line x1="${x0}" x2="${x1}" y1="${y0 + (y1 - y0) * .8}" y2="${y0 + (y1 - y0) * .8}" ${L}/>
+      <circle cx="${cx}" cy="${y0 + 60}" r="28" ${L}/><circle cx="${cx}" cy="${y1 - 60}" r="28" ${L}/><path d="M${cx - 9} ${y1 - 66} h18 v12 h-18z" fill="rgba(255,255,255,.7)"/>${end(y1 - 12, S.end)}`;
+    if (s === 'wrestling') { const r = Math.min((x1 - x0) / 2 - 6, (y1 - y0) / 2 - 30);
+      return `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="14" fill="#22305A"/><circle cx="${cx}" cy="${mid}" r="${r}" fill="#C8102E" opacity=".9"/><circle cx="${cx}" cy="${mid}" r="${r - 14}" fill="#22305A"/>
+        <circle cx="${cx}" cy="${mid}" r="${Math.max(30, r * .28)}" fill="none" stroke="#fff" stroke-width="3"/><path d="M${cx - 12} ${mid - 6} h8 M${cx + 4} ${mid + 6} h8" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${end(y1 - 14, S.end)}`; }
+    if (s === 'swimming') { const n = 6, w = (x1 - x0) / n; let g = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="8" fill="#1E88C7"/>`;
+      for (let i = 1; i < n; i++) { const x = x0 + i * w; g += `<line x1="${x}" x2="${x}" y1="${y0}" y2="${y1}" stroke="#fff" stroke-width="3" stroke-dasharray="6 6" opacity=".8"/>`; }
+      for (let i = 0; i < n; i++) { const x = x0 + i * w + w / 2; g += `<path d="M${x} ${y0 + 24} V${y1 - 24} M${x - 9} ${y0 + 24} h18 M${x - 9} ${y1 - 24} h18" stroke="#0B3D66" stroke-width="3" opacity=".55"/>`; }
+      return g + end(y1 - 34, S.end); }
+    if (s === 'tennis') { const ix = (x1 - x0) * .12;
+      return `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#2B6FA0" stroke="#fff" stroke-width="2.5"/><line x1="${x0 + ix}" x2="${x0 + ix}" y1="${y0}" y2="${y1}" stroke="#fff" stroke-width="2"/><line x1="${x1 - ix}" x2="${x1 - ix}" y1="${y0}" y2="${y1}" stroke="#fff" stroke-width="2"/>
+        <line x1="${x0 + ix}" x2="${x1 - ix}" y1="${y0 + (y1 - y0) * .27}" y2="${y0 + (y1 - y0) * .27}" stroke="#fff" stroke-width="2"/><line x1="${x0 + ix}" x2="${x1 - ix}" y1="${y0 + (y1 - y0) * .73}" y2="${y0 + (y1 - y0) * .73}" stroke="#fff" stroke-width="2"/>
+        <line x1="${cx}" x2="${cx}" y1="${y0 + (y1 - y0) * .27}" y2="${y0 + (y1 - y0) * .73}" stroke="#fff" stroke-width="2"/><line x1="${x0 - 6}" x2="${x1 + 6}" y1="${mid}" y2="${mid}" stroke="#eee" stroke-width="5"/>${end(y1 - 14, S.end)}`; }
+    if (s === 'crosscountry') { let d = `M${cx} ${y0 + 10}`; const steps = 8; for (let i = 1; i <= steps; i++) { const y = y0 + 10 + (y1 - y0 - 30) * i / steps, x = cx + (i % 2 ? 1 : -1) * (x1 - x0) * .3; d += ` Q${x} ${y - (y1 - y0) / steps / 2} ${cx} ${y}`; }
+      return `<path d="${d}" stroke="#C9A877" stroke-width="22" fill="none" stroke-linecap="round" opacity=".9"/><path d="${d}" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
+        ${[.15, .4, .65, .88].map((k, i) => `<circle cx="${i % 2 ? x0 + 22 : x1 - 22}" cy="${y0 + (y1 - y0) * k}" r="12" fill="#2F5A1E"/>`).join('')}${end(y1 - 12, S.end)}`; }
     if (s === 'track') { const lanes = 6, lw = 9, rx = (x1 - x0) / 2;
       let g = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="${rx}" fill="#B5462E"/>`;
       for (let i = 0; i <= lanes; i++) { const o = i * lw; g += `<rect x="${x0 + o}" y="${y0 + o}" width="${x1 - x0 - 2 * o}" height="${y1 - y0 - 2 * o}" rx="${rx - o}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.3"/>`; }
@@ -19323,6 +19482,11 @@ const SportArt = {
     if (s === 'soccer') g = `<rect x="21" y="6" width="258" height="48" ${L}/><line x1="150" x2="150" y1="6" y2="54" ${L}/><circle cx="150" cy="30" r="10" ${L}/><rect x="21" y="16" width="22" height="28" ${L}/><rect x="257" y="16" width="22" height="28" ${L}/>`;
     else if (s === 'basketball') g = `<rect x="21" y="6" width="258" height="48" ${L}/><line x1="150" x2="150" y1="6" y2="54" ${L}/><circle cx="150" cy="30" r="9" ${L}/><rect x="21" y="20" width="32" height="20" ${L}/><rect x="247" y="20" width="32" height="20" ${L}/><path d="M21 9 Q80 30 21 51 M279 9 Q220 30 279 51" ${L}/>`;
     else if (s === 'volleyball') g = `<rect x="21" y="6" width="258" height="48" fill="rgba(217,121,58,.5)" ${L.replace('fill="none"', '')}/><line x1="150" x2="150" y1="3" y2="57" stroke="#fff" stroke-width="3"/><line x1="107" x2="107" y1="6" y2="54" ${L}/><line x1="193" x2="193" y1="6" y2="54" ${L}/>`;
+    else if (s === 'lacrosse') g = `<rect x="21" y="6" width="258" height="48" ${L}/><line x1="150" x2="150" y1="6" y2="54" ${L}/><circle cx="45" cy="30" r="9" ${L}/><circle cx="255" cy="30" r="9" ${L}/>`;
+    else if (s === 'wrestling') g = `<circle cx="150" cy="30" r="22" fill="none" stroke="#C8102E" stroke-width="5"/><circle cx="150" cy="30" r="5" fill="none" stroke="#fff" stroke-width="1.5"/>`;
+    else if (s === 'swimming') g = `${[0, 1, 2, 3, 4].map(i => `<line x1="21" x2="279" y1="${14 + i * 8}" y2="${14 + i * 8}" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4" opacity=".75"/>`).join('')}`;
+    else if (s === 'tennis') g = `<rect x="21" y="8" width="258" height="44" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="150" x2="150" y1="4" y2="56" stroke="#eee" stroke-width="3"/><line x1="85" x2="85" y1="8" y2="52" stroke="#fff" stroke-width="1.2"/><line x1="215" x2="215" y1="8" y2="52" stroke="#fff" stroke-width="1.2"/><line x1="85" x2="215" y1="30" y2="30" stroke="#fff" stroke-width="1.2"/>`;
+    else if (s === 'crosscountry') g = `<path d="M21 36 Q60 14 100 30 T180 28 T279 24" stroke="#C9A877" stroke-width="10" fill="none" stroke-linecap="round"/>`;
     else if (s === 'softball') g = `<path d="M21 30 H279" stroke="rgba(185,135,90,.95)" stroke-width="16"/>${[21, 85.5, 150, 214.5, 279].map((x, i) => i === 0 || i === 4 ? `<path d="M${x - 5} 25 h10 v5 l-5 5 l-5 -5z" fill="#fff"/>` : `<rect x="${x - 5}" y="25" width="10" height="10" fill="#fff" transform="rotate(45 ${x} 30)"/>`).join('')}`;
     else if (s === 'track') g = `${[0, 1, 2, 3, 4, 5, 6].map(i => `<line x1="21" x2="279" y1="${9 + i * 7}" y2="${9 + i * 7}" stroke="rgba(255,255,255,.5)" stroke-width="1"/>`).join('')}<line x1="279" x2="279" y1="6" y2="54" stroke="#fff" stroke-width="3"/>`;
     else if (s === 'baseball') g = `<path d="M21 30 H279" stroke="rgba(185,135,90,.85)" stroke-width="10"/>${[21, 85.5, 150, 214.5, 279].map((x, i) => i === 0 || i === 4 ? `<path d="M${x - 5} 25 h10 v5 l-5 5 l-5 -5z" fill="#fff"/>` : `<rect x="${x - 5}" y="25" width="10" height="10" fill="#fff" transform="rotate(45 ${x} 30)"/>`).join('')}`;
@@ -19457,7 +19621,7 @@ const SportArt = {
 
   /* the Iron standards: one set per sport + men / women (picked at the top; starts on the open team's) */
   const rpc = Social.rpc; Social.rpc = function (fn, args) {
-    if ((fn === 'org_goals_get' || fn === 'org_goals_save') && Goals.setKey && Goals.setKey !== 'football:men') args = Object.assign({}, args || {}, { p_set: Goals.setKey });
+    if ((fn === 'org_goals_get' || fn === 'org_goals_save') && Goals.setKey && Goals.setKey !== 'football:men' && !(args && args.p_set !== undefined)) args = Object.assign({}, args || {}, { p_set: Goals.setKey });
     return rpc.call(Social, fn, args);
   };
   const sget = Social.get.bind(Social); Social.get = function (key, fn, ttl) { if (/^goals:/.test(key) && Goals.setKey && Goals.setKey !== 'football:men') key = key + '@' + Goals.setKey; return sget(key, fn, ttl); };
@@ -19471,6 +19635,7 @@ const SportArt = {
       <div class="seg" role="group" aria-label="Division">${[['men', "Men's"], ['women', "Women's"], ['coed', 'Coed']].map(([k, l]) => `<button type="button" data-act="gs-set-div" data-v="${k}" aria-pressed="${d === k}">${l}</button>`).join('')}</div>
       <div class="seg" role="group" aria-label="Level">${Sport.LEVELS.map(([k, l]) => `<button type="button" data-act="gs-set-lvl" data-v="${k}" aria-pressed="${l === k}">${l}</button>`).join('')}</div>
       ${from ? `<p class="muted gs-inh" style="font-size:13px">${icon('info')} ${esc(Sport.label(s, d, l))} has no standards of its own yet, so it uses the lifting and speed numbers saved for <b>${esc(fromLab)}</b>. Save here to give it its own.</p>`
+        : ((Brand.o().settings || {}).sets || {})[Goals.setKey] && Object.keys(((Brand.o().settings || {}).sets || {})[Goals.setKey]).length ? `<p class="muted" style="font-size:13px">${icon('check')} ${esc(Sport.label(s, d, l))} has its own standards. Boxes left empty use VarsityIron's starter numbers.</p>`
         : s !== 'football' || d !== 'men' || l !== 'varsity' ? `<p class="muted" style="font-size:13px">${icon('info')} ${esc(Sport.label(s, d, l))}: these start from VarsityIron's <b>starter numbers</b>${s === 'football' && d !== 'men' ? ' (the college book scaled for women)' : ''}. They're a starting point — change any of them to fit your athletes. Once you save standards for one ${esc(Sport.divLabel(d).toLowerCase())} team, every ${esc(Sport.divLabel(d).toLowerCase())} team without its own starts from them.</p>` : ''}</section>`;
     let h = B.html.replace(/(<section class="panel stack" data-stg id="sc-goals">)/, pick + '$1');
     if (s !== 'football') h = h.replace(/<button type="button" data-act="sc-gmode" data-n="4"[^>]*>[\s\S]*?<\/button>/, '');
@@ -20091,9 +20256,13 @@ const Help = {
     const C = [
       ['Coach HQ', 'layout-dashboard', [
         ['Coach HQ opens first', 'As a coach the app opens straight into Coach HQ. "My training" (bottom of the menu) takes you to your own lifting; the next time you open the app you are back in Coach HQ.'],
-        ['Make a team', 'Tap the team name at the top of Coach HQ → New team. Pick its sport (football, soccer, basketball, volleyball, baseball, softball, track & field), its division (men\'s, women\'s or coed) and its level (varsity, JV or freshman).'],
+        ['Make a team', 'Tap the team name at the top of Coach HQ → New team. Pick its sport (football, soccer, basketball, volleyball, baseball, softball, track & field, lacrosse, wrestling, swimming, tennis or cross country), its division (men\'s, women\'s or coed) and its level (varsity, JV or freshman).'],
         ['Jump between teams', 'Tap the team name at the top of Coach HQ and pick another team. Overview, Athletes, Messages, Training, Recovery and Reports all switch to that team. The pill next to the team name changes its sport, division or level.'],
-        ['Add athletes and parents', 'Coach HQ → Athletes → Add athletes: share the team code or link. Athletes appear once they join and agree to share.']]],
+        ['Add athletes and parents', 'Coach HQ → Athletes → Add athletes: share the team code or link. Athletes appear once they join and agree to share.'],
+        ['All teams at a glance', 'Tap the team name at the top of Coach HQ → All teams. Each athlete counts once; see who trained this week, compliance, the title, readiness and tests by team, filter by sport, division and level, tap a team to open it, or download a spreadsheet.'],
+        ['Staff and roles', 'Coach HQ → Athletes → Staff. Athletic directors and head strength coaches see every team; assistant strength coaches and sport coaches see the teams they coach. Head sport coaches change standards only if the school allows it (the switch on the same page).'],
+        ['Coaching at more than one school', 'A VarsityIron admin can give you access to another school with a role. You then get a school switcher at the top of Coach HQ.'],
+        ['Training groups', 'Coach HQ → Athletes → Training groups: your own groups of athletes from any of your teams (a 6 a.m. lift group, a return-to-play group). Give a whole group a plan in one tap.']]],
       ['Plans & programs', 'clipboard-list', [
         ['Start from the plan library', 'Coach HQ → Training → Start from the plan library. Filter by sport and division, copy a plan and change anything. Every plan made in the app joins the library under a generic name, without your name, school or team.'],
         ['Build your own program', 'Coach HQ → Training → Build it yourself, then choose "My own block" under "Built on". Choose 1 to 24 weeks, your training days (Monday to Sunday) and exercises. Under Week by week, name each week and make any week a deload, testing or rest week, or switch a day off for one week.'],
@@ -20102,7 +20271,12 @@ const Help = {
       ['Standards', 'trophy', [
         ['Set standards', 'Coach HQ → Training → Standards. At the top pick the sport, division and level you are setting. Change lifts, speed and jump targets, the conditioning test and the position groups, then save.'],
         ['Set once, used everywhere', 'Once you save men\'s (or women\'s) standards for one team, every men\'s (or women\'s) team in your school without its own standards starts from those numbers. Coed teams start from the women\'s. Save a team\'s own standards to change just that team.'],
-        ['Starter numbers', 'Numbers marked "starter" are VarsityIron\'s starting points, not prescriptions. Set what fits your athletes.']]],
+        ['Starter numbers', 'Numbers marked "starter" are VarsityIron\'s starting points, not prescriptions. Set what fits your athletes.'],
+        ['Your own position groups', 'On Standards choose "Your own groups": up to 12 groups with your names (Guards, Forwards, Centers…), the numbers each starts from, and which positions belong to each. Every group gets its own lifts, speed targets and conditioning time.'],
+        ['Copy standards from another team', 'On Standards use "Copy standards from another team". From the same sport, the groups, tests and lift names come too; from another sport, only the numbers. Nothing changes until you Save.'],
+        ['The lifts, award levels and the title rule', 'Under "The four lifts" pick the exercise from the library behind each lift — an athlete\'s best single of it counts. "Award level names" renames the levels for the whole school (e.g. Bronze · Silver · Gold · Platinum). "The title needs" sets every pillar, or any 1, 2… of them.'],
+        ['Adjust one athlete', 'Coach HQ → Athletes → an athlete → Goals → Adjust: put them in another group or move their lifting targets (for example -10% after an injury), with a note they see.'],
+        ['Preview as an athlete', 'Coach HQ → Training → Preview as an athlete: the field with your words, the loading-screen line, every week\'s name and the standards each group sees.']]],
       ['Reports', 'file-text', [
         ['PDF reports and spreadsheets', 'Coach HQ → Reports: a team PDF, an athlete PDF, and the roster, attendance and test results as a spreadsheet.']]]
     ];
@@ -20135,6 +20309,575 @@ TAB_OF.help = 'more'; if (typeof NavFive !== 'undefined') NavFive.MORE.push('hel
   const mo = Screens.more; Screens.more = function () { const h = mo.call(Screens), it = `<section class="panel" data-stg><button class="list-item" type="button" data-act="go" data-r="help">${icon('circle-help')}<div class="grow"><b>Help Center</b><div class="muted" style="font-size:12.5px">How-tos for athletes and coaches${Brand.isCoach && Brand.isCoach() ? ' · the coach setup guide' : ''}</div></div>${icon('chevron-right')}</button></section>`; const i = h.indexOf('<section'); return i < 0 ? h + it : h.slice(0, i) + it + h.slice(i); };
 })();
 if (!ICONS['circle-help']) ICONS['circle-help'] = 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01';
+
+</script>
+<script>
+/* ============ COACHING CENTER 2: POSITION GROUPS, COPYING STANDARDS ============
+   • Your own position groups: up to 12 per sport / division / level, each with a name, the numbers it starts from
+     (linemen- or skills-type), and its positions. Every number on the standards page (lifts, conditioning, speed, added
+     pillars) is then set per group. The college 4 and the 2-group mode stay as they were.
+   • Copy standards from another team: the whole configuration (or, from another sport, the numbers) into the one you edit. */
+const CGroups = {
+  IDS: ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11', 'g12'],
+  on(S) { return !!(S && S.groups && S.groups.n === 'c' && Array.isArray(S.groups.list) && S.groups.list.length); },
+  list(S) { return this.on(S) ? S.groups.list : []; },
+  /* the bases a group can start from, as this sport names them */
+  bases() {
+    const s = Sport.sx();
+    if (s === 'football') return [['line', 'Linemen'], ['te', 'Tight ends & linebackers'], ['whip', 'Backs & whips'], ['skill', 'Skills (QB/WR/DB)']];
+    const T = (SPORTS[s] || {}).tracks || { los: 'Linemen-type', skill: 'Skills-type' };
+    return [['line', T.los], ['skill', T.skill]];
+  },
+  base(g) { const ok = this.bases().map(b => b[0]); return ok.includes(g.base) ? g.base : (g.base === 'te' ? 'line' : 'skill'); },
+  /* the groups get their own entries in the shared tables, starting from their base's numbers */
+  sig: '',
+  inject(S) {
+    const L = this.list(S), sig = (Sport.k || '') + '|' + JSON.stringify(L.map(g => [g.id, g.name, g.base]));
+    if (sig === this.sig && L.every(g => VT_GOALS[g.id])) return;
+    this.IDS.forEach(id => { delete VT_GOALS[id]; delete SPEED_STD[id]; });
+    L.forEach(g => { const b = this.base(g), vb = VT_GOALS[b] || VT_GOALS.line || Object.values(VT_GOALS)[0], sb = SPEED_STD[b] || SPEED_STD.line || Object.values(SPEED_STD)[0];
+      VT_GOALS[g.id] = { label: g.name, levels: JSON.parse(JSON.stringify(vb.levels)) }; SPEED_STD[g.id] = Object.assign({}, sb); });
+    this.sig = sig;
+  },
+  /* from the mode the coach is in now, so nothing they set is lost */
+  seed(S) {
+    const P = Object.keys(POSITIONS).filter(k => !POSITIONS[k].hidden);
+    if (Goals.two(S)) { const line = Goals.linemen(S).filter(k => P.includes(k)), T = this.bases();
+      return [{ id: 'g1', name: (T[0][1] || 'Linemen').slice(0, 24), base: 'line', pos: line }, { id: 'g2', name: (T[T.length - 1][1] || 'Skills').slice(0, 24), base: 'skill', pos: P.filter(k => !line.includes(k)) }]; }
+    return ['line', 'te', 'whip', 'skill'].map((b, i) => ({ id: 'g' + (i + 1), name: ((VT_GOALS[b] || {}).label || b).slice(0, 24), base: b, pos: P.filter(k => POSITIONS[k].goals === b) }));
+  }
+};
+(() => {
+  const gs = Goals.set.bind(Goals); Goals.set = function () { const S = gs(); try { CGroups.inject(S); } catch (e) { } return S; };
+  const two = Goals.two.bind(Goals); Goals.two = function (S) { S = S || this.set(); return CGroups.on(S) ? false : two(S); };
+  const gk = Goals.gkeys.bind(Goals); Goals.gkeys = function (S) { S = S || this.set(); if (CGroups.on(S)) return CGroups.list(S).map(g => g.id); return gk(S).filter(k => !CGroups.IDS.includes(k)); };
+  const gl = Goals.glabel.bind(Goals); Goals.glabel = function (g, S) { S = S || this.set(); if (CGroups.on(S)) { const x = CGroups.list(S).find(z => z.id === g); if (x) return x.name; } return gl(g, S); };
+  const gof = Goals.gof.bind(Goals); Goals.gof = function (pos, S) {
+    S = S || this.set();
+    if (CGroups.on(S)) { const L = CGroups.list(S), hit = L.find(g => (g.pos || []).includes(pos)); if (hit) return hit.id;
+      const t = POSITIONS[pos] && POSITIONS[pos].track, want = t === 'los' || (POSITIONS[pos] && ['line', 'te'].includes(POSITIONS[pos].goals)) ? 'line' : 'skill';
+      return (L.find(g => CGroups.base(g) === want) || L[0]).id; }
+    return gof(pos, S);
+  };
+  const gr = Goals.group.bind(Goals); Goals.group = function (g) { const S = this.set(); if (CGroups.on(S)) CGroups.inject(S); return gr(g); };
+  const dr = Goals.draft.bind(Goals); Goals.draft = function (o) { const d = dr(o); d.settings.groups = JSON.parse(JSON.stringify(o.groups || {})); return d; };
+  const rd = UI.render.bind(UI); UI.render = function (o) { try { CGroups.inject(Goals.set()); } catch (e) { } return rd(o); };
+
+  /* the standards page: a third choice, and the groups editor */
+  const ed = Goals.editor.bind(Goals); Goals.editor = function (d) {
+    const S = d.settings; CGroups.inject(S); let h = ed(d); const on = CGroups.on(S);
+    h = h.replace(/(<div class="seg" role="group" aria-labelledby="gsGrp">[\s\S]*?)(<\/div>)/, `$1<button type="button" data-act="sc-gmode" data-n="c" aria-pressed="${on}">Your own groups</button>$2`);
+    if (on) h = h.replace(/(data-act="sc-gmode" data-n="[24]" aria-pressed=")true/g, '$1false').replace(/(<div class="field"><span class="label" id="gsGrp">[\s\S]*?<\/div>)/, `$1${this.cgEditor(S)}`);
+    return h;
+  };
+  Goals.cgEditor = function (S) {
+    const L = CGroups.list(S), B = CGroups.bases(), P = Object.keys(POSITIONS).filter(k => !POSITIONS[k].hidden);
+    return `<div class="cg-box stack" id="cgBox"><small class="muted">Name each group, pick which numbers it starts from, and put every position in a group. Each group gets its own lifting levels, conditioning time and speed targets below.</small>
+      ${L.map((g, i) => `<div class="cg-row" data-cg="${g.id}"><span class="badge">${i + 1}</span><input class="input" data-cg-name="${g.id}" maxlength="24" value="${esc(g.name)}" aria-label="Group ${i + 1} name">
+        <select class="input" data-cg-base="${g.id}" aria-label="Group ${i + 1} starts from">${B.map(([k, l]) => `<option value="${k}" ${CGroups.base(g) === k ? 'selected' : ''}>Starts from ${esc(l)}</option>`).join('')}</select>
+        <button type="button" class="btn sm ghost" data-act="sc-cg-rm" data-g="${g.id}" aria-label="Remove ${esc(g.name)}" ${L.length < 2 ? 'disabled' : ''}>${icon('trash-2')}</button></div>`).join('')}
+      ${L.length < 12 ? `<div><button type="button" class="btn sm" data-act="sc-cg-add">${icon('plus')} Add a group</button></div>` : ''}
+      <span class="label" style="margin-top:6px">Positions</span>
+      <div class="cg-pos">${P.map(k => { const cur = (L.find(g => (g.pos || []).includes(k)) || {}).id || ''; return `<label class="cg-p"><span>${esc(POSITIONS[k].name)}</span><select class="input" data-cg-pos="${k}" aria-label="${esc(POSITIONS[k].name)} group"><option value="" ${cur ? '' : 'selected'}>— by type —</option>${L.map(g => `<option value="${g.id}" ${cur === g.id ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label>`; }).join('')}</div>
+      <small class="muted">A position left "by type" joins the first group that starts from its type (linemen- or skills-type).</small></div>`;
+  };
+  /* read the groups editor into the draft before anything else */
+  const rdg = Goals.read.bind(Goals); Goals.read = function () {
+    const d = this.st && this.st.d; if (d && $('#cgBox')) {
+      const L = CGroups.list(d.settings).map(g => Object.assign({}, g, { pos: [] }));
+      L.forEach(g => { const n = $(`[data-cg-name="${g.id}"]`), b = $(`[data-cg-base="${g.id}"]`); if (n) g.name = n.value.trim().slice(0, 24) || g.name; if (b) g.base = b.value; });
+      $$('[data-cg-pos]').forEach(sel => { const g = L.find(z => z.id === sel.value); if (g) g.pos.push(sel.dataset.cgPos); });
+      d.settings.groups = { n: 'c', list: L };
+    }
+    return rdg();
+  };
+  const redraw = () => { const y = scrollY; UI.render(); scrollTo(0, y); };
+  const gm = Actions['sc-gmode']; Actions['sc-gmode'] = el => {
+    if (el.dataset.n !== 'c') { const d = Goals.st && Goals.st.d; if (d && CGroups.on(d.settings)) { Goals.read(); d.settings.groups = el.dataset.n === '2' ? { n: 2, line: [] } : { n: 4 }; Goals.gg = null; } return gm(el); }
+    Goals.read(); const d = Goals.st.d; if (CGroups.on(d.settings)) return;
+    /* the numbers already set for the old groups go with the new groups that start from them */
+    const L = CGroups.seed(d.settings), lifts = d.settings.lifts || {}, sp = d.settings.speed || {}, cs = (d.settings.cond || {}).sec || {};
+    L.forEach(g => { if (lifts[g.base]) lifts[g.id] = JSON.parse(JSON.stringify(lifts[g.base])); if (sp[g.base]) sp[g.id] = Object.assign({}, sp[g.base]); if (cs[g.base] != null) cs[g.id] = cs[g.base]; });
+    d.settings.groups = { n: 'c', list: L }; Goals.gg = null; redraw();
+  };
+  Actions['sc-cg-add'] = () => {
+    Goals.read(); const d = Goals.st.d, L = CGroups.list(d.settings).slice(); if (L.length >= 12) return;
+    const id = CGroups.IDS.find(x => !L.some(g => g.id === x)); L.push({ id, name: `Group ${L.length + 1}`, base: 'skill', pos: [] });
+    d.settings.groups = { n: 'c', list: L }; Goals.gg = id; redraw();
+  };
+  Actions['sc-cg-rm'] = el => {
+    Goals.read(); const d = Goals.st.d, L = CGroups.list(d.settings).filter(g => g.id !== el.dataset.g); if (!L.length) return;
+    d.settings.groups = { n: 'c', list: L }; ['lifts', 'speed'].forEach(k => { if (d.settings[k]) delete d.settings[k][el.dataset.g]; });
+    if (d.settings.cond && d.settings.cond.sec) delete d.settings.cond.sec[el.dataset.g]; Goals.gg = null; redraw();
+  };
+  /* the server keeps the custom groups; send them as they are */
+  const sv = Actions['sc-gsave']; Actions['sc-gsave'] = async el => {
+    Goals.read(); const d = Goals.st && Goals.st.d;
+    if (d && CGroups.on(d.settings)) { const keep = new Set(CGroups.list(d.settings).map(g => g.id)); ['lifts', 'speed'].forEach(k => { const o = d.settings[k] || {}; Object.keys(o).forEach(g => { if (CGroups.IDS.includes(g) && !keep.has(g)) delete o[g]; }); }); }
+    return sv(el);
+  };
+
+  /* ---------- copy standards from another team ---------- */
+  Goals.copyFrom = async function (src) {
+    Goals.read(); const d = this.st && this.st.d; if (!d || !src) return;
+    let o; try { o = await Social.rpc('org_goals_get', { p_org: d.id, p_set: src }); } catch (e) { UI.toast(Social.msg ? Social.msg(e) : 'Could not load those standards.', 'bad'); return; }
+    const same = src.split(':')[0] === (this.setKey || 'football:men').split(':')[0], C = x => JSON.parse(JSON.stringify(x || {}));
+    d.settings.lifts = C(o.lifts); d.settings.speed = C(o.speed); d.settings.pillars = Object.assign({}, o.pillars || {}); d.settings.xpillars = C(o.xpillars || []);
+    if (same) { d.settings.groups = C(o.groups); d.settings.cond = C(o.cond); d.settings.lift_names = Object.assign({}, o.lift_names || {}); if (Array.isArray(o.speed_req)) d.settings.speed_req = o.speed_req.slice(); }
+    Goals.gg = null; const [a, b, c] = src.split(':');
+    UI.toast(`Copied from ${Sport.label(a, b, c)}${same ? '' : ' (numbers only — positions and tests stay this sport\'s)'}. Save to keep it.`); redraw();
+  };
+  Actions['gs-copy'] = el => { const v = el.value || el.dataset.v; if (v) Goals.copyFrom(v); };
+  /* the picker sits under "Standards for" */
+  const bd = Goals.body.bind(Goals); Goals.body = function (param, hq) {
+    const B = bd(param, hq); if (!B.save || !B.html.includes('class="panel stack gs-sets"')) return B;
+    const S = Brand.o().settings || {}, me = this.setKey || 'football:men', keys = ['football:men'].concat(Object.keys(S.sets || {}).filter(k => S.sets[k] && Object.keys(S.sets[k]).length)).filter(k => k !== me);
+    const opt = keys.map(k => { const [a, b, c] = k.split(':'); return `<option value="${esc(k)}">${esc(Sport.label(a, b, c))}</option>`; }).join('');
+    const cp = keys.length ? `<div class="field gs-copy"><label for="gsCopy">${icon('copy')} Copy standards from another team</label><select class="input" id="gsCopy" data-act-change="gs-copy"><option value="">Pick a team's standards…</option>${opt}</select><small class="muted">Fills this page with their numbers (and, in the same sport, their groups, tests and lift names). Nothing changes until you Save.</small></div>` : '';
+    B.html = B.html.replace(/(<section class="panel stack gs-sets"[\s\S]*?)(<\/section>)/, `$1${cp}$2`);
+    return B;
+  };
+  const ah = After.hq; After.hq = function (view, o) { const r = ah ? ah.call(After, view, o) : undefined; const s = $('#gsCopy', view); if (s) s.onchange = () => { if (s.value) Goals.copyFrom(s.value); }; return r; };
+  const as = After.standards; After.standards = function (view, o) { const r = as ? as.call(After, view, o) : undefined; const s = $('#gsCopy', view); if (s) s.onchange = () => { if (s.value) Goals.copyFrom(s.value); }; return r; };
+})();
+
+</script>
+<script>
+/* ============ COACHING CENTER 2: THE IRON GOALS BUILDER ============
+   • The four lifts are real exercises from the library: the coach picks the exercise behind each one (Front Squat for the
+     squat, Hang Clean for the clean …). An athlete's best single of that exercise in a finished workout counts, as well as
+     their tested max when it's the usual lift.
+   • Award level names on the standards page (school-wide), with presets (Bronze · Silver · Gold · Platinum).
+   • How many pillars the title needs: every pillar, or any 1, 2 … of them. */
+const IGB = {
+  SLOT_EX: { squat: 'back_squat', bench: 'bench_press', clean: 'power_clean', jerk: 'push_jerk' },
+  ex(S, k) { S = S || Goals.set(); const v = (S.lift_ex || {})[k]; return v && EXERCISES[v] ? v : null; },
+  /* exercises a lift can be: strength, power, explosive */
+  opts() { return Object.entries(EXERCISES).filter(([, e]) => ['strength', 'power', 'explosive'].includes(e.cat)).sort((a, b) => a[1].name.localeCompare(b[1].name)); },
+  /* the athlete's best single of an exercise (finished workouts), in lb */
+  bestSingle(id) {
+    let best = null;
+    (State.sessions || []).forEach(s => { if (s.status !== 'completed') return; (s.ex || []).forEach(x => { if (x.ex !== id) return; (x.sets || []).forEach(t => {
+      if (!t.done || t.warm || !t.w || !(t.w.kg > 0)) return; const r = +(t.reps != null ? t.reps : t.pReps); if (r !== 1) return;
+      const lb = Units.fromKg(t.w.kg, 'lb'); if (best == null || lb > best) best = lb; }); }); });
+    return best;
+  },
+  need(S) { S = S || Goals.set(); const n = S.rule && +S.rule.need; return n > 0 ? n : null; }
+};
+(() => {
+  /* lift names follow the chosen exercise unless the coach typed a name */
+  const ln = Goals.lname.bind(Goals); Goals.lname = function (i, S) { S = S || this.set(); if (i < 4 && !((S.lift_names || {})[LIFT_KEYS[i]])) { const e = IGB.ex(S, LIFT_KEYS[i]); if (e && e !== IGB.SLOT_EX[LIFT_KEYS[i]]) return EXERCISES[e].name; } return ln(i, S); };
+  /* the athlete's results: the chosen exercise's best single counts for that slot */
+  const cur = Awards.current.bind(Awards); Awards.current = function () {
+    const out = cur(), S = Goals.set();
+    LIFT_KEYS.forEach(k => { const e = IGB.ex(S, k); if (!e) return; const b = IGB.bestSingle(e);
+      if (e !== IGB.SLOT_EX[k]) out[k] = b == null ? null : { lb: b, src: 'recorded' };
+      else if (b != null && (!out[k] || b > out[k].lb)) out[k] = { lb: b, src: 'recorded' }; });
+    return out;
+  };
+  /* the title: every pillar, or the number the coach chose */
+  const dn = IronGoal.done.bind(IronGoal); IronGoal.done = function () { const n = IGB.need(); if (!n) return dn(); try { const P = this.pillars(); return P.filter(p => p.done).length >= Math.min(n, P.length); } catch (e) { return false; } };
+  const pc = IronGoal.pct.bind(IronGoal); IronGoal.pct = function () { const n = IGB.need(); if (!n) return pc(); const P = this.pillars().map(p => p.pct).sort((a, b) => b - a), k = Math.min(n, P.length); return P.slice(0, k).reduce((s, v) => s + v, 0) / k; };
+  const cd = IronGoal.card.bind(IronGoal); IronGoal.card = function () { let h = cd(); if (IGB.need() && this.done() && !/iron-card won/.test(h)) h = h.replace('class="panel iron-card ', 'class="panel iron-card won ').replace('>Become ', '>You are '); return h; };
+  const sc = IronGoal.screen.bind(IronGoal); IronGoal.screen = function () { const n = IGB.need(), P = this.pillars().length; let h = sc(); if (n && n < P) h = h.replace(/meet (one pillar|both pillars|all [a-z]+ pillars|every pillar) to earn the title/, `meet any ${n} of the ${P} pillars to earn the title`); return h; };
+
+  /* ---------- the standards page ---------- */
+  const dr = Goals.draft.bind(Goals); Goals.draft = function (o) { const d = dr(o); d.settings.lift_ex = Object.assign({}, o.lift_ex || {}); d.settings.rule = Object.assign({}, o.rule || {}); return d; };
+  const ed = Goals.editor.bind(Goals); Goals.editor = function (d) {
+    let h = ed(d); const S = d.settings, O = IGB.opts(), P = Object.values(Object.assign({ strength: true, conditioning: true, speed: true }, S.pillars || {})).filter(v => v !== false).length;
+    /* the four lifts: an exercise each, and its name on the standards */
+    const lifts = `<div class="field"><span class="label" id="gsLifts">The four lifts</span><div class="gs-lifts" role="group" aria-labelledby="gsLifts">${LIFT_KEYS.map((k, i) => { const cur = IGB.ex(S, k) || IGB.SLOT_EX[k];
+      return `<div class="gs-lift"><small class="muted">Lift ${i + 1}</small><select class="input" data-lx="${k}" aria-label="Exercise for lift ${i + 1}">${O.map(([id, e]) => `<option value="${id}" ${id === cur ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select>
+        <input class="input" data-ln="${k}" maxlength="20" value="${esc((S.lift_names || {})[k] || '')}" placeholder="${esc(EXERCISES[cur] ? EXERCISES[cur].name : GOAL_LIFTS[i])}" aria-label="Name on the standards for lift ${i + 1}"></div>`; }).join('')}</div>
+      <small class="muted">Pick the exercise from the library. An athlete's best single of it in a finished workout counts (and their tested max for the usual lifts). The name is optional — empty shows the exercise's name.</small></div>`;
+    h = h.replace(/<div class="field"><span class="label" id="gsNames">[\s\S]*?<\/small><\/div>/, lifts);
+    /* how many pillars the title needs */
+    const n = IGB.need(S), all = Math.max(1, P);
+    const rule = `<div class="field gs-rule"><label for="gsNeed">The title needs</label><select class="input" id="gsNeed"><option value="" ${!n ? 'selected' : ''}>Every pillar that counts</option>${Array.from({ length: Math.max(0, all - 1) }, (_, i) => i + 1).map(k => `<option value="${k}" ${n === k ? 'selected' : ''}>Any ${k} of the ${all} pillars</option>`).join('')}</select></div>`;
+    h = h.replace(/(<small class="muted">At least one\.[^<]*<\/small><\/div>)/, `$1${rule}`);
+    /* award level names (school-wide) */
+    const o = Brand.o(), L = o.levels || {}, lv = [['Maroon', 'Level 1'], ['Orange', 'Level 2'], ['Hokie', 'Level 3']], bn = d.bench_name || o.bench_name || 'Iron Hokie';
+    const names = `<details class="panel flat gs-lv"><summary class="label" style="cursor:pointer">${icon('award')} Award level names (whole school)</summary><div class="stack" style="margin-top:8px">
+      <div class="gs-lvrow">${lv.map(([k, ph], i) => `<label><small class="muted">${ph}</small><input class="input" data-lvn="${k}" maxlength="24" value="${esc(L[k] || '')}" placeholder="${esc(Brand.lvl(k))}"></label>`).join('')}<label><small class="muted">Top level (the title)</small><input class="input" data-lvn="top" maxlength="24" value="${esc(bn)}" placeholder="Iron ${esc(Brand.words ? Brand.words()[1] || 'Lion' : 'Lion')}"></label></div>
+      <div class="row wrap" style="gap:6px"><button type="button" class="btn sm ghost" data-act="gs-lvp" data-v="metal">Bronze · Silver · Gold · Platinum</button><button type="button" class="btn sm ghost" data-act="gs-lvp" data-v="elite">Silver · Gold · Platinum · Elite</button></div>
+      <small class="muted">Above the top level, athletes who meet every top-level lift earn "Super" + its name.</small>
+      <div><button type="button" class="btn sm" data-act="gs-lvsave">${icon('save')} Save level names</button></div></div></details>`;
+    return h.replace(/(<div class="field"><span class="label">Lifting levels \(lb\) for<\/span>)/, names + '$1');
+  };
+  const rd = Goals.read.bind(Goals); Goals.read = function () {
+    const d = this.st && this.st.d;
+    if (d) { const lx = $$('[data-lx]'); if (lx.length) { const E = {}; lx.forEach(s => { if (s.value && s.value !== IGB.SLOT_EX[s.dataset.lx]) E[s.dataset.lx] = s.value; }); d.settings.lift_ex = E; }
+      const nd = $('#gsNeed'); if (nd) d.settings.rule = nd.value ? { need: +nd.value } : {}; }
+    return rd();
+  };
+  /* the save sends the builder's settings along */
+  const rp = Social.rpc.bind(Social); Social.rpc = function (fn, args) {
+    if (fn === 'org_goals_save' && Goals.st && Goals.st.d && args && args.p_extra === undefined) { const S = Goals.st.d.settings; args = Object.assign({}, args, { p_extra: { lift_ex: S.lift_ex || {}, rule_need: S.rule && S.rule.need ? S.rule.need : null } }); }
+    return rp(fn, args);
+  };
+  Actions['gs-lvp'] = el => { const P = el.dataset.v === 'metal' ? ['Bronze', 'Silver', 'Gold', 'Platinum'] : ['Silver', 'Gold', 'Platinum', 'Elite'];
+    ['Maroon', 'Orange', 'Hokie', 'top'].forEach((k, i) => { const inp = $(`[data-lvn="${k}"]`); if (inp) inp.value = P[i]; }); };
+  Actions['gs-lvsave'] = async el => {
+    const d = Goals.st && Goals.st.d; if (!d) return; const L = {}; ['Maroon', 'Orange', 'Hokie'].forEach(k => { const v = ($(`[data-lvn="${k}"]`) || {}).value; if (v && v.trim()) L[k] = v.trim().slice(0, 24); });
+    const top = (($('[data-lvn="top"]') || {}).value || '').trim();
+    const r = await Social.act(el, () => Social.rpc('org_save', { p: Object.assign({ id: d.id, levels: L }, top ? { bench_name: top.slice(0, 24) } : {}) }), 'Level names saved.');
+    if (r === undefined) return; if (top) d.bench_name = top; Social.drop('goals:', 'orgs', 'org:mine'); if (Brand.me && Brand.me.id === d.id) await Brand.mine(Cloud.sb); const y = scrollY; UI.render(); scrollTo(0, y);
+  };
+})();
+
+</script>
+<script>
+/* ============ COACHING CENTER 2: ONE ATHLETE'S ADJUSTMENTS; TRAINING GROUPS ============
+   • A coach can put one athlete in a different position group and move their lifting targets up or down (±50%), with a
+     note. The athlete's standards, title and speed targets follow; they see what their coach changed.
+   • Training groups: a coach's own groups of athletes across teams (a 6 a.m. lift group, a return-to-play group …).
+     Coach HQ → Athletes → Training groups: make a group, pick athletes from any team you coach, give the group a plan. */
+const Adjust = {
+  key() { return 'vi.adjust.' + ((Cloud.profile && Cloud.profile.id) || 'me'); },
+  mine() { try { return JSON.parse(localStorage.getItem(this.key()) || '{}') || {}; } catch (e) { return {}; } },
+  async fetch() { if (!(Cloud.on && Social.on && Social.on())) return; try { const d = await Social.rpc('my_adjust'); const was = localStorage.getItem(this.key()), now = JSON.stringify(d || {}); try { localStorage.setItem(this.key(), now); } catch (e) { } return was !== now; } catch (e) { } },
+  group() { const g = this.mine().group; return g && Goals.gkeys().includes(g) ? g : null; },
+  pct() { const p = +this.mine().pct; return isFinite(p) && p ? Math.max(-50, Math.min(50, p)) : 0; },
+  scale(levels) { const p = this.pct(); if (!p) return levels; const o = {}; Object.keys(levels).forEach(l => { o[l] = levels[l].map(v => Math.round(v * (1 + p / 100) / 5) * 5); }); return o; }
+};
+(() => {
+  /* the athlete: their group and targets */
+  const sg = Speed.group; Speed.group = function () { return Adjust.group() || sg.call(Speed); };
+  Awards.group = function () { const p = State.profile, g = Adjust.group() || Goals.gof((p && p.position) || 'OL'), G = Goals.group(g); return Object.assign({}, G, { levels: Adjust.scale(G.levels) }); };
+  const ah = Awards.html.bind(Awards); Awards.html = function () {
+    const h = ah(), A = Adjust.mine(); if (!A.group && !A.pct && !A.note) return h;
+    const bits = [A.group && Adjust.group() ? `you train with <b>${esc(Goals.glabel(A.group))}</b>` : '', A.pct ? `your lifting targets are <b>${A.pct > 0 ? '+' : ''}${A.pct}%</b>` : ''].filter(Boolean).join(' and ');
+    const line = `<p class="adj-note">${icon('user-cog')} ${bits ? `Your coach set your goals: ${bits}.` : ''}${A.note ? ` <i>${esc(A.note)}</i>` : ''}</p>`;
+    return h.replace(/(<div class="panel-head">[\s\S]*?<\/div>)/, `$1${line}`);
+  };
+  if (typeof PlanFx !== 'undefined') { const sy = PlanFx.sync.bind(PlanFx); PlanFx.sync = async function (q) { const r = await sy(q); try { if (await Adjust.fetch()) UI.render(); } catch (e) { } return r; }; }
+
+  /* Coach HQ → an athlete → Goals: the adjustments */
+  const one = HQ.athlete.bind(HQ); HQ.athlete = function (aid) {
+    let h = one(aid); if (this.st.atab !== 'goals') return h;
+    const E = Social.c[`tath:${this.tid()}:${aid}`], a = E && E.v; if (!a) return h;
+    const D = Social.get('adj:' + aid, () => Social.rpc('coach_adjust_get', { p_user: aid }), 30000), d = D.v || {};
+    const pos = (a.profile || {}).position, keys = Goals.gkeys(), by = pos ? Goals.glabel(Goals.gof(pos)) : 'their position';
+    const P = [-20, -10, -5, 0, 5, 10, 20], cur = +d.pct || 0;
+    const sec = `<section class="panel hq-card stack adj-card" data-stg><div class="spread"><h2 class="h3">${icon('user-cog')} Adjust ${esc(a.name)}'s goals</h2>${d.group || d.pct ? '<span class="badge">Adjusted</span>' : ''}</div>
+      ${D.v ? `<p class="muted hq-note">Just for ${esc(a.name)}: train with another group, or move their lifting targets. Everyone else stays on the team's standards.</p>
+      <div class="field"><label for="adjG">Position group</label><select class="input" id="adjG"><option value="">By position (${esc(by)})</option>${keys.map(k => `<option value="${k}" ${d.group === k ? 'selected' : ''}>${esc(Goals.glabel(k))}</option>`).join('')}</select></div>
+      <div class="field"><span class="label" id="adjPL">Lifting targets</span><div class="seg adj-pct" role="group" aria-labelledby="adjPL">${P.map(v => `<button type="button" data-adj-pct="${v}" aria-pressed="${cur === v}">${v > 0 ? '+' : ''}${v}%</button>`).join('')}</div>
+        ${P.includes(cur) ? '' : `<small class="muted">Now ${cur > 0 ? '+' : ''}${cur}%.</small>`}</div>
+      <div class="field"><label for="adjN">Note for ${esc(a.name)} (optional)</label><input class="input" id="adjN" maxlength="200" value="${esc(d.note || '')}" placeholder="e.g. Coming back from injury — build back up"></div>
+      <div class="row wrap"><button class="btn primary" type="button" data-act="adj-save" data-u="${aid}" data-n="${esc(a.name)}">${icon('save')} Save for ${esc(a.name)}</button>${d.group || d.pct || d.note ? `<button class="btn ghost" type="button" data-act="adj-clear" data-u="${aid}" data-n="${esc(a.name)}">${icon('rotate-ccw')} Back to the team's standards</button>` : ''}</div>`
+        : D.err ? Social.errBox(D.err, 'adj:' + aid) : Social.skel(1)}</section>`;
+    const k = h.lastIndexOf('</section>'); return k < 0 ? h + sec : h.slice(0, k + 10) + sec + h.slice(k + 10);
+  };
+  const ahq = After.hq; After.hq = function (view, o) { const r = ahq ? ahq.call(After, view, o) : undefined;
+    $$('[data-adj-pct]', view).forEach(b => b.onclick = () => $$('[data-adj-pct]', view).forEach(z => z.setAttribute('aria-pressed', z === b)));
+    const tq = $('#tgQ', view); if (tq) tq.oninput = () => { const q = tq.value.trim().toLowerCase(); $$('.tg-cand', view).forEach(l => { l.hidden = q && !l.textContent.toLowerCase().includes(q); }); };
+    return r; };
+  const saveAdj = async (el, data, msg) => { const r = await Social.act(el, () => Social.rpc('coach_adjust_save', { p_user: el.dataset.u, p_data: data }), msg); if (r !== undefined) { Social.drop('adj:'); const y = scrollY; UI.render(); scrollTo(0, y); } };
+  Actions['adj-save'] = el => { const b = $('[data-adj-pct][aria-pressed="true"]'); saveAdj(el, { group: ($('#adjG') || {}).value || null, pct: b ? +b.dataset.adjPct : 0, note: (($('#adjN') || {}).value || '').trim() }, `Saved for ${el.dataset.n}. They'll see it next time they open the app.`); };
+  Actions['adj-clear'] = el => saveAdj(el, {}, `${el.dataset.n} is back on the team's standards.`);
+
+  /* ---------- training groups ---------- */
+  const TG = {
+    screen() {
+      const E = Social.get('tgroups', () => Social.rpc('tgroup_list'), 20000);
+      if (!E.v) return E.err ? Social.errBox(E.err, 'tgroups') : Social.skel(2);
+      return `<section class="panel hq-card stack" data-stg><div class="spread"><h2 class="h3">${icon('users')} Training groups</h2><button class="btn primary sm" type="button" data-act="tg-edit">${icon('plus')} New group</button></div>
+        <p class="muted hq-note">Your own groups of athletes from any of your teams — a 6 a.m. lift group, a return-to-play group. Give a whole group a plan in one tap.</p></section>
+        ${E.v.length ? E.v.map(g => `<section class="panel hq-card stack tg-card" data-stg style="--tg:${esc(g.color)}"><div class="spread"><h3 class="h3"><span class="tg-dot"></span>${esc(g.name)}</h3><span class="badge">${g.members.length} athlete${g.members.length === 1 ? '' : 's'}</span></div>
+          <div class="row wrap tg-ppl">${g.members.slice(0, 24).map(m => `<span class="chip sm">${esc(m.name || m.username)}</span>`).join('')}${g.members.length > 24 ? `<span class="muted">+${g.members.length - 24}</span>` : ''}</div>
+          <div class="row wrap"><button class="btn sm" type="button" data-act="tg-plan" data-id="${g.id}" data-n="${esc(g.name)}">${icon('clipboard-list')} Give a plan</button><button class="btn sm ghost" type="button" data-act="tg-edit" data-id="${g.id}">${icon('pen-line')} Edit</button><button class="btn sm ghost" type="button" data-act="tg-del" data-id="${g.id}" data-n="${esc(g.name)}">${icon('trash-2')}</button></div></section>`).join('')
+          : `<section class="panel flat" data-stg><p class="muted">No groups yet.</p></section>`}`;
+    }
+  };
+  const ath = HQ.athletes.bind(HQ); HQ.athletes = function () {
+    if (this.st.atab2 === 'tgroups') { const was = this.st.atab2; this.st.atab2 = 'team'; let h = ath(); this.st.atab2 = was;
+      const tb = h.match(/<div class="seg hq-tabs"[\s\S]*?<\/div>/); const tabs = tb ? tb[0].replace(/aria-selected="true"/g, 'aria-selected="false"') : '';
+      return this.frame('Athletes', tabs.replace('</div>', `<button type="button" role="tab" data-act="hq-st" data-k="atab2" data-v="tgroups" aria-selected="true">Training groups</button></div>`) + TG.screen(), { sub: 'Groups across your teams' }); }
+    return ath().replace(/(<div class="seg hq-tabs"[^>]*>[\s\S]*?data-k="atab2"[\s\S]*?)(<\/div>)/, `$1<button type="button" role="tab" data-act="hq-st" data-k="atab2" data-v="tgroups" aria-selected="false">Training groups</button>$2`);
+  };
+  Actions['tg-edit'] = async el => {
+    const id = el.dataset.id || null, L = (Social.c.tgroups && Social.c.tgroups.v) || [], g = L.find(x => x.id === id) || { name: '', color: '#2F4156', members: [] };
+    let C; try { C = await Social.rpc('tgroup_candidates'); } catch (e) { UI.toast(Social.msg ? Social.msg(e) : 'Could not load your athletes.', 'bad'); return; }
+    const inG = new Set(g.members.map(m => m.id)), COL = ['#2F4156', '#7A1F2B', '#1F6E43', '#B5462E', '#6B3FA0', '#C08A00', '#0E7490'];
+    Sheet.open({ title: id ? 'Edit training group' : 'New training group', wide: true, html: `<div class="field"><label for="tgN">Name</label><input class="input" id="tgN" maxlength="40" value="${esc(g.name)}" placeholder="e.g. 6 a.m. lift group"></div>
+      <div class="field"><span class="label">Colour</span><div class="row wrap" style="gap:6px">${COL.map(c => `<button type="button" class="tg-col" data-c="${c}" style="background:${c}" aria-pressed="${g.color === c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
+      <div class="field"><span class="label">Athletes (${C.length} on your teams)</span><input class="input" type="search" id="tgQ" placeholder="Search by name or team">
+        <div class="tg-list">${C.map(a => `<label class="tg-cand"><input type="checkbox" value="${a.id}" ${inG.has(a.id) ? 'checked' : ''}><span class="grow"><b>${esc(a.name || a.username)}</b><small class="muted"> ${esc((a.teams || []).join(', '))}</small></span></label>`).join('') || '<p class="muted">No athletes on your teams yet.</p>'}</div></div>
+      <p class="err-msg" id="tgErr" role="alert"></p><button class="btn big primary block" type="button" id="tgGo">${icon('save')} Save group</button>`,
+      onMount: sh => {
+        let col = g.color; $$('.tg-col', sh).forEach(b => b.onclick = () => { col = b.dataset.c; $$('.tg-col', sh).forEach(z => z.setAttribute('aria-pressed', z === b)); });
+        const q = $('#tgQ', sh); q.oninput = () => { const v = q.value.trim().toLowerCase(); $$('.tg-cand', sh).forEach(l => { l.hidden = v && !l.textContent.toLowerCase().includes(v); }); };
+        $('#tgGo', sh).onclick = async e => { const ids = $$('.tg-cand input:checked', sh).map(i => i.value);
+          const r = await Social.act(e.currentTarget, () => Social.rpc('tgroup_save', { p_id: id, p_name: $('#tgN', sh).value.trim(), p_members: ids, p_color: col }), 'Group saved.');
+          if (r !== undefined) { await Sheet.close(); Social.drop('tgroups'); UI.render(); } };
+      } });
+  };
+  Actions['tg-del'] = async el => { if (!await Sheet.confirm({ title: `Delete ${el.dataset.n}?`, body: '<p>The group goes; its athletes stay on their teams, and plans already given stay.</p>', ok: 'Delete' })) return;
+    if (await Social.act(el, () => Social.rpc('tgroup_delete', { p_id: el.dataset.id }), 'Group deleted.') !== undefined) { Social.drop('tgroups'); UI.render(); } };
+  Actions['tg-plan'] = async el => {
+    let P; try { P = await Social.rpc('plan_list'); } catch (e) { UI.toast('Could not load your plans.', 'bad'); return; }
+    const mine = (P || []).filter(p => !p.archived);
+    Sheet.open({ title: `Give ${el.dataset.n} a plan`, html: `<p class="muted" style="font-size:13.5px">Every athlete in the group trains on this plan instead of their team's (through a team of theirs that you coach). Pick "Team plan" to put them back.</p>
+      <div class="stack">${mine.map(p => `<button class="panel list-item" type="button" data-tgp="${p.id}">${icon('clipboard-list')}<div class="grow" style="text-align:left"><b>${esc(p.name)}</b></div>${icon('chevron-right')}</button>`).join('')}
+      <button class="panel list-item" type="button" data-tgp="">${icon('rotate-ccw')}<div class="grow" style="text-align:left"><b>Team plan</b><div class="muted" style="font-size:12.5px">Back to each athlete's team plan</div></div></button></div>`,
+      onMount: sh => $$('[data-tgp]', sh).forEach(b => b.onclick = async () => { const n = await Social.act(b, () => Social.rpc('tgroup_assign_plan', { p_id: el.dataset.id, p_plan: b.dataset.tgp || null }));
+        if (n !== undefined) { UI.toast(`${n} athlete${n === 1 ? '' : 's'} ${b.dataset.tgp ? 'got the plan' : 'are back on their team plan'}.`); await Sheet.close(); Social.drop('roster:', 'tath:'); } }) });
+  };
+})();
+if (!ICONS['user-cog']) ICONS['user-cog'] = 'M10 15H6a4 4 0 0 0-4 4v2M14 6a4 4 0 1 1-8 0a4 4 0 1 1 8 0M21 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M18 13v1.5M18 21.5V23M13 18h1.5M21.5 18H23';
+
+</script>
+<script>
+/* ============ COACHING CENTER 2: STAFF ROLES, SEVERAL SCHOOLS ============
+   • Roles at a school: Athletic Director and Head Strength Coach (every team), Assistant Strength Coach (their teams,
+     standards), Head Sport Coach (their teams; standards if the school allows), Assistant Sport Coach (their team).
+     Coach HQ → Athletes → Staff: the head coach / director / admin sets them; an admin can authorise a coach from another
+     school.
+   • A coach authorised for more than one school gets the school switcher (the admin's), limited to their schools. */
+const STAFF_ROLES = [['ad', 'Athletic Director', 'Every team in the school · reports · standards'], ['head_strength', 'Head Strength Coach', 'Every team · standards · programs · reports'],
+  ['asst_strength', 'Assistant Strength Coach', 'Their teams · standards · programs'], ['head_sport', 'Head Sport Coach', 'Their teams · standards if the school allows'], ['asst_sport', 'Assistant Sport Coach', 'Their team and its athletes']];
+const Staff = {
+  schools() { if (!(Cloud.on && Cloud.profile && Brand.isCoach && Brand.isCoach() && Social.on && Social.on())) return null; return Social.get('myschools', () => Social.rpc('my_schools'), 60000); },
+  multi() { const E = this.schools(); return !!(E && E.v && E.v.length > 1); },
+  roleName(r) { return (STAFF_ROLES.find(x => x[0] === r) || [, ''])[1]; },
+  here() { const E = this.schools(), id = (typeof View !== 'undefined' && View.id()) || (Brand.me && Brand.me.id); return E && E.v ? E.v.find(o => o.id === id) : null; },
+  screen() {
+    const org = (typeof View !== 'undefined' && View.id()) || (Brand.me && Brand.me.id); if (!org) return Social.empty('school', 'No school yet', 'Staff roles belong to a school.');
+    const E = Social.get('staff:' + org, () => Social.rpc('staff_list', { p_org: org }), 20000);
+    if (!E.v) return E.err ? Social.errBox(E.err, 'staff:' + org) : Social.skel(3);
+    const S = E.v, can = S.can;
+    return `<section class="panel hq-card stack" data-stg><h2 class="h3">${icon('shield-check')} Staff & roles</h2>
+        <p class="muted hq-note">What each coach can see and change. Directors and head strength coaches see every team in the school; the others see the teams they coach.</p>
+        <div class="staff-key">${STAFF_ROLES.map(([, n, d]) => `<div><b>${n}</b><small class="muted">${d}</small></div>`).join('')}</div>
+        ${can ? `<label class="row staff-pol"><input type="checkbox" id="stPol" ${S.sport_standards ? 'checked' : ''}><span>Head sport coaches can change their sport's standards</span></label>` : ''}</section>
+      <section class="panel hq-card stack" data-stg>${S.staff.length ? S.staff.map(m => `<div class="staff-row"><span class="grow"><b>${esc(m.name || m.username)}</b>${m.owner ? ' <span class="badge">Head coach</span>' : ''}
+          <small class="muted">${m.home ? ((m.teams || []).length ? esc(m.teams.join(', ')) : 'No team yet') : `From ${esc(m.school || 'another school')}`}</small></span>
+          ${can ? `<select class="input" data-staff="${m.id}" aria-label="Role for ${esc(m.name || m.username)}"><option value="">${m.home ? 'Coach (no role)' : 'Remove from this school'}</option>${STAFF_ROLES.map(([k, n]) => `<option value="${k}" ${m.staff_role === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`
+            : `<span class="badge">${esc(this.roleName(m.staff_role) || 'Coach')}</span>`}</div>`).join('') : '<p class="muted">No coaches yet.</p>'}</section>
+      ${S.admin ? `<section class="panel hq-card stack" data-stg><h2 class="h3">${icon('user-plus')} Give a coach from another school access</h2>
+        <div class="grid2"><div class="field"><label for="stU">Their username</label><input class="input" id="stU" autocomplete="off" placeholder="username"></div>
+        <div class="field"><label for="stR">Role here</label><select class="input" id="stR">${STAFF_ROLES.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div></div>
+        <div><button class="btn primary" type="button" data-act="staff-add" data-org="${org}">${icon('plus')} Add to this school</button></div>
+        <small class="muted">They keep their own school and get a school switcher in Coach HQ.</small></section>` : ''}`;
+  }
+};
+(() => {
+  /* Coach HQ → Athletes → Staff (for the school's head coach, directors, staff and admins) */
+  const ath = HQ.athletes.bind(HQ); HQ.athletes = function () {
+    const show = Cloud.isAdmin() || (Brand.me && Brand.me.head) || (Staff.here() && (Staff.here().head || Staff.here().staff_role));
+    if (this.st.atab2 === 'staff' && show) { const was = this.st.atab2; this.st.atab2 = 'team'; const h = ath(); this.st.atab2 = was;
+      const tb = h.match(/<div class="seg hq-tabs"[\s\S]*?<\/div>/), tabs = tb ? tb[0].replace(/aria-selected="true"/g, 'aria-selected="false"') : '';
+      return this.frame('Athletes', tabs.replace('</div>', `<button type="button" role="tab" data-act="hq-st" data-k="atab2" data-v="staff" aria-selected="true">Staff</button></div>`) + Staff.screen(), { sub: 'Who can see and change what' }); }
+    const h = ath(); return show ? h.replace(/(<div class="seg hq-tabs"[^>]*>[\s\S]*?data-k="atab2"[\s\S]*?)(<\/div>)/, `$1<button type="button" role="tab" data-act="hq-st" data-k="atab2" data-v="staff" aria-selected="false">Staff</button>$2`) : h;
+  };
+  const ah = After.hq; After.hq = function (view, o) { const r = ah ? ah.call(After, view, o) : undefined;
+    $$('[data-staff]', view).forEach(sel => sel.onchange = async () => { const org = (typeof View !== 'undefined' && View.id()) || (Brand.me && Brand.me.id);
+      const x = await Social.act(sel, () => Social.rpc('staff_set', { p_org: org, p_user: sel.dataset.staff, p_role: sel.value || null }), sel.value ? `Now: ${Staff.roleName(sel.value)}.` : 'Role removed.');
+      if (x !== undefined) { Social.drop('staff:', 'myschools', 'myteams'); UI.render(); } });
+    const pol = $('#stPol', view); if (pol) pol.onchange = async () => { const org = (typeof View !== 'undefined' && View.id()) || (Brand.me && Brand.me.id);
+      await Social.act(pol, () => Social.rpc('staff_policy', { p_org: org, p_sport_standards: pol.checked }), pol.checked ? 'Head sport coaches can change their standards.' : 'Only strength staff and directors change standards now.'); Social.drop('staff:'); };
+    return r; };
+  Actions['staff-add'] = async el => { const u = ($('#stU') || {}).value || '', role = ($('#stR') || {}).value;
+    const r = await Social.act(el, () => Social.rpc('staff_add', { p_org: el.dataset.org, p_username: u.trim().replace(/^@/, ''), p_role: role }), 'Added to this school.');
+    if (r !== undefined) { Social.drop('staff:'); UI.render(); } };
+
+  /* several schools: the admin's switcher, limited to the coach's schools */
+  if (typeof View === 'undefined') return;
+  const vid = View.id.bind(View); View.id = function () { if (Cloud.on && Cloud.isAdmin()) return vid(); if (!Staff.multi()) return null; try { const id = sessionStorage.getItem(this.key) || null; const E = Staff.schools(); return id && E && E.v && E.v.some(o => o.id === id && !o.own) ? id : null; } catch (e) { return null; } };
+  const vo = View.orgs.bind(View); View.orgs = function () { if (Cloud.on && Cloud.isAdmin()) return vo(); const E = Staff.schools(); return E && E.v ? { v: E.v.filter(o => !o.own) } : (E || { v: [] }); };
+  const vp = View.pill.bind(View); View.pill = function () {
+    if (Cloud.on && Cloud.isAdmin()) return vp(); if (!Staff.multi()) return '';
+    const o = this.org(), nm = o ? o.name : (Brand.school() || 'My school');
+    return `<button type="button" class="view-pill${o ? ' on' : ''}" data-act="view-pick" aria-label="Switch school — now ${esc(nm)}">${icon('school')}<span>${esc(nm)}</span>${icon('chevrons-up-down')}</button>`;
+  };
+  const vs = View.set.bind(View); View.set = async function (id) { if (!(Cloud.on && Cloud.isAdmin())) { const E = Staff.schools(); if (id && E && E.v && E.v.some(o => o.id === id && o.own)) id = null; } return vs(id); };
+  /* the picker's list fetches the coach's schools instead of every school */
+})();
+
+</script>
+<script>
+/* ============ COACHING CENTER 2: ALL TEAMS ============
+   Coach HQ's team switcher gets "All teams": the school at a glance for directors and head strength coaches (other
+   coaches see the teams they run) — unique athletes, active teams, who trained this week, compliance, the title,
+   readiness and tests — filtered by sport, division and level, with every team one tap away and a spreadsheet export. */
+const AllTeams = {
+  f() { return HQ.st.atF || (HQ.st.atF = { s: '', d: '', l: '' }); },
+  key() { const f = this.f(), o = (typeof View !== 'undefined' && View.id()) || ''; return `allteams:${o}:${f.s}:${f.d}:${f.l}`; },
+  data() { const f = this.f(), o = (typeof View !== 'undefined' && View.id()) || null;
+    return Social.get(this.key(), () => Social.rpc('org_overview', { p_org: o, p_sport: f.s || null, p_division: f.d || null, p_level: f.l || null }), 30000); },
+  tile(ic, n, l, sub) { return `<div class="at-tile"><span class="at-ic">${icon(ic)}</span><b>${n}</b><span>${l}</span>${sub ? `<small class="muted">${sub}</small>` : ''}</div>`; },
+  screen() {
+    const E = this.data(), f = this.f(), T = HQ.teams() || [], sports = [...new Set(T.map(t => t.sport || 'football'))];
+    const chip = (k, v, l, on) => `<button type="button" class="chip" data-at-f="${k}" data-v="${v}" aria-pressed="${on}">${l}</button>`;
+    const filters = `<section class="panel hq-card stack at-filters" data-stg><div class="chips" role="group" aria-label="Sport">${chip('s', '', 'All sports', !f.s)}${sports.map(s => chip('s', s, esc(Sport.name(s)), f.s === s)).join('')}</div>
+      <div class="row wrap" style="gap:8px"><div class="seg" role="group" aria-label="Division">${[['', 'All'], ['men', "Men's"], ['women', "Women's"], ['coed', 'Coed']].map(([v, l]) => `<button type="button" data-at-f="d" data-v="${v}" aria-pressed="${f.d === v}">${l}</button>`).join('')}</div>
+      <div class="seg" role="group" aria-label="Level">${[['', 'All levels']].concat(Sport.LEVELS).map(([v, l]) => `<button type="button" data-at-f="l" data-v="${v}" aria-pressed="${f.l === v}">${l}</button>`).join('')}</div></div></section>`;
+    if (!E.v) return filters + (E.err ? Social.errBox(E.err, this.key()) : Social.skel(3));
+    const V = E.v, S = V.totals, pc = (a, b) => b ? Math.round(100 * a / b) : 0;
+    const tiles = `<section class="at-tiles" data-stg>${this.tile('users', S.athletes, 'Athletes', 'each counted once')}${this.tile('shield', `${S.active_teams}<small>/${S.teams}</small>`, 'Active teams')}
+      ${this.tile('activity', `${pc(S.trained, S.athletes)}%`, 'Trained this week', `${S.trained} of ${S.athletes}`)}${this.tile('check-circle', S.compliance != null ? S.compliance + '%' : '—', 'Program compliance', 'workouts vs weekly goal')}
+      ${this.tile('crown', S.titled, esc(V.school ? V.school.bench_name || 'Title' : 'Title'), 'athletes with the title')}${this.tile('heart-pulse', S.readiness != null ? S.readiness + '<small>/5</small>' : '—', 'Readiness', 'last 7 days')}${this.tile('timer', S.tests, 'Test results', 'last 30 days')}</section>`;
+    const rows = V.teams.map(t => `<button type="button" class="at-row" data-at-open="${t.id}"><span class="at-name">${SportArt.ball(t.sport, 'sp-ic', 'width="22" height="14"') || icon('shield')}<span><b>${esc(t.name)}</b><small class="muted">${esc(Sport.label(t.sport, t.division, t.level))}${t.plan ? ' · ' + esc(t.plan) : ''}</small></span></span>
+        <span class="at-n"><b>${t.athletes}</b><small>athletes</small></span><span class="at-n"><b>${t.trained}</b><small>trained</small></span>
+        <span class="at-bar" title="Compliance"><i style="width:calc((100% - 46px) * ${Math.max(0, Math.min(100, t.compliance || 0)) / 100})"></i><small>${t.compliance != null ? t.compliance + '%' : '—'}</small></span>
+        <span class="at-n"><b>${t.titled}</b><small>title</small></span><span class="at-n"><b>${t.readiness != null ? t.readiness : '—'}</b><small>ready</small></span><span class="at-n"><b>${t.tests}</b><small>tests</small></span>${icon('chevron-right')}</button>`).join('');
+    return filters + tiles + `<section class="panel hq-card stack" data-stg><div class="spread"><h2 class="h3">${icon('layout-dashboard')} Teams</h2><button class="btn sm ghost" type="button" data-act="at-csv">${icon('file-down')} Spreadsheet</button></div>
+      ${V.teams.length ? `<div class="at-list">${rows}</div>` : `<p class="muted">No teams match these filters.</p>`}
+      ${V.all ? '' : `<small class="muted">You see the teams you coach. The athletic director and head strength coaches see every team.</small>`}</section>`;
+  },
+  csv() {
+    const V = (this.data() || {}).v; if (!V) return;
+    const q = x => `"${String(x == null ? '' : x).replace(/"/g, '""')}"`, head = ['Team', 'Sport', 'Division', 'Level', 'Plan', 'Athletes', 'Trained this week', 'Compliance %', 'Title', 'Readiness (7 days)', 'Tests (30 days)'];
+    const lines = [head.map(q).join(',')].concat(V.teams.map(t => [t.name, Sport.name(t.sport), Sport.divLabel(t.division), Sport.lvlName(t.level), t.plan || '', t.athletes, t.trained, t.compliance, t.titled, t.readiness, t.tests].map(q).join(',')));
+    const S = V.totals; lines.push(['All teams (each athlete once)', '', '', '', '', S.athletes, S.trained, S.compliance, S.titled, S.readiness, S.tests].map(q).join(','));
+    const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `all-teams-${todayISO()}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+};
+(() => {
+  /* the switcher: "All teams" first */
+  const ht = Actions['hq-team']; Actions['hq-team'] = function (el) {
+    const ch = Sheet.choose; Sheet.choose = async function (o) {
+      Sheet.choose = ch; if (o && Array.isArray(o.options) && (HQ.teams() || []).length > 1) o = Object.assign({}, o, { options: [{ id: '__all', label: 'All teams · the school at a glance' }].concat(o.options) });
+      const c = await ch.call(Sheet, o); if (c === '__all') { HQ.st.allTeams = true; HQ.go('overview'); return null; } if (c && c !== 'new') HQ.st.allTeams = false; return c;
+    };
+    try { return ht.call(this, el); } finally { setTimeout(() => { Sheet.choose = ch; }, 0); }
+  };
+  const ov = HQ.overview.bind(HQ); HQ.overview = function () {
+    if (!this.st.allTeams) return ov();
+    return this.frame('All teams', AllTeams.screen(), { sub: 'Every team, each athlete counted once' });
+  };
+  /* the header says "All teams" while the overview shows them */
+  const fr = HQ.frame.bind(HQ); HQ.frame = function (title, body, opts) {
+    const h = fr(title, body, opts); if (!HQ.st.allTeams || HQ.section() !== 'overview') return h;
+    return h.replace(/(<button type="button" class="hq-team" data-act="hq-team"[^>]*>[\s\S]*?<span>)([^<]*)(<\/span>)/, '$1All teams$3').replace(/<button type="button" class="hq-sport"[\s\S]*?<\/button>/, '');
+  };
+  /* other areas work on one team: leaving the overview goes back to the last team */
+  const go = HQ.go.bind(HQ); HQ.go = function (p, a) { if (HQ.st.allTeams && String(p || '').split(':')[0] !== 'overview') HQ.st.allTeams = false; return go(p, a); };
+  const ahq = After.hq; After.hq = function (view, o) { const r = ahq ? ahq.call(After, view, o) : undefined;
+    $$('[data-at-f]', view).forEach(b => b.onclick = () => { AllTeams.f()[b.dataset.atF] = b.dataset.v; const y = scrollY; UI.render(); scrollTo(0, y); });
+    $$('[data-at-open]', view).forEach(b => b.onclick = () => { HQ.st.allTeams = false; HQ.pref('team', b.dataset.atOpen); HQ.go('overview'); });
+    return r; };
+  Actions['at-csv'] = () => AllTeams.csv();
+})();
+
+</script>
+<script>
+/* ============ COACHING CENTER 2: LICENCES (ADMIN) ============
+   More → Licences: every school's unique students (each athlete once, however many teams) against its licensed seats.
+   Open a school to set its seats, add a student by username, and deactivate / reactivate students — their training
+   history always stays. */
+const Lic = {
+  q: '',
+  list() {
+    const E = Social.get('lic', () => Social.rpc('licence_list'), 30000);
+    if (!E.v) return E.err ? Social.errBox(E.err, 'lic') : Social.skel(3);
+    const tot = E.v.reduce((a, o) => a + o.students, 0);
+    return `<section class="panel stack" data-stg><p class="muted" style="font-size:13.5px">Each athlete counts once per school, however many teams they are on. Deactivated students don't count and keep their history.</p>
+      <div class="lic-sum"><b>${tot}</b><span>active students in ${E.v.length} school${E.v.length === 1 ? '' : 's'}</span></div></section>
+      ${E.v.map(o => { const pc = o.seats ? Math.round(100 * o.students / o.seats) : null, over = o.seats != null && o.students > o.seats;
+        return `<button class="panel list-item lic-row" type="button" data-act="go" data-r="licences" data-p="${o.id}" data-stg><span class="sch-dot" style="background:${esc(o.color1 || '#2F4156')};border-color:${esc(o.color2 || '#C8D9E6')}"></span>
+          <div class="grow" style="text-align:left"><b>${esc(o.name)}</b><div class="muted" style="font-size:12.5px">${o.students} student${o.students === 1 ? '' : 's'}${o.seats != null ? ` of ${o.seats} seat${o.seats === 1 ? '' : 's'}` : ' · no seat limit'}${o.off ? ` · ${o.off} deactivated` : ''} · ${o.teams} team${o.teams === 1 ? '' : 's'}</div>
+          ${o.seats ? `<div class="lic-bar${over ? ' over' : ''}"><i style="width:${Math.min(100, pc)}%"></i></div>` : ''}</div>${over ? '<span class="badge bad">Over</span>' : ''}${icon('chevron-right')}</button>`; }).join('')}`;
+  },
+  one(id) {
+    const E = Social.get('lic:' + id, () => Social.rpc('licence_get', { p_org: id }), 20000);
+    if (!E.v) return E.err ? Social.errBox(E.err, 'lic:' + id) : Social.skel(3);
+    const V = E.v, act = V.students.filter(s => s.active).length, q = this.q.toLowerCase();
+    const L = V.students.filter(s => !q || ((s.name || '') + ' ' + (s.username || '') + ' ' + (s.teams || []).join(' ')).toLowerCase().includes(q));
+    return `<section class="panel stack" data-stg><h2 class="h3">${esc(V.name)}</h2>
+        <div class="lic-sum"><b>${act}</b><span>active student${act === 1 ? '' : 's'}${V.seats != null ? ` of ${V.seats} seat${V.seats === 1 ? '' : 's'}` : ''}</span>${V.seats != null && act > V.seats ? `<span class="badge bad">Over by ${act - V.seats}</span>` : ''}</div>
+        <div class="row wrap" style="gap:8px;align-items:flex-end"><div class="field" style="margin:0"><label for="licSeats">Licensed seats</label><input class="input num" id="licSeats" inputmode="numeric" value="${V.seats != null ? V.seats : ''}" placeholder="No limit" style="max-width:140px"></div>
+          <button class="btn" type="button" data-act="lic-seats" data-org="${id}">${icon('save')} Save seats</button></div></section>
+      <section class="panel stack" data-stg><h2 class="h3">${icon('user-plus')} Add a student</h2><div class="row wrap" style="gap:8px"><input class="input grow" id="licU" placeholder="Their username" autocomplete="off"><button class="btn primary" type="button" data-act="lic-add" data-org="${id}">Add</button></div>
+        <small class="muted">Makes this their school. Their teams, workouts and history stay as they are.</small></section>
+      <section class="panel stack" data-stg><div class="input-unit"><input class="input" type="search" id="licQ" placeholder="Search students or teams" value="${esc(this.q)}"><span>${icon('search')}</span></div>
+        ${L.length ? L.map(s => `<div class="lic-st${s.active ? '' : ' off'}"><span class="grow"><b>${esc(s.name || s.username)}</b><small class="muted">@${esc(s.username || '')}${(s.teams || []).length ? ' · ' + esc(s.teams.join(', ')) : ''}${s.last ? ` · last workout ${esc(s.last)}` : ''}${s.active ? '' : ` · deactivated ${esc(String(s.off_at || '').slice(0, 10))}`}</small></span>
+          <button class="btn sm ${s.active ? 'ghost' : 'primary'}" type="button" data-act="lic-tog" data-org="${id}" data-u="${s.id}" data-v="${s.active ? '0' : '1'}" data-n="${esc(s.name || s.username)}">${s.active ? 'Deactivate' : 'Reactivate'}</button></div>`).join('') : '<p class="muted">No students.</p>'}</section>`;
+  },
+  screen(param) { return `<div class="screen soc">${backBar('Licences')}${Cloud.isAdmin() ? (param ? this.one(param) : this.list()) : Social.empty('lock', 'Admins only', 'Licences are managed by VarsityIron.')}</div>`; }
+};
+Screens.licences = p => Lic.screen(p);
+After.licences = view => { Social.hydrate && Social.hydrate(view); const q = $('#licQ', view); if (q) q.oninput = debounce(() => { Lic.q = q.value.trim(); const y = scrollY; UI.render(); const n = $('#licQ'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } scrollTo(0, y); }, 250); };
+Social.live.add('licences'); TAB_OF.licences = 'more'; if (typeof NavFive !== 'undefined') NavFive.MORE.push('licences');
+Actions['lic-seats'] = async el => { const v = ($('#licSeats') || {}).value.trim(); const r = await Social.act(el, () => Social.rpc('licence_set', { p_org: el.dataset.org, p_seats: v === '' ? null : Math.round(+v) }), 'Seats saved.'); if (r !== undefined) { Social.drop('lic'); UI.render(); } };
+Actions['lic-add'] = async el => { const u = (($('#licU') || {}).value || '').trim().replace(/^@/, ''); const r = await Social.act(el, () => Social.rpc('licence_add', { p_org: el.dataset.org, p_username: u }), 'Student added.'); if (r !== undefined) { Social.drop('lic'); UI.render(); } };
+Actions['lic-tog'] = async el => { const on = el.dataset.v === '1';
+  if (!on && !await Sheet.confirm({ title: `Deactivate ${el.dataset.n}?`, body: '<p>They stop counting toward this school\'s seats. Their account, teams and training history stay — reactivate any time.</p>', ok: 'Deactivate' })) return;
+  const r = await Social.act(el, () => Social.rpc('licence_toggle', { p_org: el.dataset.org, p_user: el.dataset.u, p_active: on }), on ? 'Reactivated.' : 'Deactivated.'); if (r !== undefined) { Social.drop('lic'); UI.render(); } };
+(() => {
+  const mo = Screens.more; Screens.more = function () { const h = mo.call(Screens); if (!(Cloud.on && Cloud.isAdmin())) return h;
+    const it = `<section class="panel" data-stg><button class="list-item" type="button" data-act="go" data-r="licences">${icon('id-card')}<div class="grow"><b>Licences</b><div class="muted" style="font-size:12.5px">Students per school, seats, deactivate / reactivate</div></div>${icon('chevron-right')}</button></section>`;
+    const i = h.lastIndexOf('<section'); return i < 0 ? h + it : h.slice(0, i) + it + h.slice(i); };
+})();
+if (!ICONS['id-card']) ICONS['id-card'] = 'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1M9 11a2 2 0 1 0 0-4a2 2 0 1 0 0 4M5.5 16a3.5 3.5 0 0 1 7 0M15 9h4M15 13h3';
+
+</script>
+<script>
+/* ============ COACHING CENTER 2: ATHLETE PREVIEW; THE TEAM'S LOADING SCREEN ============
+   • Coach HQ → Training → "Preview as an athlete": the team's field with the coach's words, the loading-screen line,
+     every week's name, and the standards a player of each group sees (lifts, speed, conditioning test).
+   • The loading screen shows the athlete's sport (its ball) and the coach's line ("Win the day, Lions"). */
+const Look = {
+  key: 'vi.look',
+  save() { try { const s = (Sport.mine() || [])[0] || 'football', w = Wording.get(); localStorage.setItem(this.key, JSON.stringify({ sport: s, splash: w.splash || '' })); } catch (e) { } },
+  get() { try { return JSON.parse(localStorage.getItem(this.key) || '{}') || {}; } catch (e) { return {}; } },
+  /* dress the loading screen while it plays */
+  boot() {
+    const el = document.getElementById('boot'); if (!el) return; const L = this.get();
+    if (L.sport && L.sport !== 'football' && typeof SportArt !== 'undefined') { const b = el.querySelector('.b-ball'), svg = SportArt.ball(L.sport, 'b-ball b-sball', 'width="120" height="74"'); if (b && svg) b.outerHTML = svg; }
+    if (L.splash) { const s = el.querySelector('.b-sub'); if (s) s.textContent = String(L.splash).toUpperCase(); }
+  }
+};
+try { Look.boot(); } catch (e) { }
+(() => {
+  /* remember the look for the next opening (athletes) */
+  const rd = UI.render.bind(UI); UI.render = function (o) { const r = rd(o); try { if (!(UI.route && UI.route.name === 'hq')) Look.save(); } catch (e) { } return r; };
+  /* the words sheet gets the loading-screen line */
+  const op = WordEdit.open.bind(WordEdit); WordEdit.open = async function (planId) {
+    const so = Sheet.open; Sheet.open = function (o) {
+      Sheet.open = so; const t = HQ.team(), w = (t && t.wording) || {};
+      if (o && o.html) o.html = o.html.replace('<div class="field"><label for="wwD">', `<div class="field"><label for="wwSp">Loading-screen line</label><input class="input" id="wwSp" maxlength="40" value="${esc(w.splash || '')}" placeholder="e.g. Win the day, Lions"></div><div class="field"><label for="wwD">`);
+      const m = o.onMount; o.onMount = sh => { if (m) m(sh); const go = $('#wwGo', sh); if (go) { const f = go.onclick; go.onclick = e => { WordEdit._splash = ($('#wwSp', sh) || {}).value || ''; return f(e); }; } };
+      return so.apply(Sheet, arguments);
+    };
+    try { return await op(planId); } finally { Sheet.open = so; }
+  };
+  /* the splash goes along when the words are published */
+  const rp = Social.rpc.bind(Social); Social.rpc = function (fn, args) { if (fn === 'team_wording_save' && args && args.p_wording && Object.keys(args.p_wording).length && WordEdit._splash != null) { args = Object.assign({}, args, { p_wording: Object.assign({}, args.p_wording, { splash: WordEdit._splash.trim() }) }); WordEdit._splash = null; } return rp(fn, args); };
+
+  /* ---------- the preview ---------- */
+  const Preview = {
+    async open(planId) {
+      const t = HQ.team(); if (!t) return; const s = t.sport || 'football', S = SPORTS[s] || SPORTS.football, w = t.wording || {};
+      let P = null; if (planId) { try { P = await Social.rpc('plan_get', { p_id: planId }); } catch (e) { } }
+      const b = P && P.changes && P.changes.block, n = b ? +b.weeks : 11, base = Sport.book(s, t.division || 'men').WL;
+      const weeks = Array.from({ length: n }, (_, i) => { const c = b && BlockFx.wk(b, i + 1); return { name: (c && c.n) || (w.weeks && w.weeks[i]) || (b ? `Week ${i + 1}` : base[i]) || `Week ${i + 1}`, k: (c && c.k) || 'train' }; });
+      Sport.use(s, t.division || 'men', t.level); const G = Goals.gkeys(), H = Goals.heads();
+      const grp = g => { const L = Goals.group(g).levels, sp = Object.assign({}, SPEED_STD[g] || {}, ((Goals.set().speed || {})[g]) || {});
+        return `<div class="pv-grp" data-pv="${g}" ${g === G[0] ? '' : 'hidden'}><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Level</th>${H.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
+          ${[...GOAL_LEVELS].reverse().map(l => `<tr><td>${esc(Brand.lvl(l))}</td>${L[l].map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+          <p class="muted" style="font-size:13px">Speed: ${SPEED_METRICS.filter(m => sp[m] != null).map(m => `${esc(METRICS[m].name.replace(/ \(.*\)/, ''))} ${sp[m]}${['vj', 'broad'].includes(m) ? ' in' : ' s'}`).join(' · ')}</p></div>`; };
+      Sheet.open({ title: `What ${esc(t.name)} athletes see`, wide: true, html: `<p class="muted" style="font-size:13.5px">A ${esc(Sport.label(s, t.division, t.level))} athlete on ${esc(P ? P.name : 'the starter program')}.</p>
+        <div class="pv-boot"><span class="pv-ball">${SportArt.ball(s, '', 'width="54" height="34"') || ''}</span><b>${esc(Brand.o().app_name || Brand.o().name || 'VarsityIron')}</b><small>${esc((w.splash || Brand.sub()).toUpperCase())}</small></div>
+        <div class="ww-field" data-sport="${esc(s)}"><span class="ww-ez">${esc(w.start || S.start || 'START')}</span><span class="ww-mid">${SportArt.ball(s, 'ww-ball', 'width="34" height="22"') || ''}</span><span class="ww-ez">${esc(w.end || S.end || 'GAME DAY')}</span></div>
+        <span class="label">${esc(w.title || 'Season progress')} · ${n} week${n === 1 ? '' : 's'}</span>
+        <div class="ww-weeks">${weeks.map((x, i) => `<span class="${x.k !== 'train' ? 'pv-k' : ''}"><b>W${i + 1}${x.k !== 'train' ? ' · ' + esc((BlockFx.KINDS.find(k => k[0] === x.k) || [, ''])[1]) : ''}</b>${esc(x.name)}</span>`).join('')}</div>
+        <span class="label">The title · ${esc(Brand.bench())}</span>
+        <div class="seg" role="group" aria-label="Position group">${G.map((g, i) => `<button type="button" data-pvg="${g}" aria-pressed="${i === 0}">${esc(Goals.glabel(g))}</button>`).join('')}</div>
+        ${G.map(grp).join('')}
+        <p class="muted" style="font-size:13px">${icon('wind')} Conditioning: ${esc(s === 'football' ? Goals.condLine() : `${S.cond.title} — ${S.cond.how}`)}</p>
+        <p class="muted" style="font-size:13px">${icon('flag')} At the finish: <b>${esc(w.done || 'Every scheduled workout is complete.')}</b></p>`,
+        onMount: sh => $$('[data-pvg]', sh).forEach(btn => btn.onclick = () => { $$('[data-pvg]', sh).forEach(z => z.setAttribute('aria-pressed', z === btn)); $$('[data-pv]', sh).forEach(d => { d.hidden = d.dataset.pv !== btn.dataset.pvg; }); }) });
+    }
+  };
+  Actions['pv-open'] = el => Preview.open(el.dataset.p || null);
+  const tr = HQ.training.bind(HQ); HQ.training = function () {
+    const h = tr(); if (this.st.ttab === 'standards') return h; const R = HQ.roster(HQ.tid()), plan = R && R.v && R.v.team && R.v.team.plan;
+    return h.replace(/(<button class="btn" type="button" data-act="ww-open"[^>]*>[\s\S]*?<\/button>)/, `$1<button class="btn ghost" type="button" data-act="pv-open" ${plan ? `data-p="${plan.id}"` : ''}>${icon('eye')} Preview as an athlete</button>`);
+  };
+})();
 
 </script>
 <script>
