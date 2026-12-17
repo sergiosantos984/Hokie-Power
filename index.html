@@ -4647,7 +4647,7 @@ const Workout = {
     // non-percentage strength work can carry an optional weight so the next session can show it
     x.weighted = e.type === 'reps' && ['strength', 'power', 'explosive'].includes(def.cat);
     if (e.type === 'pct') {
-      const ref = Calc.refFor(def.lift);
+      const ref = Calc.refFor(def.lift || e.of);
       x.ref = ref ? { w: ref.w, cls: ref.cls } : null;     // frozen reference: later baseline edits never rewrite this session
       const mk = (o) => Object.assign({ id: uid('set'), n: 0, warm: false, pReps: null, pPct: null, pT: null, w: null, reps: null, done: false, rpe: null, ts: null }, o);
       const bar = State.settings.unit === 'kg' ? 20 : 45;   // warm-ups start from the empty bar; edit as needed
@@ -5545,7 +5545,7 @@ const Screens = {
     if (!w) return `<section class="panel mission" data-stg><div class="mhead"><span class="label">All scheduled workouts logged</span><h2 class="h1" style="font-size:36px;margin-top:6px">Season on the record</h2></div><div class="mbody"><button class="btn big primary block" type="button" data-act="go" data-r="summary">Program summary</button></div></section>`;
     const sd = Program.schedDate(w), status = st.status[w.id];
     const equip = [...new Set(w.exercises.map(e => Program.exDef(e.ex).equip).join(', ').split(/,\s*/).filter(x => x && x !== '—' && x !== 'See description'))].slice(0, 5).join(', ');
-    const lines = w.exercises.slice(0, 4).map(e => { const def = Program.exDef(e.ex); let tgt = ''; if (e.type === 'pct' && e.scheme.length) { const top = e.scheme[e.scheme.length - 1][1], t = Calc.target(Calc.refFor(def.lift), top); tgt = t ? `top ${top}% → ${fmtTarget(t)}` : `<span class="muted">Set baseline</span>`; } return `<div class="ex-line"><b>${esc(e.title || def.name)}</b><span class="muted num" style="text-align:right">${Workout.prescText(e)}${tgt ? '<br>' + tgt : ''}</span></div>`; }).join('');
+    const lines = w.exercises.slice(0, 4).map(e => { const def = Program.exDef(e.ex); let tgt = ''; if (e.type === 'pct' && e.scheme.length) { const top = e.scheme[e.scheme.length - 1][1], t = Calc.target(Calc.refFor(def.lift || e.of), top); tgt = t ? `top ${top}% → ${fmtTarget(t)}` : `<span class="muted">Set baseline</span>`; } return `<div class="ex-line"><b>${esc(e.title || def.name)}</b><span class="muted num" style="text-align:right">${Workout.prescText(e)}${tgt ? '<br>' + tgt : ''}</span></div>`; }).join('');
     return `<section class="panel mission" data-stg aria-label="Today's mission"><div class="mhead"><div class="spread"><span class="label" style="color:#FFFFFF">Daily mission · ${wkLabel(w.week)} · Day ${w.day}</span>${stBadge(status)}</div>
       <h2 class="h1" style="font-size:38px;margin-top:6px">${esc(w.title)}</h2><div class="muted" style="font-size:13px">${sd ? 'Scheduled ' + fmtDate(sd) + ' · ' : ''}${w.exercises.length} exercises · ${Workout.setCount(w)} sets · ≈${Workout.estMinutes(w)} min (estimate)</div></div>
       <div class="mbody"><button class="btn big red block" type="button" data-act="start" data-id="${w.id}">Start today's mission</button>
@@ -6058,7 +6058,7 @@ const Sheets = {
     const sess = State.sessions.filter(s => s.tid === tid && s.status !== 'skipped');
     const exs = w.exercises.map(e => {
       const def = Program.exDef(e.ex); let tg = '';
-      if (e.type === 'pct') { const ref = Calc.refFor(def.lift); tg = ref ? e.scheme.map(([r, p]) => { const t = Calc.target(ref, p); return `<span class="badge ${p > 100 ? 'red' : ''}">${r}×${fmtNum(t.rounded, 2)}${p > 100 ? ' · ' + p + '%' : ''}</span>`; }).join(' ') : `<span class="badge warn">No ${LIFTS[def.lift].name} baseline</span>`; }
+      if (e.type === 'pct') { const ref = Calc.refFor(def.lift || e.of); tg = ref ? e.scheme.map(([r, p]) => { const t = Calc.target(ref, p); return `<span class="badge ${p > 100 ? 'red' : ''}">${r}×${fmtNum(t.rounded, 2)}${p > 100 ? ' · ' + p + '%' : ''}</span>`; }).join(' ') : `<span class="badge warn">No ${LIFTS[def.lift].name} baseline</span>`; }
       return `<div class="list-item" style="align-items:flex-start"><div class="lib-ico">${icon({ strength: 'dumbbell', conditioning: 'wind', agility: 'footprints', core: 'shield', test: 'flag', recovery: 'heart-pulse' }[def.cat] || 'dumbbell')}</div><div class="grow"><b>${esc(e.title || def.name)}</b>${e.optional ? ' <span class="badge">Optional</span>' : ''}${e.swappedFrom ? ` <span class="badge blue">Coach swap · was ${esc(Program.exDef(e.swappedFrom).name)}</span>` : e.coachAdded ? ' <span class="badge ok">Added by coach</span>' : e.coachEdited ? ' <span class="badge">Coach edit</span>' : ''}${e.note && (e.coachEdited || e.coachAdded) ? `<div class="muted" style="font-size:12.5px">${esc(e.note)}</div>` : ''}${e.alts && e.alts.length ? `<div class="muted" style="font-size:12.5px">or ${e.alts.map(a => esc(Program.exDef(a.ex).name)).join(' / ')}</div>` : ''}<div class="muted" style="font-size:12.5px">${Workout.prescText(e)}${e.rest ? ' · rest ' + fmtDur(e.rest * 1000) : ''} · ${esc(def.equip)}</div>${tg ? `<div class="row wrap" style="margin-top:6px;gap:4px">${tg}</div>` : ''}</div>${Video.btn(e.ex, 'Video', 'btn sm icon-ish')}</div>`;
     }).join('');
     const isAct = act && act.tid === tid;
@@ -10011,7 +10011,8 @@ const PlanFx = {
   /* make a slot fit its new exercise: percentage work needs a max, tests need a metric */
   retarget(e, to) {
     const nd = EXERCISES[to] || {};
-    if (e.type === 'pct' && !nd.lift) {
+    if (e.type === 'pct' && !nd.lift && e.of && ['strength', 'power', 'explosive'].includes(nd.cat)) { /* keeps "% of <max>" */ }
+    else if (e.type === 'pct' && !nd.lift) {
       const reps = (e.scheme || []).map(s => s[0]); const n = reps.length || 3;
       Object.assign(e, { type: 'reps', sets: n, reps: reps[0] || 8, repsList: reps.length && !reps.every(r => r === reps[0]) ? reps : null, rest: e.rest || 90 }); delete e.scheme; delete e.extras;
     }
@@ -10021,17 +10022,20 @@ const PlanFx = {
   },
   swap(e, sw) { const to = sw[e.ex]; if (!to || to === e.ex || !EXERCISES[to]) return; e.swappedFrom = e.swappedFrom || e.ex; this.retarget(e, to); },
   edit(e, x) {
+    if (x.of && ['squat', 'bench', 'clean', 'jerk'].includes(x.of)) e.of = x.of;
     if (x.ex && x.ex !== e.ex && EXERCISES[x.ex]) { e.swappedFrom = e.swappedFrom || e.ex; this.retarget(e, x.ex); }
     ['sets', 'reps', 'sec', 'rest'].forEach(k => { if (x[k] != null && x[k] !== '' && isFinite(+x[k])) e[k] = +x[k]; });
     if (x.note != null) e.note = String(x.note).slice(0, 200);
     if (x.reps != null && e.type === 'reps') e.repsList = null;
+    if (x.type === 'pct' && e.type !== 'pct' && Array.isArray(x.scheme) && x.scheme.length) { e.type = 'pct'; e.extras = []; delete e.sets; delete e.reps; delete e.repsList; delete e.sec; }
+    else if (x.type === 'reps' && e.type === 'pct') { const n = (e.scheme || []).length || 3; Object.assign(e, { type: 'reps', sets: +x.sets || n, reps: +x.reps || ((e.scheme || [])[0] || [8])[0] }); delete e.scheme; delete e.extras; }
     if (Array.isArray(x.scheme) && e.type === 'pct' && x.scheme.length) e.scheme = x.scheme.filter(s => s[0] >= 1 && s[1] > 0 && s[1] <= 150).map(s => [+s[0], +s[1], s[2] || null]);
     e.coachEdited = true;
   },
   mk(a, uid) {
     const d = EXERCISES[a.ex] || {}, type = a.type || (d.metric ? 'test' : d.lift ? 'pct' : d.cat === 'agility' ? 'check' : 'reps');
     const e = { uid, ex: a.ex, type, note: a.note || '', key: false, title: null, rest: +a.rest || (type === 'pct' ? 150 : 60), coachAdded: true };
-    if (type === 'pct') e.scheme = Array.isArray(a.scheme) && a.scheme.length ? a.scheme.map(s => [+s[0], +s[1], null]) : [[5, 70, null], [5, 75, null], [5, 80, null]], e.extras = [];
+    if (type === 'pct') { e.scheme = Array.isArray(a.scheme) && a.scheme.length ? a.scheme.map(s => [+s[0], +s[1], null]) : [[5, 70, null], [5, 75, null], [5, 80, null]]; e.extras = []; if (!d.lift && ['squat', 'bench', 'clean', 'jerk'].includes(a.of)) e.of = a.of; }
     else if (type === 'timed') Object.assign(e, { sets: +a.sets || 3, sec: +a.sec || 30 });
     else if (type === 'sprint') Object.assign(e, { sets: +a.sets || 4, dist: a.dist || '40 yd', yards: +a.yards || 40, target: null });
     else Object.assign(e, { sets: +a.sets || 3, reps: +a.reps || 10 });
@@ -10203,14 +10207,17 @@ const PlanEdit = {
     let ex = cur.ex, type = cur.type;
     const fields = () => {
       const d = ex ? Program.exDef(ex) : null;
-      if (type === 'pct') { const sc = cur.scheme || [[5, 70], [5, 75], [5, 80]]; return `<div class="field"><span class="label">Sets · reps × % of max${d && d.lift ? ` (${LIFTS[d.lift].name})` : ''}</span><div class="stack" id="slSc">${sc.map((s, i) => `<div class="row"><span class="label" style="width:40px">Set ${i + 1}</span><input class="input num" data-sc="r" value="${s[0]}" inputmode="numeric" aria-label="Reps"><span>×</span><input class="input num" data-sc="p" value="${s[1]}" inputmode="numeric" aria-label="Percent"><span>%</span></div>`).join('')}</div><div class="row"><button type="button" class="btn sm" id="slAddSet">${icon('plus')} Set</button><button type="button" class="btn sm ghost" id="slRmSet">− Set</button></div></div>`; }
+      if (type === 'pct') { const sc = cur.scheme = cur.scheme && cur.scheme.length ? cur.scheme : [[5, 70], [5, 75], [5, 80]]; return `${ofSel()}<div class="field"><span class="label">Sets · reps × % of max${d && d.lift ? ` (${LIFTS[d.lift].name})` : cur.of && LIFTS[cur.of] ? ` (${LIFTS[cur.of].name})` : ''}</span><div class="stack" id="slSc">${sc.map((s, i) => `<div class="row"><span class="label" style="width:40px">Set ${i + 1}</span><input class="input num" data-sc="r" value="${s[0]}" inputmode="numeric" aria-label="Reps"><span>×</span><input class="input num" data-sc="p" value="${s[1]}" inputmode="numeric" aria-label="Percent"><span>%</span></div>`).join('')}</div><div class="row"><button type="button" class="btn sm" id="slAddSet">${icon('plus')} Set</button><button type="button" class="btn sm ghost" id="slRmSet">− Set</button></div></div>`; }
       if (type === 'timed') return `<div class="grid2"><div class="field"><label for="slSets">Sets</label><input class="input num" id="slSets" inputmode="numeric" value="${cur.sets || 3}"></div><div class="field"><label for="slSec">Seconds each</label><input class="input num" id="slSec" inputmode="numeric" value="${cur.sec || 30}"></div></div>`;
       if (type === 'reps') return `<div class="grid2"><div class="field"><label for="slSets">Sets</label><input class="input num" id="slSets" inputmode="numeric" value="${cur.sets || 3}"></div><div class="field"><label for="slReps">Reps</label><input class="input num" id="slReps" inputmode="numeric" value="${cur.reps || 10}"></div></div>`;
       return `<div class="field"><label for="slSets">${type === 'sprint' ? 'Reps' : 'Sets'}</label><input class="input num" id="slSets" inputmode="numeric" value="${cur.sets || 1}"></div>`;
     };
-    const canPct = () => ex && Program.exDef(ex).lift;
+    const canPct = () => { const z = ex && Program.exDef(ex); return !!(z && (z.lift || ['strength', 'power', 'explosive'].includes(z.cat))); };
+    /* an exercise that isn't one of the four lifts works from the max the coach picks (front squat at % of the back squat…) */
+    const ofSel = () => { const z = ex && Program.exDef(ex); if (!z || z.lift) return ''; if (!LIFTS[cur.of]) cur.of = ['hpush', 'vpush'].includes(typeof ExLib !== 'undefined' ? ExLib.pattern(ex) : '') ? 'bench' : 'squat';
+      return `<div class="field"><label for="slOf">% of which max?</label><select class="input" id="slOf">${Object.keys(LIFTS).map(k => `<option value="${k}"${cur.of === k ? ' selected' : ''}>${esc(LIFTS[k].name)}</option>`).join('')}</select></div>`; };
     const draw = sh => {
-      const d = ex ? Program.exDef(ex) : null, types = isAdded ? [['reps', 'Reps'], ['timed', 'Timed'], ...(canPct() ? [['pct', '% of max']] : []), ['check', 'Checklist'], ['sprint', 'Sprints']] : null;
+      const d = ex ? Program.exDef(ex) : null, types = isAdded ? [['reps', 'Reps'], ['timed', 'Timed'], ...(canPct() ? [['pct', '% of max']] : []), ['check', 'Checklist'], ['sprint', 'Sprints']] : (canPct() && ['reps', 'pct'].includes(type) ? [['reps', 'Sets × reps'], ['pct', '% of max']] : null);
       $('#slBox', sh).innerHTML = `<button type="button" class="pe-row pk" id="slEx"><span class="grow" style="text-align:left"><span class="label">Exercise</span><b style="display:block">${d ? esc(d.name) : 'Choose an exercise'}</b>${d ? `<small class="muted">${esc(d.equip || '—')}</small>` : ''}</span>${icon('repeat')}</button>
         ${be && ex !== be.ex ? `<small class="muted">Standard: ${esc(Program.exDef(be.ex).name)} · ${esc(Workout.prescText(be))}</small>` : be ? `<small class="muted">Standard: ${esc(Workout.prescText(be))}</small>` : ''}
         ${types ? `<div class="seg" role="group">${types.map(([k, l]) => `<button type="button" data-ty="${k}" aria-pressed="${type === k}">${l}</button>`).join('')}</div>` : ''}
@@ -10223,12 +10230,13 @@ const PlanEdit = {
       UI.icons($('#slBox', sh));
       const read = () => {
         const v = id => { const el = $('#' + id, sh); return el ? el.value.trim() : ''; };
-        cur.rest = v('slRest') ? +v('slRest') : cur.rest; cur.note = v('slNote');
+        cur.rest = v('slRest') ? +v('slRest') : cur.rest; cur.note = v('slNote'); if (v('slOf')) cur.of = v('slOf');
         if (type === 'pct') { const rs = $$('[data-sc="r"]', sh).map(i => +i.value), ps = $$('[data-sc="p"]', sh).map(i => +i.value); cur.scheme = rs.map((r, i) => [r, ps[i]]); }
         else { if (v('slSets')) cur.sets = +v('slSets'); if (v('slReps')) cur.reps = +v('slReps'); if (v('slSec')) cur.sec = +v('slSec'); }
       };
       $('#slEx', sh).onclick = async () => { read(); const nx = await this.pick('Choose the exercise', d ? d.cat : null); this.slotSheet._re = { wid, uidOrIdx, added, ex: nx, cur, type }; if (nx) { ex = nx; if (type === 'pct' && !canPct()) type = 'reps'; } setTimeout(() => this.slotSheet(wid, uidOrIdx, added), 10); };
       $$('[data-ty]', sh).forEach(b => b.onclick = () => { read(); type = b.dataset.ty; draw(sh); });
+      const ofEl = $('#slOf', sh); if (ofEl) ofEl.onchange = () => { read(); draw(sh); };
       const as = $('#slAddSet', sh); if (as) as.onclick = () => { read(); cur.scheme.push(cur.scheme[cur.scheme.length - 1] || [5, 70]); draw(sh); };
       const rs = $('#slRmSet', sh); if (rs) rs.onclick = () => { read(); if (cur.scheme.length > 1) cur.scheme.pop(); draw(sh); };
       $('#slGo', sh).onclick = async () => {
@@ -10238,13 +10246,15 @@ const PlanEdit = {
         if (type === 'pct' && cur.scheme.some(s => bad(s[0]) || !(s[1] > 0 && s[1] <= 150))) { er.textContent = 'Reps 1–100 and 1–150% for every set.'; return; }
         if (type !== 'pct' && (bad(+cur.sets) || (type === 'reps' && !(cur.reps >= 1 && cur.reps <= 500)) || (type === 'timed' && !(cur.sec >= 5 && cur.sec <= 3600)))) { er.textContent = 'Check the sets, reps or seconds.'; return; }
         if (isAdded) {
-          const a = { ex, type, sets: +cur.sets || 3, reps: +cur.reps || 10, sec: +cur.sec || 30, scheme: type === 'pct' ? cur.scheme : undefined, rest: cur.rest || undefined, note: cur.note || '' };
+          const a = { ex, type, sets: +cur.sets || 3, reps: +cur.reps || 10, sec: +cur.sec || 30, scheme: type === 'pct' ? cur.scheme : undefined, of: type === 'pct' && !Program.exDef(ex).lift ? cur.of : undefined, rest: cur.rest || undefined, note: cur.note || '' };
           const L = st.changes.added[wid] = st.changes.added[wid] || []; if (aIdx != null && L[aIdx]) L[aIdx] = a; else L.push(a);
         } else {
           const x = { from: be ? be.ex : e.ex };
           if (ex !== x.from) x.ex = ex;
-          const bt = be ? be.type : e.type, conv = ex !== x.from && bt === 'pct' && !Program.exDef(ex).lift;
-          if (type === 'pct' && JSON.stringify(cur.scheme) !== JSON.stringify((be ? be.scheme : []).map(s => [s[0], s[1]]))) x.scheme = cur.scheme;
+          const bt = be ? be.type : e.type, conv = (ex !== x.from && bt === 'pct' && !Program.exDef(ex).lift && type !== 'pct') || (bt === 'pct' && type === 'reps');
+          if (type !== bt && ['reps', 'pct'].includes(type)) x.type = type;
+          if (type === 'pct' && (x.type || JSON.stringify(cur.scheme) !== JSON.stringify((be ? be.scheme || [] : []).map(s => [s[0], s[1]])))) x.scheme = cur.scheme;
+          if (type === 'pct' && !Program.exDef(ex).lift && LIFTS[cur.of]) x.of = cur.of;
           if (type !== 'pct' || conv) ['sets', 'reps', 'sec'].forEach(k => { if (cur[k] != null && (!be || +cur[k] !== +be[k] || conv)) x[k] = +cur[k]; });
           if (cur.rest && (!be || +cur.rest !== +be.rest)) x.rest = +cur.rest;
           if (cur.note && (!be || cur.note !== (be.note || ''))) x.note = cur.note;
@@ -19698,27 +19708,34 @@ const PlanEdits = {
   /* the plan underneath + this person's changes on top (the plan object itself is never changed) */
   apply(P) {
     if (!P || !Array.isArray(P.workouts)) return P;
-    const key = this.planKey(P), L = this.live(key);
-    const dirty = P.workouts.some(w => w.peAdded || w.peOrig);
+    const key = this.planKey(P), L = this.live(key), all0 = P.workouts.concat(P.prep || []);
+    const dirty = all0.some(w => w.peAdded || w.peOrig);
     if (!L.length && !dirty) return P;
-    let W = P.workouts.filter(w => !w.peAdded).map(w => w.peOrig ? Object.assign({}, w, { exercises: w.peOrig.ex, title: w.peOrig.title, peOrig: undefined, peEdited: undefined }) : w);
+    /* start again from the plan as written (prep weeks included) */
+    let W = all0.filter(w => !w.peAdded).map(w => w.peOrig ? Object.assign({}, w, { exercises: w.peOrig.ex, title: w.peOrig.title, day: w.peOrig.day != null ? w.peOrig.day : w.day, peOrig: undefined, peEdited: undefined, peMoved: undefined }) : w);
     const rest = (P.restDays || []).filter(r => !r.peRemoved);
     L.sort((a, b) => (a.updatedAt || 0) - (b.updatedAt || 0)).forEach(e => {
       if (e.kind === 'add') {
         if (W.some(w => w.id === e.wid)) return;
-        W.push({ id: e.wid, week: +e.week, day: +e.day, cycle: (Program.cycleOf ? 1 : 1), title: e.title || 'My workout', focus: 'My workout', category: e.category || 'strength', warmup: [], exercises: this.clean(e.ex),
-          instructions: 'Your own workout. Warm up first and stretch at the end.', completion: 'Finish the session in the logger (every prescribed set attempted or marked skipped).', peAdded: true, peEdited: true });
-        return;
+        const wk = +e.week, o = { id: e.wid, week: wk, day: +e.day, cycle: 1, title: e.title || 'My workout', focus: 'My workout', category: e.category || 'strength', warmup: [], exercises: this.clean(e.ex),
+          instructions: 'Your own workout. Warm up first and stretch at the end.', completion: 'Finish the session in the logger (every prescribed set attempted or marked skipped).', peAdded: true, peEdited: true };
+        if (wk <= 0) Object.assign(o, { prep: true, prepWeek: wk + PREP_WEEKS, cycle: 0 });
+        W.push(o); return;
       }
       const i = W.findIndex(w => w.id === e.wid); if (i < 0) return; const w = W[i];
-      if (e.kind === 'remove') { W.splice(i, 1); rest.push({ id: 'pe-' + w.id, week: w.week, day: w.day, title: 'Day off', note: `You removed "${w.title}". Bring it back from Training → Your changes.`, peRemoved: true, peWid: w.id }); return; }
-      W[i] = Object.assign({}, w, { exercises: this.clean(e.ex), title: e.title || w.title, peOrig: { ex: w.exercises, title: w.title }, peEdited: true });
+      if (e.kind === 'remove') { W.splice(i, 1); if (!w.prep) rest.push({ id: 'pe-' + w.id, week: w.week, day: w.day, title: 'Day off', note: `You removed "${w.title}". Bring it back from Training → Your changes.`, peRemoved: true, peWid: w.id }); return; }
+      const day = e.day >= 1 && e.day <= 7 ? +e.day : +w.day;
+      W[i] = Object.assign({}, w, { exercises: this.clean(e.ex), title: e.title || w.title, day, peOrig: { ex: w.exercises, title: w.title, day: w.day }, peEdited: true, peMoved: day !== +w.day });
+      /* moved onto a planned rest day: that rest day gives way */
+      if (day !== +w.day && !w.prep) { const r = rest.findIndex(z => +z.week === +w.week && +z.day === day); if (r >= 0) rest.splice(r, 1); }
     });
     W.sort((a, b) => a.week - b.week || a.day - b.day);
     const maxDay = Math.max(5, ...W.map(w => +w.day || 1)), offs = (P.dayOffsets || [0, 1, 2, 3, 4]).slice(), names = (P.dayNames || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']).slice();
     const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     for (let d = offs.length; d < maxDay; d++) { offs.push(d); names.push(DN[d]); }
-    return Object.assign({}, P, { workouts: W, restDays: rest, dayOffsets: offs, dayNames: names });
+    const out = { workouts: W.filter(w => !w.prep), restDays: rest, dayOffsets: offs, dayNames: names };
+    if (P.prep) out.prep = W.filter(w => w.prep);
+    return Object.assign({}, P, out);
   },
   clean(ex) { return (Array.isArray(ex) ? ex : []).filter(e => e && e.ex && (EXERCISES[e.ex] || (State.program && (State.program.customExercises || {})[e.ex]))).map(e => JSON.parse(JSON.stringify(e))); },
   refresh() {
@@ -19742,7 +19759,7 @@ const PlanEdits = {
   /* one exercise in plain words */
   sum(e) {
     if (!e) return '';
-    if (e.type === 'pct') return (e.scheme || []).map(([r, p]) => `${r}×${fmtNum(p, 1)}%`).join(' · ');
+    if (e.type === 'pct') return (e.scheme || []).map(([r, p]) => `${r}×${fmtNum(p, 1)}%`).join(' · ') + (e.of && LIFTS[e.of] && !(Program.exDef(e.ex) || {}).lift ? ` of ${LIFTS[e.of].name}` : '');
     if (e.type === 'timed') return `${e.sets} × ${e.sec} s`;
     if (e.type === 'sprint') return `${e.sets} × ${e.dist || (e.yards ? e.yards + ' yd' : 'sprint')}`;
     if (e.type === 'test') return `${e.sets || 1} max attempt${(e.sets || 1) > 1 ? 's' : ''}`;
@@ -19769,11 +19786,12 @@ const ExPick = {
     let q = '', pat = 'all', mine = ExLib.missing().length > 0, pick = null;
     const draw = sh => {
       if (pick && !swap) {
-        const e = Program.exDef(pick) || {}, timed = e.cat === 'core' || e.cat === 'conditioning';
+        const e = Program.exDef(pick) || {}, timed = e.cat === 'core' || e.cat === 'conditioning', canPct = !!(e.lift || ['strength', 'power', 'explosive'].includes(e.cat));
+        const of0 = ['hpush', 'vpush'].includes(ExLib.pattern(pick)) ? 'bench' : 'squat';
         $('#xpkBody', sh).innerHTML = `<div class="panel flat stack"><b style="font-size:17px">${esc(e.name)}</b><small class="muted">${esc(e.muscles || e.equip || '')}</small>
-          <div class="seg" role="group" id="xpkMode" aria-label="Count by">${e.lift ? `<button type="button" data-v="pct" aria-pressed="false">% of max</button>` : ''}<button type="button" data-v="reps" aria-pressed="${!timed}">Reps</button><button type="button" data-v="sec" aria-pressed="${timed}">Seconds</button></div>
+          <div class="seg" role="group" id="xpkMode" aria-label="Count by">${canPct ? `<button type="button" data-v="pct" aria-pressed="false">% of max</button>` : ''}<button type="button" data-v="reps" aria-pressed="${!timed}">Reps</button><button type="button" data-v="sec" aria-pressed="${timed}">Seconds</button></div>
           <div class="grid2"><div class="field"><label for="xpkSets">Sets</label><input class="input num" id="xpkSets" inputmode="numeric" value="3"></div><div class="field"><label for="xpkN" id="xpkNL">${timed ? 'Seconds' : 'Reps'}</label><input class="input num" id="xpkN" inputmode="numeric" value="${timed ? 30 : 10}"></div></div>
-          <div class="field" id="xpkPctF" hidden><label for="xpkPct">Percent of your max</label><input class="input num" id="xpkPct" inputmode="decimal" value="70"></div>
+          <div class="stack" id="xpkPctF" hidden>${e.lift ? '' : `<div class="field"><label for="xpkOf">Of which max?</label><select class="input" id="xpkOf">${Object.keys(LIFTS).map(k => `<option value="${k}"${k === of0 ? ' selected' : ''}>${esc(LIFTS[k].name)}</option>`).join('')}</select></div>`}<div class="field"><label for="xpkPct">Percent of your max</label><input class="input num" id="xpkPct" inputmode="decimal" value="70"></div></div>
           <p class="err-msg" id="xpkErr" role="alert"></p><div class="grid2"><button class="btn" type="button" id="xpkBack">Back</button><button class="btn primary" type="button" id="xpkGo">${icon('plus')} Add</button></div></div>`;
         UI.icons(sh); let mode = timed ? 'sec' : 'reps';
         $$('#xpkMode [data-v]', sh).forEach(b => b.onclick = () => { mode = b.dataset.v; $$('#xpkMode [data-v]', sh).forEach(z => z.setAttribute('aria-pressed', z === b)); $('#xpkNL', sh).textContent = mode === 'sec' ? 'Seconds' : 'Reps'; $('#xpkN', sh).value = mode === 'sec' ? 30 : mode === 'pct' ? 5 : 10; $('#xpkPctF', sh).hidden = mode !== 'pct'; });
@@ -19784,7 +19802,7 @@ const ExPick = {
           if (mode !== 'sec' && !(v >= 1 && v <= 100)) { er.textContent = 'Reps: 1 to 100.'; return; }
           if (mode === 'sec' && !(v >= 5 && v <= 900)) { er.textContent = 'Seconds: 5 to 900.'; return; }
           if (mode === 'pct' && !(pc >= 30 && pc <= 110)) { er.textContent = 'Percent: 30 to 110.'; return; }
-          const id = pick; await Sheet.close(); onPick(id, { mode, sets: n, reps: v, sec: v, pct: pc });
+          const id = pick, ofEl = $('#xpkOf', sh), of = mode === 'pct' && ofEl ? ofEl.value : null; await Sheet.close(); onPick(id, { mode, sets: n, reps: v, sec: v, pct: pc, of });
         };
         return;
       }
@@ -19825,7 +19843,7 @@ const PE = {
     const def = Program.exDef(e.ex) || {};
     return `<div class="pe-row" data-i="${i}"><span class="pe-n">${i + 1}</span><div class="grow"><b>${esc(e.title || def.name || e.ex)}</b><small class="muted">${esc(PlanEdits.sum(e))}${e.rest ? ` · rest ${e.rest >= 60 ? fmtNum(e.rest / 60, 1) + ' min' : e.rest + ' s'}` : ''}${e.swappedFrom ? ' · swapped' : ''}</small></div>
       <div class="pe-acts"><button class="btn icon sm ghost" type="button" data-act="pe-move" data-i="${i}" data-v="-1" aria-label="Move ${esc(def.name || '')} up"${i === 0 ? ' disabled' : ''}>${icon('chevron-up')}</button><button class="btn icon sm ghost" type="button" data-act="pe-move" data-i="${i}" data-v="1" aria-label="Move ${esc(def.name || '')} down"${i === n - 1 ? ' disabled' : ''}>${icon('chevron-down')}</button>
-        <button class="btn icon sm ghost" type="button" data-act="pe-spec" data-i="${i}" aria-label="Change sets and reps for ${esc(def.name || '')}">${icon('sliders-horizontal')}</button><button class="btn icon sm ghost" type="button" data-act="pe-swap" data-i="${i}" aria-label="Swap ${esc(def.name || '')}">${icon('repeat')}</button><button class="btn icon sm ghost" type="button" data-act="pe-rm" data-i="${i}" aria-label="Remove ${esc(def.name || '')}">${icon('trash-2')}</button></div></div>`;
+        <button class="btn icon sm ghost" type="button" data-act="pe-spec" data-i="${i}" aria-label="Change sets and reps for ${esc(def.name || '')}">${icon('sliders-horizontal')}</button><button class="btn icon sm ghost" type="button" data-act="wk-swap" data-i="${i}" aria-label="Swap ${esc(def.name || '')}">${icon('repeat')}</button><button class="btn icon sm ghost" type="button" data-act="pe-rm" data-i="${i}" aria-label="Remove ${esc(def.name || '')}">${icon('trash-2')}</button></div></div>`;
   },
   screen(param) {
     const act = Workout.active();
@@ -19833,26 +19851,30 @@ const PE = {
     const d = this.d; if (!d) return `<div class="screen">${backBar('Edit workout')}<section class="panel"><p>This workout isn't in your plan any more.</p></section></div>`;
     if (act && act.tid === d.wid) return `<div class="screen">${backBar('Edit workout')}<section class="panel stack"><p>You're doing this workout right now. Finish it, or end it, then edit it. During the workout you can still swap or add exercises from the logger.</p><button class="btn primary" type="button" data-act="go" data-r="workout">${icon('play')} Back to the workout</button></section></div>`;
     const P = PlanEdits.base(), coach = PlanEdits.coach(P), cn = P && P.coachPlan && P.coachPlan.coach ? P.coachPlan.coach.name : 'your coach', DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    const busy = new Set((State.program.workouts || []).filter(w => w.week === d.week && w.id !== d.wid).map(w => +w.day));
+    const busy = new Set(PE.wl(d.week).filter(w => w.id !== d.wid).map(w => +w.day));
+    const dayChips = `<div class="field"><span class="label" id="peDayL">Day</span><div class="chips" role="group" aria-labelledby="peDayL">${DN.map((n, i) => `<button type="button" class="chip" data-act="pe-day" data-v="${i + 1}" aria-pressed="${d.day === i + 1}"${busy.has(i + 1) ? ' disabled title="There is already a workout that day"' : ''}>${n}</button>`).join('')}</div></div>`;
+    const wkOpts = [...((State.program.prep || []).length ? Array.from({ length: PREP_WEEKS }, (_, i) => i + 1 - PREP_WEEKS) : []), ...Array.from({ length: (State.program.weeks || 11) }, (_, i) => i + 1)];
     return `<div class="screen pe-screen">${backBar(d.kind === 'add' && !d.has ? 'New workout' : 'Edit workout')}
       <section class="panel stack" data-stg>
         <div class="field"><label for="peTitle">Name</label><input class="input" id="peTitle" maxlength="60" value="${esc(d.title)}" placeholder="e.g. Upper body + core"></div>
-        ${d.kind === 'add' ? `<div class="grid2"><div class="field"><label for="peWeek">Week</label><select class="input" id="peWeek">${Array.from({ length: (State.program.weeks || 11) }, (_, i) => `<option value="${i + 1}"${d.week === i + 1 ? ' selected' : ''}>Week ${i + 1}</option>`).join('')}</select></div>
-          <div class="field"><span class="label" id="peDayL">Day</span><div class="chips" role="group" aria-labelledby="peDayL">${DN.map((n, i) => `<button type="button" class="chip" data-act="pe-day" data-v="${i + 1}" aria-pressed="${d.day === i + 1}"${busy.has(i + 1) ? ' disabled title="There is already a workout that day"' : ''}>${n}</button>`).join('')}</div></div></div>`
-          : `<span class="label">${wkLabel(d.week)} · ${DN[d.day - 1] || 'Day ' + d.day}</span>`}
+        ${d.kind === 'add' ? `<div class="grid2"><div class="field"><label for="peWeek">Week</label><select class="input" id="peWeek" data-pe-week>${wkOpts.map(n => `<option value="${n}"${d.week === n ? ' selected' : ''}>${wkLabel(n)}</option>`).join('')}</select></div>
+          ${dayChips}</div>`
+          : `<span class="label">${wkLabel(d.week)} · ${DN[d.day - 1] || 'Day ' + d.day}</span>${dayChips}<small class="muted">Move just this week's workout to another day. To move a day in every week, use Training → Adjust my program.</small>`}
         <p class="pe-note">${icon(coach ? 'users' : 'pencil')} ${coach ? `Your own copy of ${esc(cn)}'s workout. ${esc(cn)}'s plan stays the same, and ${esc(cn)} can see what you changed.` : 'Your own version of this workout. The plan underneath stays as it is, so you can always go back.'}</p>
       </section>
       <section class="panel stack" data-stg><div class="spread"><h2 class="h3">${icon('list-ordered')} Exercises</h2><span class="label">${d.ex.length}</span></div>
         ${d.ex.length ? `<div class="pe-list">${d.ex.map((e, i) => this.row(e, i, d.ex.length)).join('')}</div>` : '<p class="muted">No exercises yet. Add the first one.</p>'}
-        <button class="btn block" type="button" data-act="pe-add">${icon('plus')} Add exercise</button></section>
+        <button class="btn block" type="button" data-act="wk-add">${icon('plus')} Add exercise</button></section>
       <section class="panel stack" data-stg>
         <p class="err-msg" id="peErr" role="alert"></p>
-        <button class="btn big primary block" type="button" data-act="pe-save">${icon('check')} Save workout</button>
+        <button class="btn big primary block" type="button" data-act="wk-save">${icon('check')} Save workout</button>
         ${d.orig || (d.has && d.kind !== 'add') ? `<button class="btn block" type="button" data-act="pe-reset">${icon('undo-2')} Back to the plan's version</button>` : ''}
-        ${d.kind === 'add' ? (d.has ? `<button class="btn block ghost danger" type="button" data-act="pe-del">${icon('trash-2')} Delete this workout</button>` : '') : `<button class="btn block ghost danger" type="button" data-act="pe-remove">${icon('x')} Remove this workout from my plan</button>`}
+        ${d.kind === 'add' ? (d.has ? `<button class="btn block ghost danger" type="button" data-act="wk-del">${icon('trash-2')} Delete this workout</button>` : '') : `<button class="btn block ghost danger" type="button" data-act="pe-remove">${icon('x')} Remove this workout from my plan</button>`}
       </section></div>`;
   },
   read() { const t = $('#peTitle'); if (t) this.d.title = t.value.trim(); const wk = $('#peWeek'); if (wk) this.d.week = +wk.value; },
+  /* the workouts of one week (prep weeks are 0 and below) */
+  wl(wk) { return wk <= 0 ? (State.program.prep || []).filter(w => w.week === wk) : (State.program.workouts || []).filter(w => w.week === wk); },
   redraw() { this.read(); const y = scrollY; UI.render(); scrollTo(0, y); },
   specSheet(i) {
     const e = this.d.ex[i]; if (!e) return; const def = Program.exDef(e.ex) || {};
@@ -19887,7 +19909,7 @@ const PE = {
   saveNow() {
     this.read(); const d = this.d, er = $('#peErr');
     if (!d.ex.length) { if (er) er.textContent = d.kind === 'add' ? 'Add at least one exercise.' : 'A workout needs at least one exercise — or remove the whole workout instead.'; return false; }
-    if (d.kind === 'add' && (State.program.workouts || []).some(w => w.week === d.week && w.day === d.day && w.id !== d.wid)) { if (er) er.textContent = 'There is already a workout that day. Pick another day.'; return false; }
+    if (PE.wl(d.week).some(w => +w.day === +d.day && w.id !== d.wid)) { if (er) er.textContent = 'There is already a workout that day. Pick another day.'; return false; }
     const k = d.k || `${d.plan}|${d.wid}`;
     PlanEdits.save({ k, plan: d.plan, wid: d.wid, kind: d.kind, title: d.title || (d.kind === 'add' ? d.ex.slice(0, 2).map(e => (Program.exDef(e.ex) || {}).name).join(' & ') : ''), week: d.week, day: d.day, category: PlanEdits.catOf(d.ex), ex: d.ex });
     this.d = null; return true;
@@ -19897,22 +19919,23 @@ Screens.pedit = function (param) { return PE.screen(param); };
 TAB_OF.pedit = 'training';
 Object.assign(Actions, {
   'pe-open': async el => { if (el.dataset.close) await Sheet.close(); const s = Workout.active(); if (s && s.tid === el.dataset.id) { UI.toast('Finish or end this workout first, then edit it.'); return; } PE.d = null; Nav.go('pedit', el.dataset.id); },
-  'pe-addw': () => {
-    const st = Stats.get(), wk = st.programWeek || 1, busy = new Set((State.program.workouts || []).filter(w => w.week === wk).map(w => +w.day)), free = [1, 2, 3, 4, 5, 6, 7].find(d => !busy.has(d)) || 6;
+  'pe-addw': async el => {
+    if (el && el.dataset.close) await Sheet.close();
+    const wk = typeof ProgAdj !== 'undefined' ? ProgAdj.week() : (Stats.get().programWeek || 1), busy = new Set(PE.wl(wk).map(w => +w.day)), free = [1, 2, 3, 4, 5, 6, 7].find(d => !busy.has(d)) || 6;
     PE.d = null; Nav.go('pedit', `new:${wk}:${free}`);
   },
   'pe-day': el => { PE.d.day = +el.dataset.v; PE.redraw(); },
   'pe-move': el => { const i = +el.dataset.i, j = i + (+el.dataset.v), L = PE.d.ex; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; PE.d.dirty = true; PE.redraw(); },
   'pe-rm': el => { PE.d.ex.splice(+el.dataset.i, 1); PE.d.dirty = true; PE.redraw(); },
   'pe-spec': el => { PE.read(); PE.specSheet(+el.dataset.i); },
-  'pe-swap': el => { PE.read(); const i = +el.dataset.i, e = PE.d.ex[i]; ExPick.open({ title: `Swap ${(Program.exDef(e.ex) || {}).name || 'exercise'}`, swap: true, onPick: id => { e.swappedFrom = e.swappedFrom || e.ex; PlanFx.retarget(e, id); PE.d.dirty = true; PE.redraw(); } }); },
-  'pe-add': () => { PE.read(); ExPick.open({ title: 'Add an exercise', onPick: (id, o) => {
+  'wk-swap': el => { PE.read(); const i = +el.dataset.i, e = PE.d.ex[i]; ExPick.open({ title: `Swap ${(Program.exDef(e.ex) || {}).name || 'exercise'}`, swap: true, onPick: id => { e.swappedFrom = e.swappedFrom || e.ex; PlanFx.retarget(e, id); PE.d.dirty = true; PE.redraw(); } }); },
+  'wk-add': () => { PE.read(); ExPick.open({ title: 'Add an exercise', onPick: (id, o) => {
     const def = EXERCISES[id] || {}, uid = PE.uid();
-    const e = o.mode === 'pct' && def.lift ? { uid, ex: id, type: 'pct', scheme: Array.from({ length: o.sets }, () => [o.reps, o.pct, null]), extras: [], rest: 150, note: '', key: false, title: null, added: true }
+    const e = o.mode === 'pct' && (def.lift || LIFTS[o.of]) ? Object.assign({ uid, ex: id, type: 'pct', scheme: Array.from({ length: o.sets }, () => [o.reps, o.pct, null]), extras: [], rest: 150, note: '', key: false, title: null, added: true }, def.lift ? {} : { of: o.of })
       : o.mode === 'sec' ? { uid, ex: id, type: 'timed', sets: o.sets, sec: o.sec, rest: 30, note: '', title: null, added: true } : { uid, ex: id, type: 'reps', sets: o.sets, reps: o.reps, rest: 60, note: '', title: null, added: true };
     PE.d.ex.push(e); PE.d.dirty = true; PE.redraw(); UI.toast(`Added ${def.name || 'the exercise'}`);
   } }); },
-  'pe-save': () => { if (PE.saveNow()) { UI.toast('Workout saved. It\'s in your plan now.'); Nav.go('training'); } },
+  'wk-save': () => { if (PE.saveNow()) { UI.toast('Workout saved. It\'s in your plan now.'); Nav.go('training'); } },
   'pe-reset': async () => {
     const d = PE.d, ok = await Sheet.confirm({ title: 'Back to the plan\'s version?', body: '<p>Your changes to this workout are removed and it goes back to the plan as written.</p>', ok: 'Go back' }); if (!ok) return;
     if (d.k) PlanEdits.undo(d.k); PE.d = null; UI.toast('This workout is back to the plan\'s version.'); Nav.go('training');
@@ -19921,12 +19944,12 @@ Object.assign(Actions, {
     const d = PE.d, ok = await Sheet.confirm({ title: `Remove "${d.title}"?`, body: '<p>It comes off your plan and that day becomes a day off. You can bring it back any time from Training → Your changes.</p>', ok: 'Remove', danger: true }); if (!ok) return;
     PlanEdits.save({ k: d.k || `${d.plan}|${d.wid}`, plan: d.plan, wid: d.wid, kind: 'remove', title: d.title, week: d.week, day: d.day, ex: [] }); PE.d = null; UI.toast('Workout removed from your plan.'); Nav.go('training');
   },
-  'pe-del': async () => { const d = PE.d, ok = await Sheet.confirm({ title: `Delete "${d.title || 'this workout'}"?`, body: '<p>Your own workout is deleted from the plan.</p>', ok: 'Delete', danger: true }); if (!ok) return; if (d.k) PlanEdits.undo(d.k); PE.d = null; UI.toast('Workout deleted.'); Nav.go('training'); },
+  'wk-del': async () => { const d = PE.d, ok = await Sheet.confirm({ title: `Delete "${d.title || 'this workout'}"?`, body: '<p>Your own workout is deleted from the plan.</p>', ok: 'Delete', danger: true }); if (!ok) return; if (d.k) PlanEdits.undo(d.k); PE.d = null; UI.toast('Workout deleted.'); Nav.go('training'); },
   'pe-changes': () => {
     const P = PlanEdits.base(), L = PlanEdits.live(PlanEdits.planKey(P)).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)), DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const kind = e => e.kind === 'add' ? ['plus', 'Added'] : e.kind === 'remove' ? ['x', 'Removed'] : ['pencil', 'Changed'];
     Sheet.open({ title: 'Your changes', html: `<p class="muted" style="font-size:13.5px">Your own changes to ${esc(PlanEdits.planName(P))}. ${PlanEdits.coach(P) ? 'Your coach can see them.' : ''}</p>
-      <div class="stack swap-list">${L.length ? L.map(e => `<div class="pe-ch"><span class="xp-ic">${icon(kind(e)[0])}</span><div class="grow"><b>${esc(e.title || 'Workout')}</b><small class="muted">${kind(e)[1]} · ${wkLabel(+e.week || 1)} · ${DN[(+e.day || 1) - 1]}</small></div>
+      <div class="stack swap-list">${L.length ? L.map(e => `<div class="pe-ch"><span class="xp-ic">${icon(kind(e)[0])}</span><div class="grow"><b>${esc(e.title || 'Workout')}</b><small class="muted">${kind(e)[1]} · ${wkLabel(e.week != null && e.week !== '' ? +e.week : 1)} · ${DN[(+e.day || 1) - 1]}</small></div>
         ${e.kind !== 'remove' ? `<button class="btn sm" type="button" data-act="pe-open" data-id="${esc(e.wid)}" data-close="1">${icon('pencil')} Edit</button>` : ''}<button class="btn sm ghost" type="button" data-act="pe-undo" data-k="${esc(e.k)}" data-close="1">${icon('undo-2')} ${e.kind === 'add' ? 'Delete' : 'Undo'}</button></div>`).join('') : '<p class="muted">No changes yet.</p>'}</div>
       <button class="btn block" type="button" data-sheet-close>Close</button>` });
   },
@@ -19937,7 +19960,7 @@ Object.assign(Actions, {
 (() => {
   /* the workout card: "Edit workout" (and a note when it's your own version) */
   const pv = Sheets.preview.bind(Sheets); Sheets.preview = function (tid) {
-    const w = Program.byId(tid); if (!w || w.prep) return pv(tid);
+    const w = Program.byId(tid); if (!w) return pv(tid);
     const add = `<div class="pe-edit-row">${w.peEdited ? `<span class="badge ok">${icon('pencil')} ${w.peAdded ? 'Your workout' : 'Your version'}</span>` : ''}<button class="btn sm" type="button" data-act="pe-open" data-id="${tid}" data-close="1">${icon('pencil')} Edit workout</button></div>`;
     const so = Sheet.open; Sheet.open = function (o) { Sheet.open = so; if (o && o.html) { const k = o.html.indexOf('<div class="stack">'); o.html = k < 0 ? o.html + add : o.html.slice(0, k) + add + o.html.slice(k); } return so.apply(Sheet, arguments); };
     try { return pv(tid); } finally { Sheet.open = so; }
@@ -20249,6 +20272,9 @@ const Help = {
       ['Training', 'dumbbell', [
         ['Start today\'s workout', 'Home shows today\'s mission. Tap it (or a day on Training), then Start. Log every set; the app works out your weights from your maxes.'],
         ['Change a workout', 'Open any workout and tap Edit workout. Add, remove, swap or reorder exercises and change sets, reps, time or rest. It changes only your own copy — your coach can see what you changed and put you back on the team plan. "Back to the plan\'s version" undoes it.'],
+        ['Adjust my program', 'Training → Make it yours → Adjust my program. Move a training day to another day in every week, swap one exercise for another everywhere, or take it out everywhere — from this week on or for the whole program, prep weeks included. Workouts you have done never change. Start over puts everything back.'],
+        ['Move one workout to another day', 'Open the workout → Edit workout → pick another day. Only that week moves.'],
+        ['Lift at a percent of a max', 'When you add an exercise like a front squat, choose "% of max" and which max it works from (back squat, bench press, power clean or push jerk). The app works out the weight.'],
         ['Add a whole workout', 'Training → Make it yours → Add a workout. Pick a free day (Saturday and Sunday too) and add exercises from the library or make your own.'],
         ['Your progress bar', 'The bar has one marker per week of your program — 5 weeks, 5 markers; 11 weeks, 11. A week is complete when its scheduled workouts are done. Planned rest days and rest weeks never count as missed.']]],
       ['Standards & Iron Goals', 'trophy', [
@@ -20283,6 +20309,12 @@ const Help = {
         ['The lifts, award levels and the title rule', 'Under "The four lifts" pick the exercise from the library behind each lift — an athlete\'s best single of it counts. "Award level names" renames the levels for the whole school (e.g. Bronze · Silver · Gold · Platinum). "The title needs" sets every pillar, or any 1, 2… of them.'],
         ['Adjust one athlete', 'Coach HQ → Athletes → an athlete → Goals → Adjust: put them in another group or move their lifting targets (for example -10% after an injury), with a note they see.'],
         ['Preview as an athlete', 'Coach HQ → Training → Preview as an athlete: the field with your words, the loading-screen line, every week\'s name and the standards each group sees.']]],
+      ['Adjust a program', 'calendar-days', [
+        ['Adjust my program (athletes)', 'Training → Make it yours → Adjust my program. Move a training day to another day in every week, swap one exercise for another everywhere, or take it out everywhere. Choose "From this week on" or "The whole program" (prep weeks included). Workouts already done are never changed. Start over undoes it all.'],
+        ['Move one workout', 'Open a workout → Edit workout → pick another day. Only that week\'s workout moves. Prep-week workouts can be edited too, and Add a workout can go in a prep week.'],
+        ['Their own copy', 'Changes an athlete makes are their own copy. Your plan stays the same; you see what they changed on Athletes → an athlete → Plan, and can put them back on the team plan.'],
+        ['% of max for any lift', 'In your plan editor tap an exercise → "% of max", then pick which max it works from (back squat, bench press, power clean or push jerk) — a front squat at 70% of the back squat, for example. Each athlete sees their own weights. Athletes adding an exercise can do the same.'],
+        ['Add exercises to your plan', 'In your plan editor every workout has an Add exercise button under its list. Tap an exercise to change it, swap it or remove it. Save plan keeps it.']]],
       ['Circuits', 'timer', [
         ['Build a circuit', 'Coach HQ → Training → Circuits → New circuit. Add exercises (tap to add, hold and drag to place), set each station\'s work and rest time, the rounds and the rest between rounds. Add "@ 70%" to an exercise and each athlete sees their own weights. Or start from a workout or plan day.'],
         ['Station tablets', 'In the builder choose how many tablets and group the exercises per tablet. On the day tap Open station tablets: each tablet shows a code to enter on the tablet at that station (Station tablet? Enter its code). Athletes tap their name to log sets.'],
@@ -20964,6 +20996,156 @@ const SignUp = {
 /* viral sharing off: outward share actions do nothing */
 (() => { const off = () => {}; ['share-app', 'share-pr', 'share-level', 'share-badge', 'share-goal', 'share-progress', 'share-programme', 'share-session', 'beta-copy'].forEach(k => { if (Actions[k]) Actions[k] = off; });
   if (typeof ShareCard !== 'undefined') ShareCard.share = off; document.documentElement.classList.add('no-share'); })();
+</script>
+<style>
+.pa-day,.pa-ex{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line, rgba(255,255,255,.08));background:rgba(255,255,255,.03)}
+body.theme-light .pa-day,body.theme-light .pa-ex{background:#fff}
+.pa-day{flex-wrap:wrap}.pa-day .grow,.pa-ex .grow{min-width:0;flex:1 1 0}
+.pa-day b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pa-ex b{display:block;font-size:15px}.pa-day small,.pa-ex small{display:block;font-size:12.5px}
+.pa-dn{font-family:var(--f-display);font-weight:900;font-size:16px;width:46px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--t-brand-soft, rgba(255,255,255,.06));flex:none}
+.pa-day select.pa-sel{flex:1 1 100%;width:100%;min-width:0}
+.pa-exs{max-height:520px;overflow:auto;gap:8px}
+.pa-ex .btn{flex:none}
+</style>
+<script>
+/* ============ ADJUST MY PROGRAM ============
+   Change the whole program at once, as the person's own copy (the plan underneath stays as written and a coach
+   can still see and reset it): move a training day to another day in every week, swap one exercise for another
+   everywhere, or take an exercise out everywhere. "From this week on" (prep weeks included) or the whole program.
+   Workouts already done, or in progress, are never changed. Each change is an ordinary PlanEdits entry, so it
+   shows under "Your changes", syncs with the account and can be undone one by one or all at once. */
+const ProgAdj = {
+  st: { scope: 'ahead', q: '' },
+  DN: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+  all() { const P = State.program || {}; return (P.prep || []).concat(P.workouts || []); },
+  /* the week they're in: the latest week (prep weeks included) that has started */
+  week() {
+    const p = State.profile, today = todayISO(); if (!p || !p.startDate) return 1;
+    const has = (State.program.prep || []).length, first = has ? 1 - PREP_WEEKS : 1, last = State.program.weeks || 11;
+    let wk = first; for (let n = first; n <= last; n++) { const s = Program.weekStart(n); if (s && s <= today) wk = n; }
+    return wk;
+  },
+  done() { return new Set((State.sessions || []).filter(s => ['completed', 'in_progress', 'skipped'].includes(s.status)).map(s => s.tid)); },
+  /* the workouts a change may touch */
+  open() { const from = this.st.scope === 'all' ? -99 : this.week(), D = this.done(); return this.all().filter(w => w.week >= from && !D.has(w.id)); },
+  days() { const m = new Map(); this.all().filter(w => !w.prep).forEach(w => { const k = +w.day; if (!m.has(k)) m.set(k, { day: k, titles: new Map(), n: 0 }); const o = m.get(k); o.n++; o.titles.set(w.title, (o.titles.get(w.title) || 0) + 1); }); return [...m.values()].sort((a, b) => a.day - b.day); },
+  /* the plan's version of a workout's current state, ready to change */
+  entry(w) {
+    const P = PlanEdits.base(), plan = PlanEdits.planKey(P), L = PlanEdits.live(plan), mine = L.find(e => e.wid === w.id);
+    return mine ? JSON.parse(JSON.stringify(mine)) : { k: `${plan}|${w.id}`, plan, wid: w.id, kind: 'edit', title: w.title, week: w.week, day: w.day, category: w.category, ex: JSON.parse(JSON.stringify(w.exercises)) };
+  },
+  /* write many entries at once (one save, one rebuild) */
+  write(list) {
+    if (!list.length) return 0;
+    const L = PlanEdits.raw(), now = Date.now();
+    list.forEach((e, i) => { e.updatedAt = now + i; const j = L.findIndex(x => x.k === e.k); if (j >= 0) L[j] = e; else L.push(e); });
+    PlanEdits.put(L); PlanEdits.refresh(); return list.length;
+  },
+  /* move a training day to another day in every week in scope; a workout already on that day takes the old day */
+  moveDay(from, to) {
+    from = +from; to = +to; if (from === to || !(to >= 1 && to <= 7)) return 0;
+    const W = this.open().filter(w => !w.prep), out = [];
+    const weeks = [...new Set(W.map(w => w.week))];
+    weeks.forEach(wk => {
+      const a = W.find(w => w.week === wk && +w.day === from), b = this.all().find(w => !w.prep && w.week === wk && +w.day === to);
+      if (!a) return;
+      if (b && this.done().has(b.id)) return;   // the other day is done already: leave this week as it is
+      const ea = this.entry(a); ea.day = to; if (ea.kind !== 'add') ea.kind = 'edit'; out.push(ea);
+      if (b) { const eb = this.entry(b); eb.day = from; if (eb.kind !== 'add') eb.kind = 'edit'; out.push(eb); }
+    });
+    return this.write(out);
+  },
+  /* every exercise in the workouts in scope, with how often it comes up */
+  used() {
+    const m = new Map(); this.open().forEach(w => w.exercises.forEach(e => { const o = m.get(e.ex) || { id: e.ex, n: 0, w: new Set() }; o.n++; o.w.add(w.id); m.set(e.ex, o); }));
+    return [...m.values()].map(o => Object.assign(o, { name: (Program.exDef(o.id) || {}).name || o.id })).sort((a, b) => a.name.localeCompare(b.name));
+  },
+  swapAll(from, to) {
+    if (!from || !to || from === to || !Program.exDef(to)) return 0;
+    const out = [];
+    this.open().forEach(w => {
+      if (!w.exercises.some(e => e.ex === from)) return;
+      const en = this.entry(w); en.ex.forEach(e => { if (e.ex === from) { e.swappedFrom = e.swappedFrom || from; PlanFx.retarget(e, to); } });
+      en.title = en.title || w.title; out.push(en);
+    });
+    return this.write(out);
+  },
+  /* take an exercise out everywhere; a workout where it's the only exercise keeps it */
+  removeAll(id) {
+    const out = []; let skipped = 0;
+    this.open().forEach(w => {
+      if (!w.exercises.some(e => e.ex === id)) return;
+      const en = this.entry(w), left = en.ex.filter(e => e.ex !== id);
+      if (!left.length) { skipped++; return; }
+      en.ex = left; out.push(en);
+    });
+    return [this.write(out), skipped];
+  },
+  screen() {
+    const P = PlanEdits.base(); if (!P || !(P.workouts || []).length) return `<div class="screen">${backBar('Adjust my program')}<section class="panel"><p>There is no program to adjust yet.</p></section></div>`;
+    const coach = PlanEdits.coach(P), cn = P.coachPlan && P.coachPlan.coach ? P.coachPlan.coach.name : 'your coach', st = this.st, DN = this.DN;
+    const n = PlanEdits.live(PlanEdits.planKey(P)).length, wk = this.week(), open = this.open(), from = st.scope === 'all' ? -99 : wk, skipped = this.all().filter(w => w.week >= from).length - open.length;
+    const days = this.days(), U = this.used(), q = st.q.toLowerCase(), shown = U.filter(u => !q || u.name.toLowerCase().includes(q));
+    const daySel = d => `<select class="input pa-sel" data-pa-move="${d.day}" aria-label="Move ${DN[d.day - 1]} to"><option value="">Move to…</option>${DN.map((x, i) => i + 1 === d.day ? '' : `<option value="${i + 1}">${x}${days.some(z => z.day === i + 1) ? ' (swap days)' : ''}</option>`).join('')}</select>`;
+    const top = d => [...d.titles.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t]) => t).join(' · ');
+    return `<div class="screen pa-screen">${backBar('Adjust my program')}
+      <section class="panel stack" data-stg><p class="pe-note">${icon(coach ? 'users' : 'pencil')} ${coach ? `Your own copy of ${esc(cn)}'s plan. ${esc(cn)}'s plan stays the same, and ${esc(cn)} can see what you changed and put you back on it.` : 'Your own version of the program. The plan underneath stays as it is, so you can always start over.'}</p>
+        <div class="seg" role="group" aria-label="Which weeks">${[['ahead', `From ${wkLabel(wk)} on`], ['all', 'The whole program']].map(([k, l]) => `<button type="button" data-act="pa-scope" data-v="${k}" aria-pressed="${st.scope === k}">${l}</button>`).join('')}</div>
+        <small class="muted">${open.length} workout${open.length === 1 ? '' : 's'} can change${skipped > 0 ? ` · ${skipped} done already stay as they are` : ''}. Workouts you've done are never changed.</small></section>
+      <section class="panel stack" data-stg><h2 class="h3">${icon('calendar-days')} Training days</h2><p class="muted" style="font-size:13.5px">Move a day to another day of the week, in every week. If there's a workout on that day already, the two swap.</p>
+        <div class="stack">${days.map(d => `<div class="pa-day"><span class="pa-dn">${DN[d.day - 1]}</span><div class="grow"><b>${esc(top(d))}</b><small class="muted">${d.n} workout${d.n === 1 ? '' : 's'}</small></div>${daySel(d)}</div>`).join('')}</div>
+        <small class="muted">One week only? Open the workout → Edit workout → pick another day.</small></section>
+      <section class="panel stack" data-stg><h2 class="h3">${icon('repeat')} One exercise, everywhere</h2><p class="muted" style="font-size:13.5px">Swap an exercise for another in every workout, or take it out.</p>
+        <div class="input-unit"><input class="input" type="search" id="paQ" placeholder="Find an exercise in your program" value="${esc(st.q)}" autocomplete="off" aria-label="Find an exercise"><span>${icon('search')}</span></div>
+        <div class="stack pa-exs">${shown.slice(0, 60).map(u => `<div class="pa-ex"><div class="grow"><b>${esc(u.name)}</b><small class="muted">in ${u.w.size} workout${u.w.size === 1 ? '' : 's'}</small></div>
+          <button class="btn sm" type="button" data-act="pa-swap" data-id="${esc(u.id)}" aria-label="Swap ${esc(u.name)} everywhere">${icon('repeat')} Swap</button><button class="btn icon sm ghost" type="button" data-act="pa-rm" data-id="${esc(u.id)}" aria-label="Remove ${esc(u.name)} everywhere">${icon('trash-2')}</button></div>`).join('') || '<p class="muted">Nothing matches.</p>'}</div></section>
+      <section class="panel stack" data-stg><h2 class="h3">${icon('history')} Your changes</h2>
+        <div class="row wrap" style="gap:8px"><button class="btn" type="button" data-act="pe-addw">${icon('plus')} Add a workout</button>${n ? `<button class="btn" type="button" data-act="pe-changes">${icon('history')} See them · ${n}</button><button class="btn ghost danger" type="button" data-act="pa-reset">${icon('undo-2')} Start over</button>` : ''}</div>
+        ${n ? '' : '<small class="muted">No changes yet.</small>'}</section></div>`;
+  },
+  redraw() { const y = scrollY; UI.render(); scrollTo(0, y); }
+};
+if (!ICONS['calendar-days']) ICONS['calendar-days'] = 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01';
+Screens.padj = function () { return ProgAdj.screen(); };
+TAB_OF.padj = 'training';
+Object.assign(Actions, {
+  'pa-open': () => { if (Workout.active()) { UI.toast('Finish or end your workout first, then adjust the program.'); return; } Nav.go('padj'); },
+  'pa-scope': el => { ProgAdj.st.scope = el.dataset.v; ProgAdj.redraw(); },
+  'pa-swap': el => {
+    const from = el.dataset.id, d = Program.exDef(from) || {};
+    ExPick.open({ title: `Swap ${d.name || 'exercise'} everywhere for…`, swap: true, onPick: to => { const n = ProgAdj.swapAll(from, to); UI.toast(n ? `${d.name} swapped for ${(Program.exDef(to) || {}).name} in ${n} workout${n === 1 ? '' : 's'}.` : 'Nothing to change.'); ProgAdj.redraw(); } });
+  },
+  'pa-rm': async el => {
+    const id = el.dataset.id, d = Program.exDef(id) || {};
+    const ok = await Sheet.confirm({ title: `Remove ${d.name || 'this exercise'} everywhere?`, body: `<p>It comes out of every workout ${ProgAdj.st.scope === 'all' ? 'in the program' : 'from this week on'}. A workout where it's the only exercise keeps it. You can undo it under Your changes.</p>`, ok: 'Remove', danger: true }); if (!ok) return;
+    const [n, sk] = ProgAdj.removeAll(id); UI.toast(n ? `Removed from ${n} workout${n === 1 ? '' : 's'}${sk ? ` (kept in ${sk} where it's the only exercise)` : ''}.` : 'Nothing to change.'); ProgAdj.redraw();
+  },
+  'pa-reset': async () => {
+    const P = PlanEdits.base(), L = PlanEdits.live(PlanEdits.planKey(P));
+    const ok = await Sheet.confirm({ title: 'Start over?', body: `<p>All ${L.length} of your changes to ${esc(PlanEdits.planName(P))} are undone and you're back on the plan as written. Workouts you've done stay in your history.</p>`, ok: 'Start over', danger: true }); if (!ok) return;
+    const now = Date.now(), ks = new Set(L.map(e => e.k)), R = PlanEdits.raw().map(e => ks.has(e.k) && !e.del ? { k: e.k, plan: e.plan, wid: e.wid, del: true, updatedAt: now } : e);
+    PlanEdits.put(R); PlanEdits.refresh(); UI.toast('You\'re back on the plan as written.'); ProgAdj.redraw();
+  }
+});
+/* "Move to…" and the search box */
+document.addEventListener('change', ev => {
+  const s = ev.target.closest && ev.target.closest('[data-pa-move]'); if (!s || !s.value) return;
+  const from = +s.dataset.paMove, to = +s.value, n = ProgAdj.moveDay(from, to);
+  UI.toast(n ? `${ProgAdj.DN[from - 1]} moved to ${ProgAdj.DN[to - 1]}.` : 'Nothing to move.'); ProgAdj.redraw();
+});
+document.addEventListener('input', ev => {
+  if (!ev.target || ev.target.id !== 'paQ') return; const c = ev.target.selectionStart; ProgAdj.st.q = ev.target.value;
+  ProgAdj.redraw(); const n = $('#paQ'); if (n) { n.focus(); try { n.setSelectionRange(c, c); } catch (e) { } }
+});
+/* Training → Make it yours: the way in */
+(() => {
+  const tr = Screens.training; Screens.training = function (tab) {
+    const h = tr.call(Screens, tab);
+    return h.replace('<div class="row wrap pe-card-acts">', `<div class="row wrap pe-card-acts"><button class="btn sm primary" type="button" data-act="pa-open">${icon('calendar-days')} Adjust my program</button>`)
+      .replace('Open any workout and tap <b>Edit workout</b> to add, remove or swap exercises', 'Move training days, swap an exercise everywhere, or open any workout and tap <b>Edit workout</b>');
+  };
+})();
+
 </script>
 </body>
 </html>
