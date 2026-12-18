@@ -6747,7 +6747,7 @@ const Quotes = {
     if (Motion.off) return;
     const q = MOTIVATION[(((s.week * 4 + s.day + this.today()) % MOTIVATION.length) + MOTIVATION.length) % MOTIVATION.length];
     const el = document.createElement('div'); el.id = 'qflash'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Mission start');
-    el.innerHTML = `<div class="qbeam" aria-hidden="true"></div><div class="qk">Mission start · Week ${s.week} · Day ${s.day}</div><p class="qtext">${this.words(q)}</p><div class="qline"><i></i></div><div class="qtap">Tap to start logging</div>`;
+    el.innerHTML = `<div class="qbeam" aria-hidden="true"></div><div class="qk">Mission start · ${wkLabel(s.week)} · Day ${s.day}</div><p class="qtext">${this.words(q)}</p><div class="qline"><i></i></div><div class="qtap">Tap to start logging</div>`;
     document.body.appendChild(el);
     const dur = Motion.modeName() === 'cinematic' ? 2600 : 1600;
     this.reveal($('.qtext', el));
@@ -11947,7 +11947,7 @@ Object.assign(Actions, {
     if (!ok) return;
     await Seasons.start({ maxes, block: blk, startDate: date });
     UI.ui.seasonBlock = null; UI.ui.seasonDate = null;
-    Nav.go('home'); UI.toast(`Season ${n} is set. Week 1 starts ${fmtDate(date)}.`); Haptics.beep([523, 659, 784], .1);
+    Nav.go('home'); UI.toast(State.profile.startDate !== date ? `Season ${n} is set. Prep week 1 starts ${fmtDate(date)}, Week 1 on ${fmtDate(State.profile.startDate)}.` : `Season ${n} is set. Week 1 starts ${fmtDate(date)}.`); Haptics.beep([523, 659, 784], .1);
   }
 });
 
@@ -20274,6 +20274,8 @@ const Help = {
         ['Change a workout', 'Open any workout and tap Edit workout. Add, remove, swap or reorder exercises and change sets, reps, time or rest. It changes only your own copy — your coach can see what you changed and put you back on the team plan. "Back to the plan\'s version" undoes it.'],
         ['Adjust my program', 'Training → Make it yours → Adjust my program. Move a training day to another day in every week, swap one exercise for another everywhere, or take it out everywhere — from this week on or for the whole program, prep weeks included. Workouts you have done never change. Start over puts everything back.'],
         ['Move one workout to another day', 'Open the workout → Edit workout → pick another day. Only that week moves.'],
+        ['Set up a workout ahead of time', 'Open any upcoming workout (Monday\'s, say) and tap Add exercise, or Edit workout. Changes save as you go, so you can set it up today and it\'s ready on the day. Your logged workouts and progress don\'t change.'],
+        ['Do the prep weeks again', 'More → Seasons → choose "6 prep weeks first" and the Monday to start. Your last season stays in your history. To add strength work to every prep workout, use Training → Adjust my program → Prep weeks → Add an exercise everywhere.'],
         ['Lift at a percent of a max', 'When you add an exercise like a front squat, choose "% of max" and which max it works from (back squat, bench press, power clean or push jerk). The app works out the weight.'],
         ['Add a whole workout', 'Training → Make it yours → Add a workout. Pick a free day (Saturday and Sunday too) and add exercises from the library or make your own.'],
         ['Your progress bar', 'The bar has one marker per week of your program — 5 weeks, 5 markers; 11 weeks, 11. A week is complete when its scheduled workouts are done. Planned rest days and rest weeks never count as missed.']]],
@@ -20314,6 +20316,7 @@ const Help = {
         ['Move one workout', 'Open a workout → Edit workout → pick another day. Only that week\'s workout moves. Prep-week workouts can be edited too, and Add a workout can go in a prep week.'],
         ['Their own copy', 'Changes an athlete makes are their own copy. Your plan stays the same; you see what they changed on Athletes → an athlete → Plan, and can put them back on the team plan.'],
         ['% of max for any lift', 'In your plan editor tap an exercise → "% of max", then pick which max it works from (back squat, bench press, power clean or push jerk) — a front squat at 70% of the back squat, for example. Each athlete sees their own weights. Athletes adding an exercise can do the same.'],
+        ['The original programs', 'Coach HQ → Training (and the plan library) list the original VT 2005 programs with their 6 prep weeks. Open & change makes your own version to edit and use for a team.'],
         ['Add exercises to your plan', 'In your plan editor every workout has an Add exercise button under its list. Tap an exercise to change it, swap it or remove it. Save plan keeps it.']]],
       ['Circuits', 'timer', [
         ['Build a circuit', 'Coach HQ → Training → Circuits → New circuit. Add exercises (tap to add, hold and drag to place), set each station\'s work and rest time, the rounds and the rest between rounds. Add "@ 70%" to an exercise and each athlete sees their own weights. Or start from a workout or plan day.'],
@@ -21143,6 +21146,160 @@ document.addEventListener('input', ev => {
     const h = tr.call(Screens, tab);
     return h.replace('<div class="row wrap pe-card-acts">', `<div class="row wrap pe-card-acts"><button class="btn sm primary" type="button" data-act="pa-open">${icon('calendar-days')} Adjust my program</button>`)
       .replace('Open any workout and tap <b>Edit workout</b> to add, remove or swap exercises', 'Move training days, swap an exercise everywhere, or open any workout and tap <b>Edit workout</b>');
+  };
+})();
+
+</script>
+<style>
+.pe-autosave{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:0 2px;color:var(--t-muted, #8a93a6)}
+.pe-autosave.on{color:var(--t-ok, #2f9e6a);font-weight:600}
+.pe-autosave svg{width:16px;height:16px;flex:none}
+.pe-orig-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line, rgba(255,255,255,.08))}
+.pe-orig-row b{display:block}.pe-orig-row small{display:block;font-size:12.5px}.pe-orig-row .btn{flex:none}
+.pe-edit-row{flex-wrap:wrap}
+</style>
+<script>
+/* ============ ADJUST, ROUND 2 ============
+   1. Edit workout saves as you go: every change is in your plan straight away, so you can set up Monday's workout
+      today and it's there on Monday. Nothing is lost if you leave the screen or the app closes.
+   2. "Add exercise" right on a workout's card: pick it, it's saved.
+   3. Adjust my program: add an exercise to every workout on chosen days, and a "Prep weeks" scope.
+   4. New season: start with the 6 prep weeks again.
+   5. The plan builder lists the original programs (prep weeks + 11 weeks) to open and change. */
+(() => {
+  const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  /* ---------- one exercise from the picker's answer ---------- */
+  PE.mkEx = function (id, o) {
+    const def = EXERCISES[id] || {}, uid = PE.d ? PE.uid() : 'my-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    return o.mode === 'pct' && (def.lift || LIFTS[o.of]) ? Object.assign({ uid, ex: id, type: 'pct', scheme: Array.from({ length: o.sets }, () => [o.reps, o.pct, null]), extras: [], rest: 150, note: '', key: false, title: null, added: true }, def.lift ? {} : { of: o.of })
+      : o.mode === 'sec' ? { uid, ex: id, type: 'timed', sets: o.sets, sec: o.sec, rest: 30, note: '', title: null, added: true } : { uid, ex: id, type: 'reps', sets: o.sets, reps: o.reps, rest: 60, note: '', title: null, added: true };
+  };
+  const whenOf = w => { try { const d = w && Program.schedDate ? Program.schedDate(w) : null; return d ? fmtDate(d) : `${wkLabel(w.week)} · ${DN[(+w.day || 1) - 1]}`; } catch (e) { return `${wkLabel(w.week)} · ${DN[(+w.day || 1) - 1]}`; } };
+
+  /* ---------- 1. save as you go ---------- */
+  const snapOf = d => JSON.stringify([d.title || '', +d.day, +d.week, d.ex]);
+  const st0 = PE.start.bind(PE); PE.start = function (param) { const d = st0(param); if (d) d.snap = snapOf(d); return d; };
+  PE.auto = function () {
+    const d = this.d; if (!d || !d.ex.length || snapOf(d) === d.snap) return false;
+    if (this.wl(d.week).some(w => +w.day === +d.day && w.id !== d.wid)) return false;   // a clash: wait for another day
+    const k = d.k || `${d.plan}|${d.wid}`;
+    PlanEdits.save({ k, plan: d.plan, wid: d.wid, kind: d.kind, title: d.title || (d.kind === 'add' ? d.ex.slice(0, 2).map(e => (Program.exDef(e.ex) || {}).name).join(' & ') : ''), week: d.week, day: d.day, category: PlanEdits.catOf(d.ex), ex: d.ex });
+    d.k = k; d.has = true; d.dirty = false; d.snap = snapOf(d); d.savedAt = Date.now(); return true;
+  };
+  const rd = PE.redraw.bind(PE); PE.redraw = function () { this.read(); this.auto(); rd(); };
+  const flush = () => { if (UI.route && UI.route.name === 'pedit' && PE.d) { try { PE.read(); PE.auto(); } catch (e) { } } };
+  const go = Nav.go.bind(Nav); Nav.go = function () { flush(); return go.apply(Nav, arguments); };
+  addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+  addEventListener('popstate', flush, true);
+  document.addEventListener('change', ev => { if (ev.target && ['peTitle', 'peWeek'].includes(ev.target.id)) { PE.read(); if (PE.auto()) PE.redraw(); } }, true);
+  const sc = Screens.pedit; Screens.pedit = function (param) {
+    const h = sc.call(Screens, param), d = PE.d; if (!d || !/data-act="wk-save"/.test(h)) return h;
+    const w = Program.byId(d.wid), when = w ? whenOf(w) : `${wkLabel(d.week)} · ${DN[(+d.day || 1) - 1]}`;
+    const note = `<p class="pe-autosave ${d.savedAt ? 'on' : ''}" role="status">${icon(d.savedAt ? 'check' : 'cloud')} ${d.savedAt ? `Saved — it's in your plan for ${esc(when)}.` : 'Changes save as you go. Set it up now and it\'s ready on the day.'}</p>`;
+    return h.replace('<section class="panel stack" data-stg>', note + '<section class="panel stack" data-stg>').replace(/(data-act="wk-save"[^>]*>)([\s\S]*?)(<\/button>)/, `$1${icon('check')} Done$3`);
+  };
+  Actions['wk-save'] = () => { const d = PE.d; if (!d) return Nav.go('training'); PE.read(); if (PE.saveNow()) { UI.toast('Saved. It\'s in your plan.'); Nav.go('training'); } };
+
+  /* ---------- 2. "Add exercise" on the workout card ---------- */
+  const pv = Sheets.preview.bind(Sheets); Sheets.preview = function (tid) {
+    const w = Program.byId(tid); if (!w) return pv(tid);
+    const act = Workout.active(), live = act && act.tid === tid;
+    const so = Sheet.open; Sheet.open = function (o) { Sheet.open = so; if (o && o.html && !live) o.html = o.html.replace(/(<button[^>]*data-act="pe-open"[^>]*>[\s\S]*?<\/button>)/, `<button class="btn sm primary" type="button" data-act="pe-qadd" data-id="${tid}">${icon('plus')} Add exercise</button>$1`); return so.apply(Sheet, arguments); };
+    try { return pv(tid); } finally { Sheet.open = so; }
+  };
+  Actions['pe-qadd'] = async el => {
+    const tid = el.dataset.id, w = Program.byId(tid); if (!w) return; await Sheet.close();
+    ExPick.open({ title: `Add to ${w.title}`, onPick: (id, o) => {
+      const en = ProgAdj.entry(w); en.ex.push(PE.mkEx(id, o)); if (en.kind !== 'add') en.kind = 'edit'; en.title = en.title || w.title;
+      ProgAdj.write([en]);
+      UI.toast(`${(EXERCISES[id] || {}).name || 'Exercise'} added to ${whenOf(Program.byId(tid) || w)}. Saved.`);
+      const y = scrollY; UI.render(); scrollTo(0, y); setTimeout(() => Sheets.preview(tid), 350);
+    } });
+  };
+
+  /* ---------- 3. Adjust my program: add everywhere, prep weeks ---------- */
+  const open0 = ProgAdj.open.bind(ProgAdj); ProgAdj.open = function () {
+    if (this.st.scope !== 'prep') return open0();
+    const D = this.done(); return (State.program.prep || []).filter(w => !D.has(w.id) && (this.week() <= 0 ? w.week >= this.week() : true));
+  };
+  /* only this season's workouts count as done: after "start with the prep weeks again" they can all change */
+  ProgAdj.done = function () { const n = typeof Seasons !== 'undefined' ? Seasons.cur() : 1; return new Set((State.sessions || []).filter(s => ['completed', 'in_progress', 'skipped'].includes(s.status) && ((s.season || 1) === n || s.status === 'in_progress')).map(s => s.tid)); };
+  ProgAdj.addDays = function () { return [...new Set(this.open().map(w => +w.day))].sort((a, b) => a - b); };
+  ProgAdj.addAll = function (id, o, days) {
+    const out = [], D = new Set(days.map(Number));
+    this.open().forEach(w => { if (!D.has(+w.day)) return; const en = this.entry(w); en.ex.push(PE.mkEx(id, o)); if (en.kind !== 'add') en.kind = 'edit'; en.title = en.title || w.title; out.push(en); });
+    return this.write(out);
+  };
+  const scr = ProgAdj.screen.bind(ProgAdj); ProgAdj.screen = function () {
+    let h = scr(); const st = this.st, hasPrep = (State.program.prep || []).length > 0;
+    if (hasPrep) h = h.replace(/(<div class="seg" role="group" aria-label="Which weeks">)([\s\S]*?)(<\/div>)/, `$1<button type="button" data-act="pa-scope" data-v="prep" aria-pressed="${st.scope === 'prep'}">Prep weeks</button>$2$3`);
+    const days = this.addDays(); st.addD = (st.addD || []).filter(d => days.includes(d)); if (!st.addD.length) st.addD = days.slice();
+    const sec = `<section class="panel stack" data-stg><h2 class="h3">${icon('plus')} Add an exercise everywhere</h2><p class="muted" style="font-size:13.5px">Put an exercise in every workout on the days you pick — ${st.scope === 'prep' ? 'in the prep weeks' : st.scope === 'all' ? 'in the whole program' : 'from this week on'}. Strength work in the prep weeks, for example.</p>
+      ${days.length ? `<div class="chips" role="group" aria-label="Which days">${days.map(d => `<button type="button" class="chip" data-act="pa-addd" data-v="${d}" aria-pressed="${st.addD.includes(d)}">${DN[d - 1]}</button>`).join('')}</div>
+      <div><button class="btn primary" type="button" data-act="pa-add"${st.addD.length ? '' : ' disabled'}>${icon('plus')} Choose the exercise</button></div>` : '<p class="muted">No workouts left to change here.</p>'}</section>`;
+    const i = h.indexOf(`<section class="panel stack" data-stg><h2 class="h3">${icon('repeat')}`);
+    h = i < 0 ? h : h.slice(0, i) + sec + h.slice(i);
+    if (st.scope === 'prep') {   // the training days panel is about the program weeks
+      const a = h.indexOf(`<section class="panel stack" data-stg><h2 class="h3">${icon('calendar-days')}`), b = a < 0 ? -1 : h.indexOf('</section>', a) + 10;
+      if (a >= 0) h = h.slice(0, a) + `<section class="panel stack" data-stg><h2 class="h3">${icon('calendar-days')} Prep days</h2><p class="muted" style="font-size:13.5px">The prep weeks train ${days.map(d => DN[d - 1]).join(', ')}. To move one prep workout, open it → Edit workout → pick another day.</p></section>` + h.slice(b);
+    }
+    return h;
+  };
+  Object.assign(Actions, {
+    'pa-addd': el => { const v = +el.dataset.v, s = new Set(ProgAdj.st.addD || []); s.has(v) ? s.delete(v) : s.add(v); ProgAdj.st.addD = [...s]; if (!s.size) ProgAdj.st.addD = []; ProgAdj.redraw(); },
+    'pa-add': () => {
+      const days = (ProgAdj.st.addD || []).slice(); if (!days.length) return;
+      ExPick.open({ title: `Add to every ${days.map(d => DN[d - 1]).join(', ')} workout`, onPick: (id, o) => {
+        const n = ProgAdj.addAll(id, o, days); UI.toast(n ? `${(EXERCISES[id] || {}).name} added to ${n} workout${n === 1 ? '' : 's'}. Saved.` : 'No workouts to add it to.'); ProgAdj.redraw();
+      } });
+    }
+  });
+
+  /* ---------- 4. New season: the prep weeks again ---------- */
+  if (typeof Seasons !== 'undefined' && Seasons.screen) {
+    const ss = Seasons.screen.bind(Seasons); Seasons.screen = function () {
+      let h = ss(); const f = UI.ui, on = !!f.seasonPrep;
+      if (!(State.program.prep || []).length && !on) return h;
+      const box = `<section class="panel stack" data-stg><h2 class="h3">${icon('layers')} Start with the prep weeks?</h2>
+        <div class="seg" role="group" aria-label="Prep weeks">${[[0, 'Straight to Week 1'], [1, '6 prep weeks first']].map(([v, l]) => `<button type="button" data-act="sn-prep" data-v="${v}" aria-pressed="${on === !!v}">${l}</button>`).join('')}</div>
+        <small class="muted">${on ? 'Prep week 1 starts on the Monday you choose; Week 1 of the program follows six weeks later. Changes you made to prep workouts stay in.' : 'The program starts on the Monday you choose.'}</small></section>`;
+      h = h.replace('<section class="panel stack" data-stg><div class="field"><label for="snDate">Week 1 starts (a Monday)</label>', box + `<section class="panel stack" data-stg><div class="field"><label for="snDate">${on ? 'Prep week 1 starts (a Monday)' : 'Week 1 starts (a Monday)'}</label>`);
+      return h;
+    };
+    Actions['sn-prep'] = el => { const d = $('#snDate'); if (d) UI.ui.seasonDate = d.value; UI.ui.seasonPrep = el.dataset.v === '1'; const y = scrollY; UI.render(); scrollTo(0, y); };
+    const st = Seasons.start.bind(Seasons); Seasons.start = async function (o) {
+      if (UI.ui.seasonPrep && o && o.startDate && UI.route && UI.route.name === 'season') { o = Object.assign({}, o, { startDate: addDays(o.startDate, PREP_WEEKS * 7) }); UI.ui.seasonPrep = false; }
+      return st(o);
+    };
+  }
+
+  /* ---------- 5. The original programs in the plan builder ---------- */
+  const ORIG = () => Object.keys(TRACKS).map(k => { let P = null; try { P = PlanEdit.base(k); } catch (e) { } return P ? { k, name: P.name || 'VT 2005 program', track: TRACKS[k], prep: (P.prep || []).length, prepW: new Set((P.prep || []).map(w => w.week)).size, n: (P.workouts || []).length, weeks: P.weeks || new Set(P.workouts.map(w => w.week)).size } : null; }).filter(Boolean);
+  const origHtml = (title, intro) => {
+    const L = ORIG(); if (!L.length) return '';
+    return `<section class="panel stack pe-orig" data-stg><h2 class="h3">${icon('book-open')} ${title}</h2><p class="muted" style="font-size:13.5px">${intro}</p>
+      ${L.map(o => `<div class="pe-orig-row"><span class="lib-ico">${icon('clipboard-list')}</span><div class="grow"><b>${esc(o.name.includes(o.track) ? o.name : `${o.name} · ${o.track}`)}</b><small class="muted">${o.prep ? `${o.prepW} prep weeks (${o.prep} workouts) + ` : ''}${o.weeks} weeks (${o.n} workouts)</small></div>
+        ${Features.can('plan_editor') ? `<button class="btn sm primary" type="button" data-act="pe-orig" data-v="${o.k}">${icon('pen-line')} Open & change</button>` : ''}</div>`).join('')}</section>`;
+  };
+  Actions['pe-orig'] = async el => {
+    const k = el.dataset.v; if (Sheet.isOpen && Sheet.isOpen()) await Sheet.close(); else { try { await Sheet.close(); } catch (e) { } }
+    PlanEdit.start(null); Object.assign(PlanEdit.st, { track: k, name: (n => `${n.includes(TRACKS[k]) ? n : `${n} · ${TRACKS[k]}`} (my version)`.slice(0, 60))((PlanEdit.base(k) || {}).name || 'VT 2005'), tab: 'weeks', week: (PlanEdit.base(k).prep || []).length ? 1 - PREP_WEEKS : 1, dirty: true });
+    Nav.go('cplan', 'new');
+  };
+  const pl = Screens.plans; Screens.plans = function () {
+    const h = pl.call(Screens); if (!Social.on()) return h;
+    const box = origHtml('The original programs', Brand.isCoach && Brand.isCoach() ? 'Open one to make your version: add or swap exercises in any week (prep weeks too), then save and give it to a team.' : 'Open one to make your own version: add or swap exercises in any week (prep weeks too), save it, then tap "Train on this plan" under Use it.');
+    const i = h.indexOf('</section>', h.indexOf('<section class="panel flat" data-stg>')); return i < 0 ? h + box : h.slice(0, i + 10) + box + h.slice(i + 10);
+  };
+  if (typeof HQ !== 'undefined' && HQ.training) {
+    const tr = HQ.training.bind(HQ); HQ.training = function () {
+      const h = tr(), k = h.indexOf('<section class="panel hq-card" data-stg><div class="spread"><h2 class="h3">Your plans</h2>'); if (k < 0) return h;
+      return h.slice(0, k) + origHtml('The original programs', 'The VT 2005 program with its 6 prep weeks. Open one to make your version, then use it for a team.').replace('class="panel stack pe-orig"', 'class="panel hq-card stack pe-orig"') + h.slice(k);
+    };
+  }
+  const lo = PlanLib.open.bind(PlanLib); PlanLib.open = function () {
+    const so = Sheet.open; Sheet.open = function (o) { Sheet.open = so; if (o && o.html) o.html = origHtml('The original programs', 'Start from the program as written.').replace('data-stg', '') + o.html; return so.apply(Sheet, arguments); };
+    try { return lo(); } finally { Sheet.open = so; }
   };
 })();
 
